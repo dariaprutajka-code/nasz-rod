@@ -160,7 +160,9 @@ function obsluz(spis,q,roman) {
 }
 
 // Klucz przychodzi w linku (#k=…) i zostaje w tej przeglądarce. Bez niego dane i skany są nie do odczytania.
-const keep=(name,value)=>{try{if(value)localStorage.setItem(name,value);return localStorage.getItem(name)||'';}catch{return '';}};
+// Gdy przeglądarka nie pozwala zapisywać, wartości żyją do zamknięcia strony.
+const podreczne={};
+const keep=(name,value)=>{if(value)podreczne[name]=value;try{if(value)localStorage.setItem(name,value);return localStorage.getItem(name)||'';}catch{return podreczne[name]||'';}};
 const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const otworz=(key,box)=>crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(0,12)},key,box.slice(12));
 let kluczSkanow;
@@ -172,6 +174,12 @@ async function unlock() {
     kluczSkanow=key;keep('rod:klucz',k);return JSON.parse(new TextDecoder().decode(plain));
   } catch {}
   throw Error('Brak klucza');
+}
+// Dlaczego strona jest zamknięta i co z tym zrobić.
+function zamkniete() {
+  const k=new URLSearchParams(location.hash.slice(1)).get('k');
+  if(!crypto.subtle)return {tytul:'Otwórz w przeglądarce',opis:'Tu, w podglądzie, archiwum się nie otworzy.',adres:location.href};
+  return k?{tytul:'Link jest ucięty',opis:'Wróć do wiadomości i stuknij cały link jeszcze raz.'}:{tytul:'Brakuje końcówki linku',opis:'Wróć do wiadomości z linkiem i stuknij go jeszcze raz.'};
 }
 // Zaszyfrowany skan jest skryptem, bo tylko tak wczyta się także z dysku, bez serwera.
 const skany=new Map();
@@ -646,7 +654,7 @@ const HAVE=[['Stare zdjęcia','photo'],['Listy, pocztówki','letter'],['Dokument
 const HELP=[['Chętnie opowiem przez telefon','phone'],['Znam kogoś, kto wie więcej','people']];
 
 const SCREEN={
-  locked(main){main.append(h1('Ten link jest niepełny'),sub('Poproś osobę, która go wysłała, o cały link. Skopiuj go w całości, razem z końcówką.'));},
+  locked(main){const {tytul,opis,adres}=zamkniete();main.append(h1(tytul),sub(opis),adres?el('div',{class:'foot'},el('a',{class:'btn main',href:adres,target:'_blank',rel:'noreferrer'},'Otwórz archiwum')):'');},
   start(main) {
     main.append(mark());
     surnames(main,'Nasz ród',`${D.total} osób w jednym drzewie. Znajdź siebie: stuknij swoje nazwisko.`,(list,k)=>go('person',{list,k}));
@@ -814,8 +822,8 @@ unlock().then(async d=>{
   const args=new URLSearchParams(location.hash.slice(1)),ja=args.get('ja'),kogo=args.get('popraw'),pole=args.get('pole');
   if(ja)keep('rod:ja',ja);
   if(args.get('roman'))keep('rod:roman',args.get('roman'));
-  // Klucze zostają w pamięci tej przeglądarki, a znikają z paska adresu.
-  history.replaceState(0,'',keep('rod:klucz')&&location.hash?location.pathname:location.href);
+  // Pełny link zostaje w pasku adresu. Dzięki temu działa „Otwórz w przeglądarce” z komunikatora i dodanie do ekranu głównego.
+  history.replaceState(0,'',args.get('k')?location.href:location.pathname);
   RAW=JSON.stringify(d.atlas);S=skrzynka(d);przelicz();
   if(args.has('panel'))dalej=['panel'];
   if(kogo&&R.P.has(kogo)){
