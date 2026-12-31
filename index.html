@@ -861,18 +861,20 @@ function kolejnosc(G,W,start,rok) {
   const pion=new Map([[start,0]]);for(let ruch=true,i=0;ruch&&i<60;i++){ruch=false;for(const [id,p] of [...pion]){const f=G.dom(id),r=f?G.para(f).filter(x=>W.has(x)):[],q=Math.min(p-1,...r.map(x=>pion.get(x)??0));for(const x of r)if(pion.get(x)!==q){pion.set(x,q);ruch=true;}}}
   function zMalzonkami(id,p,strona,bez) {
     const r=G.moje(id).filter(f=>f!==bez),m=r.map(f=>G.drugi(f,id)).filter((x,i,a)=>x&&jest(x)&&a.indexOf(x)===i);
+    const dzieci=()=>{for(const f of r)G.dzieci(f).filter(jest).sort(wg).forEach(c=>dol(c,p+1));};
     g.set(id,p);const przed=strona==='przed'?m:m.length>1?m.slice(0,1):[],po=m.filter(x=>!przed.includes(x));
-    przed.forEach(x=>malzonek(x,p,'przed'));seq.push(id);po.forEach(x=>malzonek(x,p,'za'));
-    for(const f of r)G.dzieci(f).filter(jest).sort(wg).forEach(c=>dol(c,p+1));
+    // Kto stoi po lewej stronie pary, wchodzi do rzędu ostatni, żeby nikt nie wcisnął się między małżonków.
+    if(strona==='przed')dzieci();przed.forEach(x=>malzonek(x,p,'przed'));seq.push(id);po.forEach(x=>malzonek(x,p,'za'));if(strona!=='przed')dzieci();
   }
   function malzonek(id,p,strona){if(!jest(id)||pion.has(id))return;if(G.rodzice(id).some(jest))gora(id,p,strona);else zMalzonkami(id,p,strona);}
   function dol(id,p){if(jest(id)&&!pion.has(id))zMalzonkami(id,p,'za');}
   function gora(id,p,strona,bez) {
     if(!jest(id))return;p=pion.get(id)??p;const f=G.dom(id);g.set(id,p);
-    const rodz=f?G.dzieci(f).filter(jest).sort(wg):[],starsi=strona==='srodek'?rodz.filter(c=>rok(c)<=rok(id)):strona==='przed'?rodz:[];
-    if(f&&W.has(f.husband))gora(f.husband,p-1,'przed',f);
-    starsi.forEach(c=>dol(c,p));g.delete(id);zMalzonkami(id,p,strona,bez);rodz.forEach(c=>dol(c,p));
-    if(f&&W.has(f.wife))gora(f.wife,p-1,'za',f);
+    const rodz=f?G.dzieci(f).filter(jest).sort(wg):[],ojciec=()=>f&&W.has(f.husband)&&gora(f.husband,p-1,'przed',f),matka=()=>f&&W.has(f.wife)&&gora(f.wife,p-1,'za',f),ja=()=>{g.delete(id);zMalzonkami(id,p,strona,bez);},ich=l=>l.forEach(c=>dol(c,p));
+    if(strona==='za'){ja();ich(rodz);ojciec();matka();}
+    // Rodzina małżonka też jest na drzewie: moja cała staje po lewej, jego po prawej.
+    else if(strona==='przed'||[id,...rodz].some(x=>G.moje(x).some(q=>q!==bez&&G.rodzice(G.drugi(q,x)).some(jest)))){ojciec();matka();ich(rodz);ja();}
+    else{const starsi=rodz.filter(c=>rok(c)<=rok(id));ojciec();ich(starsi);ja();ich(rodz);matka();}
   }
   gora(start,0,'srodek');
   // Rodziny bez dowodu połączenia stają dalej, na wysokości swoich lat.
@@ -1053,7 +1055,7 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     uch=U.zakres[0]==='o'&&pokol()?uchwyty(G,W,rozwiniete):[];
     kolumny=[];if(pokol()&&U.zakres[0]==='o')for(const n of N.values())if(!kolumny.some(k=>k.g===n.g)){const M=U.pion?PION:BOK;kolumny.push({g:n.g,q:(U.pion?n.cel.y+M.h/2:n.cel.x+M.w/2)});}
     const v=[...N.values()].map(n=>n.cel),x0=Math.min(...v.map(c=>c.x)),y0=Math.min(...v.map(c=>c.y)),x1=Math.max(...v.map(c=>c.x+Math.max(c.w,pokol()?0:190))),y1=Math.max(...v.map(c=>c.y+c.h));U.ramy=[x0,y0,x1,y1];
-    minRok=Math.min(...[...N.values()].map(n=>n.ur));S.granice([x0,y0,x1,y1],Math.min(.3,.7*Math.min(S.W/(x1-x0+80),S.H/(y1-y0+80))));
+    minRok=Math.min(...[...N.values()].map(n=>n.ur));S.granice([x0,y0,x1,y1],Math.min(.3,.4*Math.min(S.W/(x1-x0+80),S.H/(y1-y0+80))));
     const k=kotwica&&N.get(kotwica),kb=k&&byly.get(kotwica);ruch=byly.size&&ms&&!bezRuchu.matches?{t0:t,ms,k:kb?[kotwica,S.cam.x-kb.x-kb.w/2,S.cam.y-kb.y-kb.h/2]:null,inny:bylo.typ!==U.typ||bylo.pion!==U.pion||bylo.od!==U.od||bylo.sort!==U.sort}:null;
     if(!ruch)for(const n of N.values()){Object.assign(n,n.cel);n.a=1;}
     if(rok)naEtap(0);S.ruszaj(ms+200);
@@ -1128,6 +1130,8 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
   }
   // Od środka pary do środka dziecka, zawsze w stronę następnego pokolenia.
   function polaczenie(r,d,s) {
+    // Przy trzecim małżeństwie para nie zawsze stoi obok siebie. Gałąź wychodzi wtedy od tej osoby, która wskazuje właściwą rodzinę.
+    if(r.length>1&&Math.abs(U.pion?r[0].x-r[1].x:r[0].y-r[1].y)>1.6*(U.pion?r[0].w:r[0].h))r=[[...r].sort((a,b)=>G.moje(a.id).length-G.moje(b.id).length)[0]];
     if(U.pion){const x=r.reduce((a,n)=>a+n.x+n.w/2,0)/r.length,y=s>0?Math.max(...r.map(n=>n.y+n.h)):Math.min(...r.map(n=>n.y));return [x,y-(r.length>1?s*r[0].h/2:0),d.x+d.w/2,s>0?d.y:d.y+d.h,1];}
     const y=r.reduce((a,n)=>a+n.y+n.h/2,0)/r.length,x=s>0?Math.max(...r.map(n=>n.x+n.w)):Math.min(...r.map(n=>n.x));return [x-(r.length>1?s*18:0),y,s>0?d.x:d.x+d.w,d.y+d.h/2,0];
   }
