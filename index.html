@@ -1165,7 +1165,9 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
   const POKOLENIA={'-1':'Rodzice','-2':'Dziadkowie','-3':'Pradziadkowie','-4':'Prapradziadkowie',1:'Dzieci',2:'Wnuki',3:'Prawnuki'};
   function naglowki(c,k,ramka) {
     if(!kolumny.length||k<.3)return;c.font='550 12.5px Geologica,sans-serif';c.textBaseline='middle';
-    for(const {g,q} of kolumny){const t=POKOLENIA[g]||(g<-4?`${-g} pokoleń wstecz`:'');if(!t)continue;const w=c.measureText(t).width+20,[x,y]=S.ekran(U.pion?0:q,U.pion?q:0),X=U.pion?S.m.l+12:x-w/2,Y=U.pion?y-13:S.m.g+2;if(U.pion?y<S.m.g+20||y>S.H-S.m.d-10:x-w/2<S.m.l+4||x+w/2>S.W-S.m.p-4)continue;if(U.pion&&ramka.some(n=>{const [a,b]=S.ekran(n.x,n.y);return a<X+w+6&&a+n.w*k>X&&b<Y+26&&b+n.h*k>Y;}))continue;c.globalAlpha=.92;c.fillStyle=K.pow2;c.beginPath();c.roundRect(X,Y,w,26,13);c.fill();c.globalAlpha=1;c.fillStyle=K.cichy;c.textAlign='left';c.fillText(t,X+10,Y+13.500);}
+    // Pokolenia liczymy ode mnie, tak jak podpisy na ramkach. Gdy mnie nie widać, od osoby, której to gałąź.
+    const zero=N.get(ja)?.g||0;
+    for(const {g:rzad,q} of kolumny){const g=rzad-zero,t=POKOLENIA[g]||(g<-4?`${-g} pokoleń wstecz`:'');if(!t)continue;const w=c.measureText(t).width+20,[x,y]=S.ekran(U.pion?0:q,U.pion?q:0),X=U.pion?S.m.l+12:x-w/2,Y=U.pion?y-13:S.m.g+2;if(U.pion?y<S.m.g+20||y>S.H-S.m.d-10:x-w/2<S.m.l+4||x+w/2>S.W-S.m.p-4)continue;if(U.pion&&ramka.some(n=>{const [a,b]=S.ekran(n.x,n.y);return a<X+w+6&&a+n.w*k>X&&b<Y+26&&b+n.h*k>Y;}))continue;c.globalAlpha=.92;c.fillStyle=K.pow2;c.beginPath();c.roundRect(X,Y,w,26,13);c.fill();c.globalAlpha=1;c.fillStyle=K.cichy;c.textAlign='left';c.fillText(t,X+10,Y+13.500);}
   }
   const coIle=k=>[10,25,50,100].find(c=>c*U.px*k>52)||100;
   // Lata w tle osi czasu i wojny jako pasy.
@@ -1774,7 +1776,7 @@ function idzDo(z) {
 }
 function marginesy() {
   const mapa=stan.w==='mapa',karta=!!stan.o;if(szeroko.matches)return mapa?{g:karta?24:100,l:104,p:karta?516:24,d:karta?24:170}:{g:166,l:104,p:karta?516:24,d:$('#film').offsetHeight+32};
-  return {g:mapa?76:134,l:0,p:0,d:karta?innerHeight*.56:(mapa?$('#lata'):$('#film')).offsetHeight+92};
+  return {g:mapa?76:134,l:0,p:mapa||karta?0:52,d:karta?innerHeight*.56:(mapa?$('#lata'):$('#film')).offsetHeight+92};
 }
 // Kto nie ma w drzewie rodziców, widzi linię dziecka albo męża czy żony.
 const czyjaLinia=()=>[me,...R.kids(me),...R.mates(me)].find(x=>R.ancestors(x).length>1)||me;
