@@ -421,6 +421,12 @@ textarea{display:block;margin:14px 0 0 88px;width:calc(100% - 88px);resize:verti
 small+.thumb{margin-top:12px}
 .wikiRow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;border-bottom:1px solid var(--rule)}
 .wikiRow a{flex:none}
+/* Skan w drodze: spokojne tło zamiast ikony zepsutego obrazka. */
+.thumb img:not([src]):not([data-failed]),.viewer img:not([src]):not([data-failed]){visibility:hidden}
+.thumb:has(img:not([src]):not([data-failed])){animation:skan 1.2s ease-in-out infinite alternate}
+.viewer:has(img:not([src]):not([data-failed]))::before{content:"Wczytuję skan…";display:block;padding:60px 0;text-align:center;color:var(--muted)}
+@keyframes skan{to{background:#d8dcd4}}
+@media(prefers-reduced-motion:reduce){.thumb{animation:none!important}}
 </style>
 </head>
 <body>
