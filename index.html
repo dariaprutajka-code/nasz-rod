@@ -419,7 +419,7 @@ dialog.n-skan[open],dialog.n-foto[open]{display:grid;grid-template-rows:minmax(0
 <dialog id="nakladka" aria-label="Okno"></dialog>
 <p id="stan" role="status"></p>
 <noscript>Włącz JavaScript, aby zobaczyć drzewo.</noscript>
-<script src="dane.js?v=db83cd8108ec"></script>
+<script src="dane.js?v=12e94691ad22"></script>
 <script>
 (() => {
 const POLA={imie:'Imię',nazwisko:'Nazwisko',panienskie:'Nazwisko rodowe',po_mezu:'Nazwisko po mężu',ur:'Urodzenie',ur_miejsce:'Miejsce urodzenia',zm:'Śmierć',zm_miejsce:'Miejsce śmierci',grob:'Grób',
@@ -1067,7 +1067,8 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     const byly=N,bylo=U;U={...U,...nowy};const t=performance.now();
     W=widoczni(G,U.zakres,rozwiniete);U.px=ROK*(W.size<90?1:S.H<=460&&S.W>S.H?5:S.W>900?2.4:1.2);const rk=id=>lata.get(id).ur;
     let start=U.zakres[0]==='o'?U.zakres.slice(2):W.has('p_user')?'p_user':[...W].sort((a,b)=>(!!G.P.get(b).direct-!!G.P.get(a).direct)||rk(b)-rk(a))[0];
-    const {seq,g}=kolejnosc(G,W,start,rk),poz=(rozmiesc=(w,l)=>pokol()?ulozPokolenia(G,w,l,g,{...U,ksztalt:S.W/Math.max(1,S.H),rozciagnij:U.zakres[0]==='o'?1:S.W>900?3:1.25}):ulozCzas(G,w,l,lata,U.sort||'rodziny',U.px))(W,seq);
+    const rozciagnij=U.zakres[0]==='o'?1:S.W>900||S.W>S.H&&W.size>300?3:1.25;
+    const {seq,g}=kolejnosc(G,W,start,rk),poz=(rozmiesc=(w,l)=>pokol()?ulozPokolenia(G,w,l,g,{...U,ksztalt:S.W/Math.max(1,S.H),rozciagnij}):ulozCzas(G,w,l,lata,U.sort||'rodziny',U.px))(W,seq);
     U.kolej=seq;etapy=[{do:1e9,poz}];etap=0;
     N=new Map();
     for(const id of seq) {
@@ -1727,7 +1728,7 @@ const kopia=()=>el('a',{download:`archiwum-rodu-${new Date().toISOString().slice
 const WIDOKI=[['drzewo','Drzewo','drzewko'],['czas','Oś czasu','czas'],['lista','Lista','lista'],['zmiany','Zmiany','list'],['wiecej','Więcej','wiecej']];
 const zakres=()=>stan.z||'o:'+(R.P.has(me)?czyjaLinia():'p_user');
 let ROZW=new Set(),WYG={od:'stare',sort:'rodziny'};
-const wPionie=()=>WYG.pion??(szeroko.matches||zakres()[0]==='o');
+const wPionie=()=>WYG.pion??(szeroko.matches||innerWidth>innerHeight||zakres()[0]==='o');
 const drzewne=w=>w==='drzewo'||w==='czas';
 const galaz=id=>{ROZW=new Set();idz({w:drzewne(stan.w)?stan.w:'drzewo',z:'o:'+id,o:szeroko.matches?id:undefined});};
 function ustawZakres(z){ROZW=new Set();idz({w:stan.w,z});}
@@ -2001,7 +2002,24 @@ function budujStrone() {
   $('#nakladka').addEventListener('cancel',e=>{e.preventDefault();if(!(stan.n==='kto'&&!R.P.has(me)))wstecz();});
   $('#nakladka').addEventListener('click',e=>{if(e.target===e.currentTarget&&stan.n!=='kto')wstecz();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!stan.n&&stan.o)zamknijKarte();if(e.key==='/'&&!e.target.closest('input,textarea')&&!stan.n){e.preventDefault();nakladka('szukaj');}});
-  let szer=innerWidth;addEventListener('resize',()=>{if(innerWidth===szer)return;szer=innerWidth;koniecWstepu(false);const m=marginesy();if(drzewne(stan.w)){/* obrót telefonu nie przerywa filmu */const gra=DRZ.film,rok=DRZ.rok;uloz({ms:0,zostan:true});stan.o?DRZ.do(stan.o,m,0):rok?DRZ.calosc(m,0):naStart(0);if(gra)DRZ.graj(9*tempo);}if(stan.w==='mapa')stan.o?MAPA.wybierz(stan.o.slice(2),m):MAPA.calosc(m,0,false);});
+  let szer=innerWidth;
+  addEventListener('resize',()=>{
+    if(innerWidth===szer)return;
+    szer=innerWidth;koniecWstepu(false);
+    if(drzewne(stan.w)){
+      $('#film').hidden=!!stan.o&&!szeroko.matches;
+      $('#rody .on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      DRZ.scena.wlacz(true);
+      const gra=DRZ.film,rok=DRZ.rok,m=marginesy();
+      uloz({ms:0,zostan:true});
+      if(stan.o)DRZ.do(stan.o,m,0);else if(rok)DRZ.calosc(m,0);else naStart(0);
+      if(gra)DRZ.graj(9*tempo);
+    }
+    if(stan.w==='mapa'){
+      MAPA.scena.wlacz(true);
+      if(stan.o)MAPA.wybierz(stan.o.slice(2),marginesy());else MAPA.calosc(marginesy(),0,false);
+    }
+  });
   przeciaganie();
 }
 const czynna=()=>stan.w==='mapa'?MAPA.scena:DRZ.scena;
