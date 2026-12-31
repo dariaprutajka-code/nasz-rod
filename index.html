@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbfaf6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Nasz ród</title>
+<style>:root{--ink:#172e2a;--muted:#55645e;--paper:#fbfaf6;--card:#fff;--rule:#d8dcd4;--green:#10594f;--brick:#a53b25;--blue:#39658b;--gold:#885326;--wash:#e6f0ea;--display:Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font:19px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+body,h1,h2,p,ul{margin:0;padding:0}
+button,input,a{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #0064ab;outline-offset:2px}
+main:focus{outline:none}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:64px;padding:0 10px;background:var(--paper);max-width:640px;margin:auto}
+header button{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;flex:none}
+header button:active,header button:hover{background:var(--wash)}
+#bar{flex:1;display:flex;gap:4px;height:6px}
+#bar i{flex:1;background:var(--rule);border-radius:3px}
+#bar i.on{background:var(--green)}
+main{max-width:640px;margin:auto;padding:8px 18px 40px;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px);display:flex;flex-direction:column}
+header[hidden]+main{padding-top:26px;min-height:100vh;min-height:100dvh}
+h1{font:400 34px/1.14 var(--display);letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+h2{font:600 17px/1.3 inherit;font-size:17px;margin:22px 0 8px;color:var(--muted)}
+.sub{color:var(--muted);margin-top:8px}
+.who{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--muted)}
+.who b{display:block;color:var(--ink);font-weight:600}
+.grid{display:grid;gap:10px;margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.one{grid-template-columns:1fr}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tile{min-height:64px;padding:12px 14px;background:var(--card);border:1.5px solid var(--rule);border-radius:14px;display:flex;align-items:center;gap:12px;font-weight:600;line-height:1.25;transition:transform .12s,background .15s,border-color .15s;overflow-wrap:anywhere}
+.tile small{display:block;font-weight:400;font-size:15px;color:var(--muted);margin-top:2px}
+.tile svg{color:var(--green)}
+.tile:hover{border-color:#8fa79b}
+.tile:active{transform:scale(.97)}
+.tile.on{background:var(--green);border-color:var(--green);color:#fff}
+.tile.on small,.tile.on svg{color:#dcebe4}
+.three .tile,.five .tile,.mid{justify-content:center;text-align:center}
+.five .tile{padding:8px 2px}
+.three .tile{padding:10px 4px;font-size:17px;overflow-wrap:normal}
+h2+.grid{margin-top:0}
+.grid.trzy{grid-template-columns:repeat(auto-fit,minmax(108px,1fr))}
+.trzy .tile{justify-content:center;text-align:center;font-size:16px}
+.tile.up{flex-direction:column;gap:6px;padding:14px 4px;min-height:92px}
+.mark{display:block;margin-bottom:14px}
+.tick{margin-left:auto;width:28px;height:28px;border-radius:50%;border:2px solid #a9b7ae;flex:none;display:grid;place-items:center}
+.tick svg{width:18px;height:18px;opacity:0;stroke-width:2.6}
+.on .tick{background:#fff;border-color:#fff}
+.on .tick svg{opacity:1;color:var(--green)}
+.gap{border-style:dashed;border-color:var(--brick)}
+.foot{margin-top:auto;padding-top:22px;display:grid;gap:10px}
+.foot.two{grid-template-columns:1fr 1fr}
+.btn{min-height:62px;border-radius:16px;padding:12px 18px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;border:1.5px solid var(--ink);text-decoration:none;line-height:1.2}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff;min-height:70px;font-size:21px}
+.btn.main:hover{background:#0b473f}
+.btn.soft{border-color:transparent;background:#ecefe8}
+.btn:active{transform:scale(.98)}
+.foot.stick{margin-top:auto}
+.stick{position:sticky;bottom:0;z-index:2;background:linear-gradient(transparent,var(--paper) 18px);padding:22px 0 14px;margin-top:auto}
+.rings{margin:14px -6px 0;position:relative}
+.rings svg{display:block;width:100%;height:auto;max-width:460px;margin:auto;overflow:visible}
+.rings path{stroke:var(--paper);stroke-width:1.2;cursor:pointer;transition:opacity .2s}
+.rings path.sel{fill:var(--ink)!important}
+.rings text{font:600 15px "Segoe UI",system-ui,sans-serif;fill:var(--ink);pointer-events:none}
+.rings .c{font:400 21px var(--display);fill:#fff;text-anchor:middle}
+.note{min-height:56px;text-align:center;color:var(--muted)}
+.note b{color:var(--ink)}
+.stats{display:flex;gap:0;margin-top:16px;border-block:1px solid var(--rule)}
+.stats div{flex:1;padding:12px 4px;text-align:center;font-size:15px;color:var(--muted)}
+.stats div+div{border-left:1px solid var(--rule)}
+.stats b{display:block;font-weight:600;font-size:30px;line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
+.big{font-weight:600;font-size:88px;line-height:1;letter-spacing:-.05em;color:var(--green)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #a9b7ae}
+.dots i.on{background:var(--green);border-color:var(--green);animation:pop .4s both}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.4)}}
+.list{list-style:none;margin-top:10px;border-top:1px solid var(--rule)}
+.list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.list li span{flex:1}
+.list small{display:block;color:var(--muted);font-size:15px}
+.list button{width:56px;height:56px;display:grid;place-items:center;color:var(--muted);border-radius:50%}
+input,textarea{font:inherit;color:inherit;width:100%;min-height:62px;border-radius:14px;border:2px solid var(--green);padding:10px 16px;font-size:21px;background:#fff}
+@media(min-width:700px){main{padding-inline:0}h1{font-size:42px}.grid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.srOnly{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;border:0}
+.srOnly:focus-visible+label{outline:3px solid #0064ab;outline-offset:2px}
+#stan{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:20px;font-size:15px;z-index:9;white-space:nowrap}
+label.btn{margin-top:20px;cursor:pointer}
+main img{max-width:100%;border-radius:14px;display:block;margin-top:14px}
+.fact span{display:flex;flex-direction:column-reverse}
+.fact small{margin:0 0 2px}
+.fact svg{margin-left:auto}
+.wpis{border:1.5px solid var(--rule);border-radius:16px;background:var(--card);padding:16px;margin-top:14px}
+.wpis b{display:block;margin:4px 0 8px}
+.wpis small{color:var(--muted);font-size:15px}
+.wpis p{overflow-wrap:anywhere;white-space:pre-wrap}
+.wpis .bylo{color:var(--brick);text-decoration:line-through}
+.wpis .jest{font-size:23px;font-weight:600;color:var(--green)}
+.wpis .btn{width:100%;margin-top:0}
+.wpis>.btn{margin-top:12px;min-height:56px}
+.wpis .foot{padding-top:14px}
+</style>
+</head>
+<body>
+<header hidden><button id="back" aria-label="Wstecz"></button><div id="bar" role="progressbar" aria-label="Postęp"></div><button id="say" aria-label="Przeczytaj na głos"></button></header>
+<main tabindex="-1" aria-live="polite"></main>
+<noscript>Włącz JavaScript, aby zobaczyć drzewo.</noscript>
+<p id="stan" role="status" hidden></p>
+<script src="dane.js"></script>
+<script>
+(() => {
+// Zasady skrzynki zmian. Ten sam kod działa w arkuszu Google (serwer/Kod.gs), w trybie próbnym i w testach.
+const POLA={imie:'Imię',nazwisko:'Nazwisko',panienskie:'Nazwisko rodowe',po_mezu:'Nazwisko po mężu',ur:'Urodzenie',ur_miejsce:'Miejsce urodzenia',zm:'Śmierć',zm_miejsce:'Miejsce śmierci',grob:'Grób',
+  zajecie:'Zajęcie',wojna:'W czasie wojny',dzieci:'Liczba dzieci',malzenstwo:'Małżeństwo',historia:'Wspomnienie',zdjecie:'Zdjęcie',krewny:'Nowa osoba',blad:'Do poprawy',dom:'Ma w domu',telefon:'Chce opowiedzieć'};
+const WIELE=['historia','zdjecie','krewny','blad','telefon'];
+const KOLUMNY=['id','kiedy','kto','ktoId','osoba','nazwa','pole','bylo','jest','skad','status','decyzja','dane','plik'];
+function obsluz(spis,q,roman) {
+  const wszystkie=spis.wszystkie(), swoje=z=>z.ktoId===q.ja;
+  if(q.akcja==='lista')return {lista:wszystkie.filter(z=>z.status!=='wycofane' && (roman || z.status==='przyjęte' || swoje(z) && z.status==='czeka'))};
+  if(q.akcja==='plik') {
+    const z=wszystkie.find(x=>x.id===q.id);
+    if(!z || !(roman || swoje(z) || z.status==='przyjęte'))throw Error('Brak zdjęcia');
+    return {plik:spis.plik(q.id)};
+  }
+  if(q.akcja==='dodaj') {
+    if(!Array.isArray(q.zmiany) || q.zmiany.length>60)throw Error('Zła lista zmian');
+    for(const z of q.zmiany) {
+      if(!/^[a-z0-9]{8,24}$/.test(z.id) || !Object.prototype.hasOwnProperty.call(POLA,z.pole) || !/^[\p{L}0-9_]{1,80}$/u.test(z.osoba) || !/^[\p{L}0-9_]{1,80}$/u.test(z.ktoId))throw Error('Zła zmiana');
+      if(!z.jest || [z.jest,z.bylo,z.dane,z.skad,z.kto,z.nazwa].some(x=>x!=null && (typeof x!=='string' || x.length>6000)))throw Error('Zła treść');
+      // Powtórka po zerwanym połączeniu nie tworzy drugiego wpisu.
+      if(wszystkie.some(x=>x.id===z.id))continue;
+      if(z.obraz && !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{100,4000000}$/.test(z.obraz))throw Error('Złe zdjęcie');
+      if(WIELE.indexOf(z.pole)<0)for(const x of wszystkie)if(x.status==='czeka' && x.ktoId===z.ktoId && x.osoba===z.osoba && x.pole===z.pole){x.status='wycofane';spis.zapisz(x);}
+      const teraz=new Date().toISOString(), nowa={};
+      for(const k of KOLUMNY)nowa[k]=typeof z[k]==='string'?z[k]:'';
+      Object.assign(nowa,{kiedy:teraz,status:roman?'przyjęte':'czeka',decyzja:roman?teraz:'',plik:z.obraz?'tak':''});
+      if(z.obraz)spis.zapiszPlik(z.id,z.obraz);
+      spis.zapisz(nowa);wszystkie.push(nowa);
+    }
+    return {ok:true};
+  }
+  const z=wszystkie.find(x=>x.id===q.id);
+  if(q.akcja==='cofnij') {
+    if(z && swoje(z) && z.status==='czeka'){z.status='wycofane';spis.zapisz(z);}
+    return {ok:true};
+  }
+  if(q.akcja==='decyzja') {
+    if(!roman)throw Error('Zatwierdza tylko Roman');
+    if(!z || ['przyjęte','odrzucone','czeka'].indexOf(q.status)<0)throw Error('Zła decyzja');
+    z.status=q.status;z.decyzja=new Date().toISOString();spis.zapisz(z);return {ok:true};
+  }
+  throw Error('Nieznana akcja');
+}
+
+// Klucz przychodzi w linku (#k=…) i zostaje w tej przeglądarce. Bez niego dane i skany są nie do odczytania.
+const keep=(name,value)=>{try{if(value)localStorage.setItem(name,value);return localStorage.getItem(name)||'';}catch{return '';}};
+const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const otworz=(key,box)=>crypto.subtle.decrypt({name:'AES-GCM',iv:box.slice(0,12)},key,box.slice(12));
+let kluczSkanow;
+async function unlock() {
+  const box=bytes(window.SEJF);
+  for(const k of new Set([new URLSearchParams(location.hash.slice(1)).get('k'),keep('rod:klucz')]))if(k)try {
+    const key=await crypto.subtle.importKey('raw',bytes(k),'AES-GCM',false,['decrypt']);
+    const plain=await otworz(key,box);
+    kluczSkanow=key;keep('rod:klucz',k);return JSON.parse(new TextDecoder().decode(plain));
+  } catch {}
+  throw Error('Brak klucza');
+}
+// Zaszyfrowany skan jest skryptem, bo tylko tak wczyta się także z dysku, bez serwera.
+const skany=new Map();
+function skan(src) {
+  if(!skany.has(src))skany.set(src,new Promise((ok,no)=>{
+    const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();ok(window.SKANY[src]);};s.onerror=()=>{s.remove();skany.delete(src);no(Error('Brak skanu'));};document.head.append(s);
+  }).then(async tekst=>{delete window.SKANY[src];return URL.createObjectURL(new Blob([await otworz(kluczSkanow,bytes(tekst))],{type:'image/jpeg'}));}));
+  return skany.get(src);
+}
+
+// Zmiany od rodziny: kolejka w telefonie, skrzynka w arkuszu i nałożenie przyjętych zmian na drzewo.
+const pamiec=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,JSON.stringify(v));return JSON.parse(localStorage.getItem(k)||'null');}catch{return v===undefined?null:v;}};
+const nowyId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const ladnie=v=>String(v||'').replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$3.$2.$1');
+function skrzynka({url,klucz}) {
+  // Klucz Romana działa tylko wtedy, gdy otwiera stronę jako on. Dzięki temu może zobaczyć ją oczami innych.
+  const ja=()=>keep('rod:ja'), roman=()=>ja()==='p_user'?keep('rod:roman'):'';
+  // Bez adresu arkusza strona działa na próbę: te same zasady, zapis tylko w tej przeglądarce.
+  const proba={wszystkie:()=>pamiec('rod:proba')||[],zapisz(x){const a=this.wszystkie(),i=a.findIndex(z=>z.id===x.id);i<0?a.push(x):a[i]=x;pamiec('rod:proba',a);},
+    zapiszPlik:(id,d)=>pamiec('rod:plik:'+id,d),plik:id=>pamiec('rod:plik:'+id)||''};
+  async function wywolaj(akcja,dane={}) {
+    const q={akcja,ja:ja(),...dane};
+    if(!url)return obsluz(proba,q,!!roman());
+    const stop=new AbortController(),t=setTimeout(()=>stop.abort(),dane.zmiany?60000:12000);
+    try {
+      const r=await fetch(url,{method:'POST',body:JSON.stringify({klucz,roman:roman(),...q}),signal:stop.signal}),j=await r.json();
+      if(j.blad)throw Object.assign(Error(j.blad),{odmowa:true});
+      return j;
+    } finally {clearTimeout(t);}
+  }
+  let kolejka=pamiec('rod:kolejka')||[],trwa=null;
+  const stan=x=>dispatchEvent(new CustomEvent('skrzynka',{detail:x}));
+  async function wyslij() {
+    if(trwa)return trwa;
+    if(!kolejka.length)return true;
+    trwa=(async()=>{
+      while(kolejka.length) {
+        const [z]=kolejka;
+        try {stan('wysyłam');await wywolaj(z.cofa?'cofnij':'dodaj',z.cofa?{id:z.cofa}:{zmiany:[z]});}
+        catch(e) {if(!e.odmowa){stan('czeka');return false;}console.warn(e.message);}
+        kolejka=kolejka.filter(x=>x!==z);pamiec('rod:kolejka',kolejka);
+      }
+      stan('zapisane');return true;
+    })();
+    try {return await trwa;} finally {trwa=null;}
+  }
+  addEventListener('online',wyslij);setInterval(()=>kolejka.length&&wyslij(),20000);
+  const wstaw=z=>{kolejka.push(z);pamiec('rod:kolejka',kolejka);wyslij();return z.id;};
+  // Lista w pamięci zawiera też to, czego serwer jeszcze nie ma. Ekran nie czeka na sieć.
+  const znana=()=>pamiec('rod:lista')||[];
+  const miejscowa=z=>({bylo:'',skad:'',dane:'',...z,obraz:'',plik:z.obraz?'tak':'',status:roman()?'przyjęte':'czeka',decyzja:'',kiedy:new Date().toISOString()});
+  return {get roman(){return !!roman();},proba:!url,wyslij,znana,
+    dodaj:z=>{const n={id:nowyId(),ktoId:ja(),...z};pamiec('rod:lista',[...znana(),miejscowa(n)]);return wstaw(n);},
+    cofnij:id=>{pamiec('rod:lista',znana().filter(z=>z.id!==id));const i=kolejka.findIndex(z=>z.id===id);if(i>0){kolejka.splice(i,1);pamiec('rod:kolejka',kolejka);}else wstaw({cofa:id});},
+    decyzja:(id,status)=>wywolaj('decyzja',{id,status}),
+    plik:async id=>(kolejka.find(z=>z.id===id&&z.obraz)||{}).obraz||(await wywolaj('plik',{id})).plik,
+    // Ostatnia znana lista wystarcza, gdy nie ma internetu.
+    async lista() {
+      const przed=[...kolejka];let zSerwera;
+      try {zSerwera=(await wywolaj('lista')).lista;} catch {return znana();}
+      const wDrodze=[...new Set([...przed,...kolejka])], cofane=wDrodze.map(z=>z.cofa).filter(Boolean);
+      zSerwera=zSerwera.filter(z=>!cofane.includes(z.id));
+      return pamiec('rod:lista',zSerwera.concat(wDrodze.filter(z=>!z.cofa && !cofane.includes(z.id) && !zSerwera.some(x=>x.id===z.id)).map(miejscowa)));
+    }
+  };
+}
+// Autor widzi swoją poprawkę od razu, reszta rodziny po zgodzie Romana.
+function naloz(atlas,lista,ja='') {
+  const P=new Map(atlas.people.map(p=>[p.id,p]));
+  atlas.zmiany=lista.filter(z=>z.status!=='odrzucone');
+  const data=(p,typ,v)=>{
+    const [,rok,dzien,koniec]=v.match(/^(\d{4})(-\d\d-\d\d)?(?:–(\d{4}))?$/)||[];
+    if(!rok)return;
+    p[typ+'Year']=koniec?Math.round((+rok + +koniec)/2):+rok;p[typ+'Approx']=!!koniec;p[typ+'Qualifier']=koniec?'ABT':'EXACT';
+    if(dzien)p[typ+'Date']=v;else delete p[typ+'Date'];
+    if(typ==='death')p.living=false;
+  };
+  for(const z of lista.filter(z=>z.status==='przyjęte'||z.status==='czeka'&&z.ktoId===ja).sort((a,b)=>(a.decyzja||a.kiedy)<(b.decyzja||b.kiedy)?-1:1)) {
+    const p=P.get(z.osoba);if(!p)continue;
+    if(z.pole==='ur')data(p,'birth',z.jest);
+    if(z.pole==='zm')data(p,'death',z.jest);
+    if(z.pole==='ur_miejsce')p.birthPlace=z.jest;
+    if(z.pole==='zm_miejsce')p.deathPlace=z.jest;
+    if(z.pole==='grob')p.burialPlace=z.jest;
+    const nazwa={imie:'givenName',nazwisko:'surname',panienskie:'surname',po_mezu:'marriedName'}[z.pole];
+    if(nazwa) {
+      const stare=p[nazwa];p[nazwa]=z.jest;
+      p.name=stare && p.name.includes(stare)?p.name.replace(stare,()=>z.jest):p.givenName+' '+p.surname+(p.marriedName && p.marriedName!==p.surname?' ('+p.marriedName+')':'');
+    }
+    if(z.pole==='krewny' && z.dane)dodajKrewnego(z,p);
+  }
+  function dodajKrewnego(z,p) {
+    const {rola,imie,rok}=JSON.parse(z.dane), kobieta=/matka|córka|żona|siostra|wnuczka/.test(rola), id='n_'+z.id;
+    const F=atlas.families, moje=F.filter(f=>f.husband===p.id||f.wife===p.id), dom=F.find(f=>f.children.includes(p.id));
+    const rodzina=(m,k,dzieci)=>{const f={id:'f_'+z.id,husband:m,wife:k,children:dzieci,confidence:'family',hasMarriage:!!(m&&k),sources:[],images:[]};F.push(f);return f;};
+    let nazwisko='[nazwisko nieznane]';
+    if(rola==='ojciec'||rola==='matka') {
+      const strona=rola==='ojciec'?'husband':'wife', f=dom||rodzina(null,null,[p.id]);
+      if(f[strona])return;
+      f[strona]=id;f.hasMarriage=!!(f.husband&&f.wife);if(rola==='ojciec')nazwisko=p.surname;
+    } else if(rola==='mąż'||rola==='żona') {
+      const pusta=moje.find(f=>!f[kobieta?'wife':'husband']), f=pusta||rodzina(null,null,[]);
+      f[kobieta?'wife':'husband']=id;f[kobieta?'husband':'wife']=p.id;f.hasMarriage=true;
+    } else if(rola==='syn'||rola==='córka') {
+      const f=moje.length?moje[moje.length-1]:rodzina(p.sex==='F'?null:p.id,p.sex==='F'?p.id:null,[]);
+      f.children.push(id);const tata=P.get(f.husband);if(tata)nazwisko=tata.surname;
+    } else if((rola==='brat'||rola==='siostra') && dom){dom.children.push(id);nazwisko=(P.get(dom.husband)||p).surname;}
+    else return;
+    if(kobieta)nazwisko=nazwisko.replace(/(s|c|dz)ki$/,'$1ka');
+    const n={id,name:imie+' '+nazwisko,givenName:imie,surname:nazwisko,sex:kobieta?'F':'M',branch:p.branch,confidence:'family',living:/syn|córka/.test(rola)?!(rok&&+rok.slice(0,4)<1925)&&(p.living!==false||!p.birthYear||p.birthYear>1890):p.living!==false,sources:['Dopisane przez rodzinę · '+z.kto],images:[]};
+    if(rok)data(n,'birth',rok);
+    atlas.people.push(n);P.set(id,n);
+  }
+  return atlas;
+}
+// Dane do pytań powstają z tego samego drzewa. Hipotezy nie mają tu krewnych, więc nikt nie dostanie o nie pytania.
+function doPytan(atlas) {
+  const known=s=>s&&!/\[|nieznan/i.test(s)?s.replace(/\s*\([^)]*\)/g,'').trim():'';
+  const zywi=p=>p.living!==false, people=atlas.people, ids=new Set(people.filter(p=>p.confidence!=='hypothesis').map(p=>p.id));
+  return {total:people.length,families:atlas.families.filter(f=>f.confidence!=='hypothesis').map(f=>[ids.has(f.husband)?f.husband:null,ids.has(f.wife)?f.wife:null,
+      f.children.filter(c=>ids.has(c)&&!(f.unprovenChildren||[]).includes(c))]),
+    people:people.map(p=>{
+      const married=known(p.marriedName||''),surname=known(p.surname),given=known(p.givenName)===surname?'':known(p.givenName);
+      const maiden=!zywi(p)&&married&&!married.includes('/')&&married!==surname;
+      const last=maiden?married:zywi(p)&&known(p.name).includes('-')?known(p.name).split(' ').pop():surname||married;
+      const short=known(p.name).replace(/^prof\. /,'').split(' ')[0],first=given?zywi(p)&&short?short:given.split(' ')[0]:'';
+      const o={i:p.id,n:[first||'?',last].filter(Boolean).join(' '),g:given,s:surname,x:p.sex};
+      if(maiden&&surname)o.z=surname;
+      if(p.birthYear){if(zywi(p))o.hb=1;else{o.b=p.birthYear;if(p.birthApprox)o.ba=1;}}
+      if(zywi(p)){o.l=1;o.f=[...new Set([surname,married].filter(x=>x&&!x.includes('/')))];if(p.birthYear>2008)o.m=1;}
+      else{if(p.deathYear){o.d=p.deathYear;if(p.deathApprox)o.da=1;}if(p.burialPlace)o.u=1;}
+      return o;
+    })};
+}
+if(typeof module!=='undefined')module.exports={naloz,doPytan,ladnie};
+
+'use strict';
+// Czysta logika rodu: pokrewieństwo, luki i pytania. Bez DOM, sprawdzana w tests/rodzina_smoke.js.
+const GEN={tata:'taty',mama:'mamy',brat:'brata',siostra:'siostry',syn:'syna','córka':'córki',wnuk:'wnuka',wnuczka:'wnuczki',
+  prawnuk:'prawnuka',prawnuczka:'prawnuczki',kuzyn:'kuzyna',kuzynka:'kuzynki',wujek:'wujka',ciocia:'cioci',dziadek:'dziadka',babcia:'babci',
+  pradziadek:'pradziadka',prababcia:'prababci',bratanek:'bratanka',bratanica:'bratanicy',siostrzeniec:'siostrzeńca',siostrzenica:'siostrzenicy',
+  krewny:'krewnego',krewna:'krewnej',dalszy:'dalszego',dalsza:'dalszej','mąż':'męża','żona':'żony'};
+const genitive=s=>s.split(' ').map((w,i,a)=>i===0||/^dalsz/.test(a[0])&&i===1?GEN[w]||w:w).join(' ');
+
+function makeRod(data) {
+  const P=new Map(data.people.map(p=>[p.i,p])), parents=new Map(), kids=new Map(), mates=new Map();
+  const push=(m,k,v)=>{const a=m.get(k)||[];if(!a.includes(v))a.push(v);m.set(k,a);};
+  const link=([h,w,ch])=>{
+    if(h&&w){push(mates,h,w);push(mates,w,h);}
+    for(const c of ch)for(const x of [h,w])if(x){push(parents,c,x);push(kids,x,c);}
+  };
+  data.families.forEach(link);
+  const of=(m,id)=>m.get(id)||[];
+  const cache=new Map();
+  function up(id) {
+    if(cache.has(id))return cache.get(id);
+    const seen=new Map([[id,[]]]), queue=[id];
+    while(queue.length){const x=queue.shift();for(const p of of(parents,x))if(!seen.has(p)){seen.set(p,[...seen.get(x),p]);queue.push(p);}}
+    cache.set(id,seen);return seen;
+  }
+  function blood(u,t) {
+    const A=up(u),B=up(t);let best=null;
+    for(const [id,path] of A)if(B.has(id)&&(!best||path.length+B.get(id).length<best.a+best.b))best={a:path.length,b:B.get(id).length,pa:path,pb:B.get(id)};
+    return best;
+  }
+  function word(k,t) {
+    const m=P.get(t).x!=='F',s=(x,y)=>m?x:y,{a,b,pa,pb}=k,male=id=>P.get(id).x!=='F';
+    if(b===0)return ['',s('tata','mama'),s('dziadek','babcia'),s('pradziadek','prababcia'),s('prapradziadek','praprababcia')][a]||'przodek';
+    if(a===0)return ['',s('syn','córka'),s('wnuk','wnuczka'),s('prawnuk','prawnuczka')][b]||'potomek';
+    // Przodek na danym stopniu: 1 rodzic, 2 dziadkowie, 3 pradziadkowie.
+    const whose=n=>pa[n-1]&&(male(pa[n-1])?['taty','dziadka','pradziadka']:['mamy','babci','prababci'])[n-1];
+    const their=b>1&&male(pb[0]);
+    if(a===1)return [s('brat','siostra'),their?s('bratanek','bratanica'):s('siostrzeniec','siostrzenica'),s('wnuk','wnuczka')+' '+(male(pb[1]||pb[0])?'brata':'siostry')][b-1]||s('krewny','krewna');
+    if(a===2)return [s('wujek','ciocia'),s('kuzyn','kuzynka'),s('syn','córka')+' '+(their?'kuzyna':'kuzynki')][b-1]||s('dalszy kuzyn','dalsza kuzynka');
+    if(b===1)return whose(a-1)?s('brat','siostra')+' '+whose(a-1):s('krewny','krewna');
+    if(b===2&&whose(a-2))return s('kuzyn','kuzynka')+' '+whose(a-2);
+    return s('dalszy kuzyn','dalsza kuzynka');
+  }
+  function direct(u,t) {
+    const k=blood(u,t);
+    if(k)return {d:k.a+k.b,w:word(k,t),a:k.a};
+    let best=null;
+    for(const r of of(mates,t)){
+      const j=blood(u,r);if(!j)continue;
+      const w=j.a+j.b===0?P.get(t).x!=='F'?'mąż':'żona':j.a===2&&j.b===1?P.get(t).x!=='F'?'wujek':'ciocia':(P.get(t).x!=='F'?'mąż ':'żona ')+genitive(word(j,r));
+      if(!best||j.a+j.b+1<best.d)best={d:j.a+j.b+1,w,a:j.a};
+    }
+    return best;
+  }
+  function relation(u,t) {
+    const best=direct(u,t);if(best)return best;
+    for(const s of of(mates,u)){const r=direct(s,t);if(r)return {d:r.d+1,w:r.w+(P.get(s).x!=='F'?' męża':' żony'),a:r.a};}
+    return null;
+  }
+  // Przybliżony rok urodzenia z najbliższych krewnych. Służy tylko do doboru pytań i dekad.
+  function about(id,seen=new Set()) {
+    const p=P.get(id);if(p.b)return p.b;if(seen.has(id))return 0;seen.add(id);
+    for(const [m,shift] of [[parents,29],[kids,-29],[mates,0]]){
+      const years=of(m,id).map(x=>about(x,seen)).filter(Boolean);
+      if(years.length)return Math.round(years.reduce((a,b)=>a+b)/years.length)+shift;
+    }
+    return 0;
+  }
+  // Kolejność to waga pytania: najpierw to, bez czego nie ruszy szukanie w archiwach.
+  function gaps(p) {
+    const q=[], alone=!of(mates,p.i).length, childless=!of(kids,p.i).length;
+    if(!p.g)q.push('ng');
+    if(!p.s)q.push('ns');
+    if(p.l){
+      if(!p.hb)q.push('b');
+      if(!p.m&&alone)q.push('s');
+      if(!p.m&&childless)q.push('k');
+      return q;
+    }
+    if(!p.b)q.push('b');
+    if(!p.d)q.push('d');
+    if(!p.u)q.push('u');
+    const grown=!p.b||!p.d||p.d-p.b>17;
+    const born=about(p.i);
+    if(grown&&born&&born<1931&&(!p.d||p.d>1938))q.push('w');
+    if(grown)q.push('j');
+    if(grown&&childless)q.push('k');
+    return q;
+  }
+  const remembered=(p,r)=>r.a<4&&(p.l||(p.d?p.d>1934:!p.b||p.b>1884));
+  function pool(u) {
+    return data.people.filter(p=>p.i!==u).map(p=>({p,r:relation(u,p.i),q:gaps(p)}))
+      .filter(x=>x.r&&x.q.length&&remembered(x.p,x.r))
+      .sort((x,y)=>x.r.d-y.r.d||(y.p.d||y.p.b||0)-(x.p.d||x.p.b||0)||x.p.n.localeCompare(y.p.n,'pl'));
+  }
+  function plan(u,picks,answered={}) {
+    const own=[];
+    if(!of(parents,u).length)own.push({k:'pm',t:u},{k:'pf',t:u});
+    if(!P.get(u).hb)own.push({k:'b',t:u});
+    const rest=picks.flatMap(id=>gaps(P.get(id)).map(k=>({k,t:id})));
+    return [...own,...rest].filter(q=>!answered[q.k+':'+q.t]);
+  }
+  function ancestors(u) {
+    const out=[];let row=[[u,0]];
+    for(let g=0;row.length;g++){
+      row.forEach(([id,slot])=>out.push({id,g,slot}));
+      row=row.flatMap(([id,slot])=>of(parents,id).map(p=>[p,slot*2+(P.get(p).x==='F'?1:0)]));
+    }
+    return out;
+  }
+  function add(p,family){P.set(p.i,p);data.people.push(p);if(family)link(family);cache.clear();}
+  const near=u=>({rodzice:of(parents,u),'rodzeństwo':[...new Set(of(parents,u).flatMap(x=>of(kids,x)))].filter(x=>x!==u),
+    'mąż, żona':of(mates,u),dzieci:of(kids,u),wnuki:[...new Set(of(kids,u).flatMap(x=>of(kids,x)))]});
+  return {P,parents:id=>of(parents,id),kids:id=>of(kids,id),mates:id=>of(mates,id),relation,gaps,pool,plan,ancestors,add,near,about};
+}
+if(typeof module!=='undefined')module.exports={makeRod};
+
+// ---------- drobiazgi ----------
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+function el(tag,props={},...kids) {
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(props))if(v!=null&&v!==false)k.startsWith('on')?e.addEventListener(k.slice(2),v):e.setAttribute(k,v===true?'':v);
+  e.append(...kids.flat().filter(k=>k!=null&&k!==false));return e;
+}
+function svg(tag,props={},...kids){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(props))e.setAttribute(k,v);e.append(...kids);return e;}
+const ICON={back:'M15 5l-7 7 7 7',say:'M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11',ok:'M5 12.500l4.500 4.500L19 7.500',x:'M6 6l12 12M18 6L6 18',
+  phone:'M6 3h3l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v3a3 3 0 01-3 3A15 15 0 013 6a3 3 0 013-3z',plus:'M12 5v14M5 12h14',send:'M21 3L10 14M21 3l-7 18-4-7-7-4z',pen:'M4 20l1-4L16 5l3 3L8 19z',
+  farm:'M12 21V9M12 13c-4 0-6-2-6-6 4 0 6 2 6 6zm0-2c0-4 2-6 6-6 0 4-2 6-6 6zM5 21h14',rail:'M6 4h12v12H6zM6 10h12M9 16l-3 5m9-5l3 5M9 13h.010M15 13h.010',army:'M5 13a7 7 0 0114 0zM3 13h18M12 6V4M7 17h10',
+  school:'M3 9l9-5 9 5-9 5zM7 11.500V17c3 2 7 2 10 0v-5.500',shop:'M4 9l1-5h14l1 5M5 9v11h14V9M4 9h16M10 20v-6h4v6',office:'M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18',
+  factory:'M3 21V10l6 4v-4l6 4V4h5v17zM7 17h2m3 0h2',med:'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z',car:'M4 16v-4l2-5h12l2 5v4zM4 12h16M7 19v-3m10 3v-3',craft:'M14 6a4 4 0 005 5l-9 9-4-4 9-9M4 4l5 5',
+  sew:'M6 6a2.500 2.500 0 105 0 2.500 2.500 0 10-5 0M6 18a2.500 2.500 0 105 0 2.500 2.500 0 10-5 0M10 8l10 10M10 16L20 6',home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',more:'M6 12h.010M12 12h.010M18 12h.010',
+  photo:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.010',letter:'M3 6h18v12H3zM3 7l9 7 9-7',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',medal:'M8 3l4 7 4-7M12 10a5 5 0 100 10 5 5 0 000-10z',
+  mic:'M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3zM6 11a6 6 0 0012 0M12 17v4',tree:'M12 21v-9M12 12C7 12 5 9 5 5c5 0 7 3 7 7zm0 3c0-4 2-6 7-6 0 4-2 6-7 6z',people:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM3 20c0-4 3-6 6-6s6 2 6 6M16 11a3 3 0 100-6M17 14c3 0 4 2 4 5',
+  grave:'M7 21V9a5 5 0 0110 0v12M4 21h16M12 8v6M10 10.500h4'};
+const icon=n=>svg('svg',{class:'i',viewBox:'0 0 24 24','aria-hidden':'true'},svg('path',{d:ICON[n]}));
+const plural=(n,one,few,many)=>n===1?one:n%10>1&&n%10<5&&(n%100<12||n%100>14)?few:many;
+
+// ---------- imiona do wyboru, bez pisania ----------
+const NAMES={
+  M:'Adam Adrian Albert Aleksander Aleksy Alfred Alojzy Andrzej Antoni Apolinary Arkadiusz Artur Bartłomiej Bartosz Benedykt Bernard Błażej Bogdan Bogusław Bolesław Borys Bronisław Bruno Cezary Cyprian Czesław Damian Daniel Dariusz Dawid Dominik Edmund Edward Emil Eryk Eugeniusz Fabian Feliks Filip Franciszek Fryderyk Gabriel Grzegorz Gustaw Henryk Hieronim Hubert Ignacy Igor Ireneusz Iwo Jacek Jakub Jan Janusz Jarosław Jerzy Jędrzej Józef Julian Juliusz Kacper Kajetan Kamil Karol Kazimierz Klemens Konrad Konstanty Kornel Krystian Krzysztof Ksawery Lech Leon Leopold Lesław Leszek Lucjan Ludwik Łukasz Maciej Maksymilian Marcel Marcin Marek Marian Mariusz Mateusz Michał Mieczysław Mikołaj Miłosz Mirosław Nikodem Olaf Oliwier Oskar Patryk Paweł Piotr Przemysław Radosław Rafał Remigiusz Robert Roman Ryszard Sebastian Sławomir Stanisław Stefan Sylwester Szczepan Szymon Tadeusz Teodor Teofil Tomasz Tymon Tymoteusz Wacław Waldemar Wawrzyniec Wiesław Wiktor Wincenty Witold Władysław Włodzimierz Wojciech Zbigniew Zdzisław Zenon Zygmunt'.split(' '),
+  F:'Ada Adela Adrianna Agata Agnieszka Aldona Aleksandra Alicja Alina Amelia Anastazja Aneta Angelika Aniela Anna Antonina Apolonia Barbara Beata Bernadetta Blanka Bogumiła Bogusława Bożena Bronisława Cecylia Celina Czesława Danuta Daria Dominika Dorota Edyta Eleonora Elżbieta Emilia Eugenia Ewa Ewelina Felicja Feliksa Franciszka Gabriela Genowefa Grażyna Halina Hanna Helena Henryka Honorata Iga Ilona Irena Iwona Izabela Jadwiga Jagoda Janina Joanna Jolanta Józefa Judyta Julia Julianna Justyna Kamila Karolina Katarzyna Kazimiera Kinga Klara Klaudia Konstancja Kornelia Krystyna Laura Lena Leokadia Lidia Lucyna Ludwika Łucja Magdalena Maja Małgorzata Maria Marianna Mariola Marlena Marta Martyna Marzena Matylda Michalina Milena Mirosława Monika Nadia Natalia Nina Oliwia Olga Patrycja Paulina Pola Regina Renata Róża Rozalia Sabina Sandra Sara Stanisława Stefania Sylwia Teresa Urszula Wanda Weronika Wiesława Wiktoria Władysława Zenona Zofia Zuzanna'.split(' ')};
+const TOP={
+  Mo:'Jan Józef Stanisław Andrzej Kazimierz Tadeusz Henryk Franciszek Władysław Marian Jerzy Ryszard Zbigniew Edward Krzysztof'.split(' '),
+  Fo:'Maria Janina Anna Helena Krystyna Barbara Teresa Danuta Zofia Irena Halina Stanisława Jadwiga Elżbieta Ewa'.split(' '),
+  Mn:'Jakub Jan Antoni Szymon Michał Mateusz Kacper Filip Piotr Tomasz Paweł Marcin Adam Wojciech Aleksander'.split(' '),
+  Fn:'Zofia Zuzanna Julia Maja Hanna Anna Katarzyna Magdalena Aleksandra Natalia Agnieszka Joanna Monika Ewa Alicja'.split(' ')};
+
+// ---------- stan ----------
+let D,R,T,S,RAW,LISTA=[],me=null,A={},picks=[],queue=[],store=null,dalej=null;
+const P=id=>R.P.get(id), F=id=>P(id).x==='F', g=(id,m,f)=>F(id)?f:m;
+const save=()=>{try{if(store)localStorage.setItem(store,JSON.stringify({A,picks}));}catch{}};
+const stack=[];
+let zDrzewa='';
+function go(name,arg) {
+  stack.push({name,arg});history.pushState(stack.length,'');render();
+}
+function render(){
+  const {name,arg}=stack[stack.length-1],main=$('main');
+  try{speechSynthesis.cancel();}catch{}
+  main.replaceChildren();main.dataset.screen=name;
+  $('header').hidden=stack.length<2&&!zDrzewa;$('#bar').replaceChildren();
+  SCREEN[name](main,arg);scrollTo(0,0);main.focus({preventScroll:true});
+}
+addEventListener('popstate',()=>{if(stack.length>1){stack.pop();render();}});
+const back=()=>stack.length>1?history.back():zDrzewa&&location.assign('drzewo.html#'+zDrzewa);
+// Każda odpowiedź od razu idzie do skrzynki. Poprawiona odpowiedź wycofuje poprzednią.
+function answer(key,text,{pole,osoba=me,list,...reszta}={}) {
+  if(A[key]&&A[key].id)S.cofnij(A[key].id);
+  const id=text?S.dodaj({osoba,nazwa:P(osoba).n,kto:P(me).n,pole,jest:text,...reszta}):'';
+  A[key]={text,id,who:osoba,label:POLA[pole],list};save();przelicz();
+}
+// Drzewo z bazy plus zmiany od rodziny.
+function przelicz(lista=S.znana()) {LISTA=lista;T=naloz(JSON.parse(RAW),LISTA,keep('rod:ja'));D=doPytan(T);R=makeRod(D);}
+const odswiez=async()=>przelicz(await S.lista());
+const osoba=id=>T.people.find(p=>p.id===id);
+// Co drzewo mówi teraz. Zajęcie i wojna są tylko w zapisach rodziny.
+function obecne(id,k) {
+  const p=osoba(id),z=LISTA.filter(z=>z.osoba===id&&z.pole===k&&z.status!=='odrzucone').pop();
+  const v={imie:p.givenName,nazwisko:p.surname,panienskie:p.surname,po_mezu:p.marriedName,ur:p.birthDate||p.birthYear,ur_miejsce:p.birthPlace,zm:p.deathDate||p.deathYear,zm_miejsce:p.deathPlace,grob:p.burialPlace,zajecie:z&&z.jest,wojna:z&&z.jest}[k];
+  return v&&!/^\[/.test(v)?String(v):'';
+}
+const real=()=>Object.entries(A).filter(([,a])=>a.text);
+function bar(at,total){$('#bar').append(...Array.from({length:total},(_,i)=>el('i',{class:i<at?'on':null})));$('#bar').setAttribute('aria-valuenow',at);$('#bar').setAttribute('aria-valuemax',total);}
+
+// ---------- klocki ----------
+const tile=(label,fn,{sub,ic,on,cls=''}={})=>el('button',{class:'tile '+cls+(on?' on':''),onclick:fn},ic&&icon(ic),el('span',{},label,sub&&el('small',{},sub)));
+const btn=(label,fn,{ic,cls=''}={})=>el('button',{class:'btn '+cls,onclick:fn},ic&&icon(ic),label);
+const grid=(cls,...k)=>el('div',{class:'grid '+cls},...k);
+const h1=t=>el('h1',{},t);
+const treeLink=()=>el('a',{class:'btn',href:'drzewo.html'},icon('tree'),'Zobacz całe drzewo');
+const sub=t=>el('p',{class:'sub'},t);
+const years=p=>p.l?'':p.b||p.d?`${p.b?(p.ba?'ok. ':'')+p.b:'?'}–${p.d?(p.da?'ok. ':'')+p.d:'?'}`:'';
+const rel=id=>{const r=me&&id!==me&&R.relation(me,id);return r?r.w:'';};
+function about(id) {
+  if(id===me)return null;
+  const p=P(id),ps=R.parents(id).map(x=>P(x).n).join(' i ');
+  return el('div',{class:'who'},icon('people'),el('div',{},rel(id)&&el('b',{},rel(id)[0].toUpperCase()+rel(id).slice(1)),
+    [p.z&&'z domu '+p.z,years(p),ps&&'rodzice: '+ps].filter(Boolean).join(' · ')));
+}
+// Wybór wielu rzeczy. Zwraca siatkę i zestaw zaznaczonych.
+function many(items,chosen,cls='one') {
+  return grid(cls,...items.map(({v,label,sub,ic})=>{
+    const b=el('button',{class:'tile'+(chosen.has(v)?' on':''),'aria-pressed':String(chosen.has(v)),onclick:()=>{
+      chosen.has(v)?chosen.delete(v):chosen.add(v);b.classList.toggle('on',chosen.has(v));b.setAttribute('aria-pressed',String(chosen.has(v)));b.dispatchEvent(new Event('change',{bubbles:true}));
+    }},ic&&icon(ic),el('span',{},label,sub&&el('small',{},sub)),el('span',{class:'tick'},icon('ok')));
+    return b;
+  }));
+}
+// Imię: najczęstsze kafelki, potem litera, potem lista. Klawiatura nie jest potrzebna.
+function pickName(host,sex,old,done) {
+  const box=el('div');
+  const show=(list,cls='three')=>box.replaceChildren(grid(cls,...list));
+  const other=tile('Inne imię',()=>show([...new Set(NAMES[sex].map(n=>n[0]))].map(L=>
+    tile(L,()=>show(NAMES[sex].filter(n=>n[0]===L).map(n=>tile(n,()=>done(n))),'')) ),'five'),{ic:'more'});
+  show([...TOP[sex+(old?'o':'n')].map(n=>tile(n,()=>done(n)))]);
+  host.append(box);box.append(grid('one',other));
+}
+// Rok: dekada, potem ewentualnie dokładny rok.
+function pickYear(host,from,to,done,near=0) {
+  const box=el('div'),all=[];host.append(box);for(let y=from;y<=to;y+=10)all.push(y);
+  // Gdy znamy rodziców albo dzieci, wystarczy kilka pasujących dekad.
+  const fit=all.filter(y=>!near||y>near-28&&y<near+27),decades=fit.length>2?fit:all;
+  const name=y=>y<1920||y>=2000?`${y}–${y+9}`:`lata ${String(y).slice(2)}.`;
+  box.append(grid('',...decades.map(y=>tile(name(y),()=>{
+    box.replaceChildren(sub('A dokładniej?'),grid('five',...Array.from({length:10},(_,i)=>tile(String(y+i),()=>done(String(y+i))))),
+      grid('one',tile('Wystarczy tyle: '+name(y),()=>done(`${y}–${y+9}`),{cls:'mid'})));
+  },{sub:y>=1920&&y<2000?`${y}–${y+9}`:null,cls:'mid'}))));
+  if(decades!==all)box.append(grid('one',tile('Inny rok',()=>{box.remove();pickYear(host,from,to,done);},{ic:'more'})));
+}
+
+// Pisanie jest zawsze tylko dodatkiem do kafelków.
+function wpisz(ok,nazwa,{dlugi,teraz=dlugi,start=''}={}) {
+  const pole=()=>{
+    const i=el(dlugi?'textarea':'input',{'aria-label':nazwa,autocapitalize:dlugi?'sentences':'words',autocomplete:'off',maxlength:dlugi?5000:200,rows:dlugi?6:null});i.value=start;
+    const zapis=btn('Zapisz',()=>i.value.trim()?ok(i.value.trim()):i.focus(),{cls:'main'});
+    return [i,zapis];
+  };
+  if(teraz)return el('div',{class:'grid one'},...pole());
+  return tile('Wpiszę',function(){const [i,z]=pole();this.replaceWith(i,z);i.focus();},{ic:'pen'});
+}
+const MIESIACE='styczeń luty marzec kwiecień maj czerwiec lipiec sierpień wrzesień październik listopad grudzień'.split(' ');
+// Dokładna data: rok, a potem, jeśli ktoś wie, miesiąc i dzień.
+function pickDate(host,from,to,ok,near) {
+  const box=el('div');host.append(box);
+  pickYear(box,from,to,y=>{
+    if(y.length>4)return ok(y);
+    const bez=()=>grid('one',tile('Nie znam dnia',()=>ok(y),{cls:'mid'}));
+    box.replaceChildren(sub(y+'. Znasz miesiąc?'),grid('three',...MIESIACE.map((m,i)=>tile(m,()=>{
+      const mm=String(i+1).padStart(2,'0');
+      box.replaceChildren(sub(`${y}, ${m}. Który dzień?`),grid('five',...Array.from({length:new Date(+y,i+1,0).getDate()},(_,d)=>tile(String(d+1),()=>ok(`${y}-${mm}-${String(d+1).padStart(2,'0')}`)))),bez());
+    }))),bez());
+  },near);
+}
+
+// ---------- pytania ----------
+const JOBS=[['Rolnik','farm'],['Kolej','rail'],['Wojsko','army'],['Szkoła','school'],['Handel','shop'],['Biuro','office'],['Fabryka','factory'],['Szpital','med'],['Kierowca','car'],['Rzemiosło','craft'],['Szycie','sew'],['Dom, dzieci','home']];
+const GRAVES=['Lublin, Lipowa','Lublin, Majdanek','Lublin, Unicka','Lublin, inny','Kazimierz Dolny','Wąwolnica','Krzczonów','Inne miejsce w Polsce','Za granicą'];
+const WAR=[['Wojsko','army'],['Armia Krajowa','medal'],['Bataliony Chłopskie','farm'],['Obóz lub więzienie','grave'],['Roboty w Niemczech','factory'],['Nic takiego','ok']];
+const rodowe=id=>!!osoba(id).marriedName;
+const ASK={
+  ng:{t:()=>'Jak ma na imię?',pole:()=>'imie',ui:(h,id,ok)=>pickName(h,P(id).x,!P(id).l,ok)},
+  ns:{t:id=>rodowe(id)?`Jak ${P(id).n} ${g(id,'nazywał się','nazywała się')} przed ślubem?`:`Jak ma na nazwisko ${P(id).n}?`,pole:id=>rodowe(id)?'panienskie':'nazwisko',ui:(h,id,ok)=>{
+    const near=[...new Set([...R.parents(id),...R.mates(id),...R.parents(id).flatMap(R.mates)].map(x=>P(x).s).filter(Boolean))];
+    const own=rodowe(id)?[]:near;
+    h.append(grid('one',...own.map(s=>tile(s,()=>ok(s),{cls:'mid'})),wpisz(ok,'Nazwisko')));}},
+  b:{t:id=>id===me?`Kiedy ${g(id,'się urodziłeś','się urodziłaś')}?`:`Kiedy ${g(id,'urodził się','urodziła się')} ${P(id).n}?`,pole:()=>'ur',ui:(h,id,ok)=>P(id).l?pickYear(h,1920,2020,ok,R.about(id)):pickYear(h,1870,1980,ok,R.about(id))},
+  d:{t:id=>`Kiedy ${g(id,'zmarł','zmarła')} ${P(id).n}?`,pole:()=>'zm',ui:(h,id,ok)=>pickYear(h,Math.max(1930,Math.floor((P(id).b||0)/10)*10),2020,ok)},
+  u:{t:id=>`Gdzie leży ${P(id).n}?`,pole:()=>'grob',ui:(h,id,ok)=>h.append(grid('',...GRAVES.map(x=>tile(x,()=>ok(x)))))},
+  j:{t:id=>`Czym ${g(id,'zajmował się','zajmowała się')} ${P(id).n}?`,pole:()=>'zajecie',ui:(h,id,ok)=>h.append(grid('three',...JOBS.map(([x,i])=>tile(x,()=>ok(x),{ic:i,cls:'up'}))))},
+  w:{t:id=>`${P(id).n}: co ${g(id,'robił','robiła')} w czasie wojny?`,pole:()=>'wojna',ui:(h,id,ok)=>h.append(grid('',...WAR.map(([x,i])=>tile(x,()=>ok(x),{ic:i}))))},
+  k:{t:id=>P(id).l?`Ile dzieci ma ${P(id).n}?`:`Ile dzieci ${g(id,'miał','miała')} ${P(id).n}?`,pole:()=>'dzieci',ui:(h,id,ok)=>h.append(grid('three',...['0','1','2','3','4','5','6','7','8 i więcej'].map(x=>tile(x,()=>ok(x)))))},
+  s:{t:id=>`Czy ${P(id).n} ma ${g(id,'żonę','męża')}?`,pole:()=>'malzenstwo',ui:(h,id,ok)=>{
+    const box=el('div'),yes=tile('Tak',()=>{box.replaceChildren(sub('Jak ma na imię?'));pickName(box,F(id)?'M':'F',true,n=>ok(n,g(id,'żona','mąż')));},{cls:'mid'});
+    box.append(grid('one',yes,tile('Nie',()=>ok('nie'),{cls:'mid'})));h.append(box);}},
+  pm:{t:()=>'Jak ma na imię Twoja mama?',rola:'matka',pole:()=>'krewny',ui:(h,id,ok)=>pickName(h,'F',true,ok)},
+  pf:{t:()=>'Jak ma na imię Twój tata?',rola:'ojciec',pole:()=>'krewny',ui:(h,id,ok)=>pickName(h,'M',true,ok)}
+};
+
+// ---------- słoje: przodkowie jednej osoby ----------
+const LINE=[['#a53b25','#c9705c'],['#885326','#b98a5f'],['#10594f','#4e8b81'],['#39658b','#7598b6']];
+function rings(id) {
+  const all=R.ancestors(id),map=new Map(all.map(a=>[a.g+':'+a.slot,a])),deep=Math.max(...all.map(a=>a.g));
+  const C=200,r0=36,rows=Math.min(8,Math.max(5,deep)),w=(192-r0)/rows,arc=(r1,r2,a,b)=>{const pt=(r,t)=>`${(C+r*Math.sin(t)).toFixed(2)} ${(C-r*Math.cos(t)).toFixed(2)}`,big=b-a>Math.PI?1:0;
+    return `M${pt(r1,a)}A${r1} ${r1} 0 ${big} 1 ${pt(r1,b)}L${pt(r2,b)}A${r2} ${r2} 0 ${big} 0 ${pt(r2,a)}Z`;};
+  const pic=svg('svg',{viewBox:'0 0 400 400',role:'img','aria-label':`Słoje rodu. Każdy krąg to jedno pokolenie przodków. Znanych jest ${all.length-1}.`});
+  const note=el('p',{class:'note'},'Każdy krąg to jedno pokolenie. Stuknij pole.');
+  for(let gen=1;gen<=rows;gen++)for(let s=0;s<2**gen;s++){
+    const a=map.get(gen+':'+s);if(!a&&gen>4)continue;
+    const step=2*Math.PI/2**gen,q=gen>1?s>>(gen-2):s*2,[dark,light]=LINE[q];
+    const path=svg('path',{d:arc(r0+w*(gen-1),r0+w*gen,s*step,(s+1)*step),fill:a?gen%2?dark:light:'#eceee7'});
+    path.addEventListener('click',()=>{pic.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));path.classList.add('sel');
+      const p=a&&P(a.id),r=a&&R.relation(id,a.id);
+      note.replaceChildren(...(p?[el('b',{},p.n),el('br'),[r&&r.w,years(p),p.z&&'z domu '+p.z].filter(Boolean).join(' · ')]:['Tej osoby jeszcze nie znamy.']));});
+    pic.append(path);
+  }
+  pic.append(svg('circle',{cx:C,cy:C,r:r0-2,fill:'#172e2a'}));
+  const mid=svg('text',{x:C,y:C+7,class:'c'});mid.textContent=id===me?'Ty':P(id).n.split(' ')[0].slice(0,7);pic.append(mid);
+  // Nazwisko każdej ćwiartki w rogu.
+  [[390,22,'end'],[390,392,'end'],[10,392,'start'],[10,22,'start']].forEach(([x,y,anchor],i)=>{
+    const a=map.get('2:'+i);if(!a)return;const t=svg('text',{x,y,'text-anchor':anchor});t.textContent=P(a.id).z||P(a.id).s;t.style.fill=LINE[i][0];pic.append(t);});
+  return {pic:el('div',{class:'rings'},pic,note),count:all.length-1,deep,oldest:all.map(a=>P(a.id)).filter(p=>p.b).sort((a,b)=>a.b-b.b)[0]};
+}
+
+// Znak: te same słoje w miniaturze.
+function mark() {
+  const m=svg('svg',{viewBox:'0 0 80 80',width:76,height:76,class:'mark','aria-hidden':'true'});
+  [36,28,20,12].forEach((q,i)=>LINE.forEach(([dark,light],k)=>{const t=[k*90+4+i*9,k*90+80-i*7].map(d=>d*Math.PI/180),pt=a=>`${40+q*Math.sin(a)} ${40-q*Math.cos(a)}`;
+    m.append(svg('path',{d:`M${pt(t[0])}A${q} ${q} 0 0 1 ${pt(t[1])}`,stroke:i%2?light:dark,'stroke-width':5,'stroke-linecap':'round',fill:'none'}));}));
+  m.append(svg('circle',{cx:40,cy:40,r:5,fill:'#172e2a'}));return m;
+}
+
+// ---------- ekrany ----------
+const live=()=>D.people.filter(p=>p.l);
+const fold=s=>s.replace(/ska$/,'ski').replace(/cka$/,'cki').replace(/dzka$/,'dzki');
+function wczytaj(id) {
+  me=id;keep('rod:ja',id);store='rod:'+id;A={};picks=[];przelicz();
+  try{const s=JSON.parse(localStorage.getItem(store));if(s){A=s.A||{};picks=(s.picks||[]).filter(x=>R.P.has(x));}}catch{}
+}
+function setMe(id) {
+  wczytaj(id);const d=dalej||['home'];dalej=null;go(...d);
+}
+// Kogo można dopisać przy tej osobie. Rodzeństwo wymaga znanych rodziców.
+const DZIECI=[['Syn','M'],['Córka','F']];
+const role=id=>[...DZIECI,g(id,['Żona','F'],['Mąż','M']),...(R.parents(id).length?[['Brat','M'],['Siostra','F']]:[])];
+function surnames(main,title,lead,next) {
+  const by=new Map();
+  for(const p of live())for(const s of p.f&&p.f.length?p.f:['?']){const k=fold(s);by.set(k,[...(by.get(k)||[]),p]);}
+  main.append(h1(title),sub(lead),grid('wide',...[...by.keys()].filter(k=>k!=='?').sort((a,b)=>a.localeCompare(b,'pl')).map(k=>{
+    const forms=[...new Set(by.get(k).flatMap(p=>p.f).filter(s=>fold(s)===k))].sort();
+    return tile(forms.length>1?k+', '+k.replace(/i$/,'a'):forms[0],()=>next(by.get(k),k),{cls:'mid'});})));
+  if(by.has('?'))main.append(grid('one',tile('Znajdź mnie po imieniu',()=>next(by.get('?'),'')) ));
+}
+const persons=(list,fn)=>grid('one',...list.sort((a,b)=>a.n.localeCompare(b.n,'pl')).map(p=>{
+  const ps=R.parents(p.i).map(x=>P(x).n),ms=R.mates(p.i).map(x=>P(x).n);
+  return tile(p.n,()=>fn(p.i),{sub:ps.length?'rodzice: '+ps.join(' i '):ms.length?g(p.i,'żona: ','mąż: ')+ms.join(', '):null});}));
+const HAVE=[['Stare zdjęcia','photo'],['Listy, pocztówki','letter'],['Dokumenty, metryki','doc'],['Odznaczenia, mundur','medal'],['Papiery z wojny','army'],['Nagrania','mic'],['Zapiski o rodzinie','tree']];
+const HELP=[['Chętnie opowiem przez telefon','phone'],['Znam kogoś, kto wie więcej','people']];
+
+const SCREEN={
+  locked(main){main.append(h1('Ten link jest niepełny'),sub('Poproś osobę, która go wysłała, o cały link. Skopiuj go w całości, razem z końcówką.'));},
+  start(main) {
+    main.append(mark());
+    surnames(main,'Nasz ród',`${D.total} osób w jednym drzewie. Znajdź siebie: stuknij swoje nazwisko.`,(list,k)=>go('person',{list,k}));
+    main.append(grid('one',tile('Nie ma mnie tutaj',()=>go('newWho'),{ic:'plus',cls:'gap'})));
+  },
+  person(main,{list,k}) {
+    main.append(h1('Kim jesteś?'),persons(list,setMe),grid('one',tile('Nie ma mnie tutaj',()=>go('newWho'),{ic:'plus',cls:'gap'})));
+  },
+  newWho(main){surnames(main,'Kto jest Ci najbliższy?','Stuknij nazwisko kogoś z rodziny.',(list)=>go('newPerson',list));},
+  newPerson(main,list){main.append(h1('Kto to jest?'),persons(list,id=>go('newRole',id)));},
+  newRole(main,id) {
+    main.append(h1('Kim jesteś dla tej osoby?'),sub(P(id).n),grid('',...role(id).map(([w,x])=>tile(w,()=>go('newName',{id,w:w.toLowerCase(),x}),{cls:'mid'}))));
+  },
+  newName(main,{id,w,x}) {
+    main.append(h1('Jak masz na imię?'));
+    const ok=name=>{
+      const nr=nowyId(),ja='n_'+nr;keep('rod:ja',ja);
+      S.dodaj({id:nr,ktoId:ja,kto:name,osoba:id,nazwa:P(id).n,pole:'krewny',jest:`${w} ${name} (to ja)`,dane:JSON.stringify({rola:w,imie:name})});
+      setMe(ja);
+    };
+    pickName(main,x,false,ok);main.append(grid('one',wpisz(ok,'Imię')));
+  },
+  home(main) {
+    let who=me,r=rings(me);
+    if(!r.count){const kid=R.kids(me)[0]||R.mates(me)[0];if(kid&&R.parents(kid).length){who=kid;r=rings(kid);}}
+    const n=real().length,czeka=S.roman?LISTA.filter(z=>z.status==='czeka').length:0;
+    main.append(h1(P(me).n),sub(who===me?'Twoi przodkowie':'Przodkowie: '+P(who).n),r.pic,
+      el('div',{class:'stats'},el('div',{},el('b',{},r.count),r.count===1?'przodek':'przodków'),el('div',{},el('b',{},r.deep),plural(r.deep,'pokolenie','pokolenia','pokoleń')),r.oldest&&el('div',{},el('b',{},r.oldest.b),'najstarszy rok')),
+      el('div',{class:'foot'},czeka?btn(`Do zatwierdzenia (${czeka})`,()=>go('panel'),{ic:'pen',cls:'main'}):'',btn(n?'Dopowiedz więcej':'Pomóż uzupełnić',()=>go('family'),{cls:czeka?'':'main',ic:'plus'}),
+        treeLink(),n?btn(`Twoje odpowiedzi (${n})`,()=>go('end'),{ic:'ok'}):'',S.roman&&!czeka?btn('Historia zmian',()=>go('panel'),{ic:'pen'}):'',
+        btn(`To nie ja (${P(me).n.split(' ')[0]})`,()=>go('start'),{cls:'soft'})));
+  },
+  family(main) {
+    bar(1,5);main.append(h1('Czy to Twoja rodzina?'),sub('Widzisz błąd? Stuknij tę osobę.'));
+    for(const [title,ids] of Object.entries(R.near(me)))if(ids.length)main.append(el('h2',{},title[0].toUpperCase()+title.slice(1)),
+      grid('',...ids.map(i=>tile(P(i).n,()=>go('edit',i),{cls:P(i).g&&P(i).s?'':'gap',sub:!P(i).g?'brak imienia':!P(i).s?'brak nazwiska':null}))));
+    main.append(el('div',{class:'foot two stick'},btn('Kogoś brakuje',()=>go('add',me),{ic:'plus'}),btn('Zgadza się',()=>go('know'),{ic:'ok',cls:'main'})));
+  },
+  // Jak w Wikipedii: co wiemy o osobie i ołówek przy każdej informacji.
+  edit(main,id) {
+    const p=osoba(id),nieZyje=p.living===false,wiersze=['imie',...(F(id)?['panienskie','po_mezu']:['nazwisko']),'ur','ur_miejsce',...(nieZyje?['zm','zm_miejsce','grob']:[]),'zajecie',...(nieZyje?['wojna']:[])].map(k=>[k,ladnie(obecne(id,k))]);
+    main.append(h1(P(id).n),about(id)||'',grid('trzy',tile('Wspomnienie',()=>go('field',{id,k:'historia'}),{ic:'letter',cls:'up'}),tile('Zdjęcie',()=>go('field',{id,k:'zdjecie'}),{ic:'photo',cls:'up'}),tile('Krewny',()=>go('add',id),{ic:'plus',cls:'up'})),
+      el('h2',{},'Popraw albo uzupełnij'),grid('one',...wiersze.map(([k,v])=>{const t=tile(v||'Dodaj',()=>go('field',{id,k}),{sub:POLA[k],cls:v?'fact':'fact gap'});t.append(icon(v?'pen':'plus'));return t;})),
+      id===me?'':grid('one',nieZyje?'':tile('Ta osoba już nie żyje',()=>go('field',{id,k:'zm'}),{ic:'grave'}),tile('To nie jest nasza rodzina',()=>go('skad',{id,k:'blad',v:'to nie jest nasza rodzina'}),{ic:'x'})),
+      el('div',{class:'foot'},el('a',{class:'btn',href:'drzewo.html#'+id},icon('tree'),'Wróć do drzewa')));
+  },
+  field(main,{id,k}) {
+    const p=osoba(id),n=P(id).n,ok=v=>go('skad',{id,k,v}),dalejFoto=(v,obraz)=>go('skad',{id,k,v,obraz});
+    const miejsca=()=>grid('',...['Lublin','Kazimierz Dolny','Wąwolnica','Krzczonów','Janowiec','Warszawa'].map(x=>tile(x,()=>ok(x))),wpisz(ok,'Miejscowość',{start:obecne(id,k)}));
+    const tytul={imie:`${n}: jakie imię?`,nazwisko:`${n}: jakie nazwisko?`,panienskie:`${n}: nazwisko przed ślubem?`,po_mezu:`${n}: nazwisko po mężu?`,ur_miejsce:`Gdzie ${g(id,'urodził się','urodziła się')} ${n}?`,zm_miejsce:`Gdzie ${g(id,'zmarł','zmarła')} ${n}?`,historia:`${n}: co pamiętasz?`,zdjecie:`${n}: dodaj zdjęcie`}[k];
+    const pytanie={ur:'b',zm:'d',grob:'u',zajecie:'j',wojna:'w'}[k];
+    main.append(h1(tytul||ASK[pytanie].t(id)),about(id)||'');
+    if(k==='ur')pickDate(main,p.living===false?1700:1920,2020,ok,R.about(id));
+    else if(k==='zm')pickDate(main,p.living===false?1700:1930,2020,ok,p.birthYear?p.birthYear+55:0);
+    else if(k==='ur_miejsce'||k==='zm_miejsce')main.append(miejsca());
+    else if(k==='imie'){main.append(grid('one',wpisz(ok,'Imię',{start:obecne(id,k)})));pickName(main,P(id).x,!P(id).l,ok);}
+    else if(k==='nazwisko'||k==='panienskie'||k==='po_mezu')main.append(grid('one',wpisz(ok,'Nazwisko',{start:obecne(id,k),teraz:true})));
+    else if(k==='historia')main.append(sub('Możesz dyktować: stuknij mikrofon na klawiaturze.'),wpisz(ok,'Wspomnienie',{dlugi:true}));
+    else if(k==='zdjecie')foto(main,n,dalejFoto);
+    else {ASK[pytanie].ui(main,id,ok);main.append(grid('one',wpisz(ok,POLA[k])));}
+  },
+  skad(main,{id,k,v,obraz}) {
+    const bylo=WIELE.includes(k)?'':obecne(id,k);
+    main.append(h1('Skąd to wiesz?'),sub(`${P(id).n}. ${POLA[k]}: ${v.length>80?v.slice(0,80)+'…':ladnie(v)}`),grid('one',...['Sam pamiętam|Sama pamiętam','Ktoś mi opowiadał','Mam dokument lub zdjęcie','Widać na grobie','Nie jestem pewien|Nie jestem pewna'].map(x=>{
+      const t=x.split('|')[F(me)?1:0]||x;return tile(t,()=>{answer(`${k}:${id}:${nowyId()}`,v,{osoba:id,pole:k,skad:t.toLowerCase(),bylo,...(obraz?{obraz}:{})});go('saved',id);});})));
+  },
+  saved(main,id) {
+    main.append(h1('Zapisane. Dziękuję!'),sub(S.roman?'Zmiana jest już w drzewie.':'Roman zatwierdzi zmianę i zobaczy ją cała rodzina.'),
+      el('div',{class:'foot'},btn('Popraw coś jeszcze',()=>go('edit',id),{cls:'main',ic:'pen'}),el('a',{class:'btn',href:'drzewo.html#'+id},icon('tree'),'Wróć do drzewa')));
+  },
+  add(main,id=me) {
+    const rodzice=R.parents(id).map(x=>P(x).x),kto=[...[['Ojciec','M'],['Matka','F']].filter(([,x])=>!rodzice.includes(x)),...role(id),...(R.kids(id).length?[['Wnuk','M'],['Wnuczka','F']]:[])];
+    main.append(h1('Kogo brakuje?'),sub(id===me?'Kim jest dla Ciebie?':'Kim jest dla: '+P(id).n+'?'),grid('',...kto.map(([w,x])=>tile(w,()=>/^Wnu/.test(w)?go('addVia',{id,x}):go('addName',{w,x,id}),{cls:'mid'}))));
+  },
+  addVia(main,{id,x}){main.append(h1('Czyje to dziecko?'),grid('one',...R.kids(id).map(c=>tile(P(c).n,()=>go('addName',{w:x==='M'?'Syn':'Córka',x,id:c}),{cls:'mid'}))));},
+  addName(main,{w,x,id}){main.append(h1(`${w}: jakie imię?`),id===me?'':sub(P(id).n));const ok=name=>go('addYear',{w,name,id});pickName(main,x,!/Syn|Córka/.test(w),ok);main.append(grid('one',wpisz(ok,'Imię')));},
+  addYear(main,{w,name,id}) {
+    const done=y=>{const rola=w.toLowerCase();answer('add:'+nowyId(),`${rola} ${name}${y?', ur. '+y:''}`,{osoba:id,pole:'krewny',dane:JSON.stringify({rola,imie:name,rok:y})});go('added',id);};
+    const stary=osoba(id).living===false||/Ojciec|Matka/.test(w);
+    main.append(h1(`${name}: rok urodzenia?`));pickYear(main,stary?1700:1920,2020,done,(R.about(id)||0)+({Syn:29,'Córka':29,Ojciec:-29,Matka:-29}[w]||0)*(R.about(id)?1:0));main.append(el('div',{class:'foot stick'},btn('Nie wiem',()=>done(''),{cls:'soft'})));
+  },
+  added(main,id){main.append(h1('Zapisane'),sub('Dodać kolejną osobę?'),el('div',{class:'foot'},btn('Tak, dodam',()=>go('add',id),{ic:'plus'}),!zDrzewa?btn('Idę dalej',()=>go('know'),{cls:'main'}):el('a',{class:'btn main',href:'drzewo.html#'+id},'Wróć do drzewa')));},
+  know(main) {
+    bar(2,5);const all=R.pool(me),chosen=new Set(picks);let shown=10;
+    const next=btn('',()=>{picks=[...chosen];save();queue=R.plan(me,picks,A);if(queue.length>12)queue=spread(queue,12);queue.length?go('q',0):go('have');},{cls:'main'});
+    const label=()=>{next.textContent=chosen.size?`Dalej (${chosen.size})`:'Nikogo, dalej';};
+    const items=()=>all.slice(0,shown).map(({p,r})=>({v:p.i,label:p.n,sub:[r.w,years(p)].filter(Boolean).join(' · ')}));
+    let list=many(items(),chosen);
+    const more=tile('Pokaż dalszą rodzinę',()=>{shown+=14;const fresh=many(items(),chosen);list.replaceWith(fresh);list=fresh;if(shown>=all.length)more.remove();},{ic:'more'});
+    main.append(h1('Kogo znasz lub pamiętasz?'),sub('Zaznacz. Zapytam tylko o te osoby.'),list);
+    if(all.length>shown)main.append(grid('one',more));
+    main.addEventListener('change',label);label();main.append(el('div',{class:'stick'},next));
+    next.style.width='100%';
+  },
+  q(main,i) {
+    const {k,t}=queue[i],Q=ASK[k],key=k+':'+t,next=()=>i+1<queue.length?go('q',i+1):go('have');
+    bar(i+1,queue.length);
+    main.append(h1(Q.t(t)),about(t)||'');
+    const opis={osoba:t,pole:Q.pole(t),skad:'odpowiedź na pytanie'};
+    Q.ui(main,t,(v,rola=Q.rola)=>{answer(key,rola?`${rola} ${v}`:v,rola?{...opis,pole:'krewny',dane:JSON.stringify({rola,imie:v})}:opis);next();});
+    main.append(el('div',{class:'foot two stick'},btn('Nie wiem',()=>{answer(key,'');next();},{cls:'soft'}),btn('Wolę powiedzieć',()=>{answer(key,POLA[Q.pole(t)].toLowerCase(),{osoba:t,pole:'telefon'});next();},{ic:'phone',cls:'soft'})));
+  },
+  have(main) {
+    bar(4,5);const chosen=new Set((A.have&&A.have.list)||[]);
+    main.append(h1('Co masz w domu?'),sub('Zaznacz wszystko, co się zgadza.'),many(HAVE.map(([v,ic])=>({v,label:v,ic})),chosen),el('h2',{},'I jeszcze'),many(HELP.map(([v,ic])=>({v,label:v,ic})),chosen),
+      el('div',{class:'stick'},btn('Dalej',()=>{answer('have',[...chosen].join(', ').toLowerCase(),{pole:'dom',list:[...chosen]});go('end');},{cls:'main'})));
+    main.querySelector('.stick .btn').style.width='100%';
+  },
+  end(main) {
+    bar(5,5);const list=real(),n=list.length,missing=Math.min(120,R.plan(me,R.pool(me).map(x=>x.p.i)).length);
+    if(!n){main.append(h1('Dziękuję, że jesteś'),sub('Nic dziś nie dodajesz. To też w porządku.'),el('div',{class:'foot'},btn('Spróbuję jeszcze raz',()=>go('know'),{cls:'main'})));return;}
+    main.append(el('div',{class:'big'},'+'+n),h1(plural(n,'nowa informacja o rodzie','nowe informacje o rodzie','nowych informacji o rodzie')),
+      el('div',{class:'dots','aria-hidden':'true'},...Array.from({length:Math.max(missing,n)},(_,i)=>el('i',{class:i<n?'on':null,style:i<n?`animation-delay:${i*60}ms`:null}))),
+      sub('Puste kółka to luki w Twojej części rodziny.'),
+      A.have&&A.have.list.some(x=>/zdjęcia|Listy|Dokumenty|wojny|Zapiski/.test(x))?el('div',{class:'who'},icon('photo'),el('div',{},el('b',{},'Masz stare zdjęcia lub papiery?'),'Znajdź osobę w drzewie i stuknij „Zdjęcie”.')):'',
+      el('div',{class:'foot',style:'margin-top:0'},el('div',{class:'who'},icon('ok'),el('div',{},el('b',{},'Wszystko zapisane'),'Nic nie musisz wysyłać.')),btn('Odpowiem na więcej',()=>go('know'),{ic:'plus',cls:'main'}),treeLink()),
+      el('h2',{},'Twoje odpowiedzi'),el('ul',{class:'list'},...list.map(([k,a])=>{const li=el('li',{},el('span',{},ladnie(a.text),el('small',{},[a.who&&P(a.who)&&(a.who===me?'':P(a.who).n),a.label].filter(Boolean).join(' · '))),
+        el('button',{'aria-label':'Usuń: '+a.text,onclick:()=>{S.cofnij(a.id);delete A[k];save();przelicz();render();}},icon('x')));return li;})));
+  },
+  // Tylko dla Romana. Klucz sprawdza arkusz, nie ta strona.
+  panel(main) {
+    const czeka=LISTA.filter(z=>z.status==='czeka'),po=LISTA.filter(z=>z.status!=='czeka').sort((a,b)=>a.decyzja<b.decyzja?1:-1);
+    const dzien=t=>new Date(t).toLocaleDateString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+    const decyzja=(z,status)=>async e=>{e.currentTarget.disabled=true;try{await S.decyzja(z.id,status);await odswiez();render();}catch(x){e.target.textContent='Nie udało się: '+x.message;}};
+    const karta=z=>{
+      const k=el('article',{class:'wpis'},el('small',{},`${z.kto} · ${dzien(z.kiedy)}`),el('b',{},`${z.nazwa} · ${POLA[z.pole]}`),z.bylo?el('p',{class:'bylo'},ladnie(z.bylo)):'',el('p',{class:'jest'},ladnie(z.jest)),z.skad?el('small',{},z.skad):'');
+      if(z.plik)S.plik(z.id).then(src=>k.append(el('img',{src,alt:z.jest})),()=>k.append(sub('Nie udało się wczytać zdjęcia.')));
+      k.append(z.status==='czeka'?el('div',{class:'foot two'},btn('Odrzuć',decyzja(z,'odrzucone'),{ic:'x',cls:'soft'}),btn('Przyjmij',decyzja(z,'przyjęte'),{ic:'ok',cls:'main'})):btn(z.status==='przyjęte'?'Przyjęte. Cofnij':'Odrzucone. Cofnij',decyzja(z,'czeka'),{cls:'soft'}));
+      return k;
+    };
+    main.append(h1(czeka.length?`Do zatwierdzenia: ${czeka.length}`:'Wszystko sprawdzone'),...czeka.map(karta));
+    if(po.length)main.append(el('h2',{},'Historia'),...po.slice(0,60).map(karta));
+    main.append(el('div',{class:'foot'},treeLink(),btn('Pobierz kopię całego archiwum',()=>{
+      const a=el('a',{download:`archiwum-rodu-${new Date().toISOString().slice(0,10)}.json`,href:URL.createObjectURL(new Blob([JSON.stringify({...T,wszystkieZmiany:LISTA},null,1)],{type:'application/json'}))});a.click();
+    },{ic:'doc',cls:'soft'})));
+  }
+};
+function foto(main,n,ok) {
+  const wybor=el('input',{type:'file',accept:'image/*',id:'plik',class:'srOnly'}),box=el('div');
+  wybor.onchange=()=>{
+    const f=wybor.files[0];if(!f)return;const czytaj=new FileReader();
+    czytaj.onload=()=>{const i=new Image();i.onerror=()=>box.replaceChildren(sub('Tego pliku nie da się otworzyć. Wybierz zdjęcie.'));i.onload=()=>{
+      const s=Math.min(1,1600/Math.max(i.width,i.height)),c=el('canvas',{width:Math.round(i.width*s),height:Math.round(i.height*s)});
+      c.getContext('2d').drawImage(i,0,0,c.width,c.height);const obraz=c.toDataURL('image/jpeg',.78);
+      box.replaceChildren(el('img',{src:obraz,alt:'Podgląd'}),el('h2',{},'Co jest na zdjęciu?'),grid('',...[`Portret: ${n}`,'Zdjęcie rodzinne','Dokument','Grób','Dom, miejsce','List, kartka'].map(x=>tile(x,()=>ok(x,obraz))),wpisz(v=>ok(v,obraz),'Opis')));
+    };i.src=czytaj.result;};czytaj.readAsDataURL(f);
+  };
+  main.append(wybor,el('label',{class:'btn main',for:'plik'},icon('photo'),'Wybierz lub zrób zdjęcie'),box);
+}
+// Przy długiej liście każda zaznaczona osoba dostaje po równo, bez skakania między osobami.
+function spread(list,max) {
+  const by=new Map();list.forEach(q=>by.set(q.t,[...(by.get(q.t)||[]),q]));
+  const take=new Map([...by.keys()].map(k=>[k,0]));let n=0;
+  while(n<max)for(const [k,qs] of by)if(n<max&&take.get(k)<qs.length){take.set(k,take.get(k)+1);n++;}
+  return [...by].flatMap(([k,qs])=>qs.slice(0,take.get(k)));
+}
+// ---------- start ----------
+$('#back').append(icon('back'));$('#back').onclick=back;
+$('#say').append(icon('say'));
+$('#say').onclick=()=>{try{const u=new SpeechSynthesisUtterance($('main').innerText.replace(/\n+/g,'. '));u.lang='pl-PL';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch{}};
+$('#say').hidden=!('speechSynthesis' in window);
+const napis=$('#stan');let znika;
+addEventListener('skrzynka',({detail})=>{clearTimeout(znika);napis.hidden=false;napis.textContent={'wysyłam':'Zapisuję…',zapisane:'Zapisano',czeka:'Brak internetu. Zapiszę, gdy wróci.'}[detail];if(detail==='zapisane')znika=setTimeout(()=>{napis.hidden=true;},1500);});
+unlock().then(async d=>{
+  const args=new URLSearchParams(location.hash.slice(1)),ja=args.get('ja'),kogo=args.get('popraw'),pole=args.get('pole');
+  if(ja)keep('rod:ja',ja);
+  if(args.get('roman'))keep('rod:roman',args.get('roman'));
+  // Klucze zostają w pamięci tej przeglądarki, a znikają z paska adresu.
+  history.replaceState(0,'',keep('rod:klucz')&&location.hash?location.pathname:location.href);
+  RAW=JSON.stringify(d.atlas);S=skrzynka(d);przelicz();
+  if(args.has('panel'))dalej=['panel'];
+  if(kogo&&R.P.has(kogo)){
+    const rola={ojciec:['Ojciec','M'],matka:['Matka','F']}[pole];zDrzewa=kogo;
+    dalej=rola?['addName',{w:rola[0],x:rola[1],id:kogo}]:pole==='krewny'?['add',kogo]:pole&&POLA[pole]?['field',{id:kogo,k:pole}]:['edit',kogo];
+  }
+  const kto=keep('rod:ja');
+  if(kto&&R.P.has(kto)&&P(kto).l){wczytaj(kto);const [name,arg]=dalej||['home'];dalej=null;stack.push({name,arg});}
+  else stack.push({name:'start'});
+  render();
+  // Świeże zmiany dochodzą w tle. Odświeżają tylko ekrany, na których nikt nic nie wybiera.
+  const przed=JSON.stringify(LISTA);await S.wyslij();await odswiez();
+  if(przed!==JSON.stringify(LISTA)&&['start','home','panel'].includes(stack[stack.length-1].name))render();
+},()=>{stack.push({name:'locked'});render();});
+
+})();
+</script>
+</body></html>

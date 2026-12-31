@@ -1,0 +1,1 @@
+Zaszyfrowane archiwum rodzinne.
