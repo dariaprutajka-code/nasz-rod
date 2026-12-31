@@ -998,7 +998,9 @@ async function decyzja(z,status) {
 }
 
 // ---------- klocki strony ----------
-const kto=z=>z.ktoId===me?'Ty':P(z.ktoId)?pierwsze(z.ktoId):String(z.kto||'').split(' ')[0];
+// Tata i syn mają to samo imię, więc pod wpisami trzeba ich odróżnić.
+const ROMANI={p_roman_reszel:'Roman senior',p_user:'Roman junior'};
+const kto=z=>z.ktoId===me?'Ty':ROMANI[z.ktoId]?ROMANI[z.ktoId]:P(z.ktoId)?pierwsze(z.ktoId):String(z.kto||'').split(' ')[0];
 const linia=id=>LINIA[O(id)?.branch]||'l1';
 const krag=(id,nazwa)=>el('span',{class:'krag '+(O(id)?linia(id):'l1'),'aria-hidden':'true'},(krotko(id)||nazwa||'?').replace(/[^\p{L} ]/gu,'').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join(''));
 const osobka=(id,dopis)=>el('button',{type:'button',class:'osobka',onclick:()=>otworz(id)},krag(id),el('span',{},el('b',{},krotko(id)),el('small',{},[dopis,lata(O(id))].filter(Boolean).join(' · '))));
@@ -1039,7 +1041,7 @@ function wiersz({osoba,o,pola=[o],tytul,tresc,puste='',wartosc,formularz,co=tytu
     puste?el('button',{type:'button',class:'pusty',onclick:()=>otworzSzuflade('popraw')},icon('plus'),el('span',{},puste)):el('div',{class:'srodek'},tytul&&!bezTytulu&&el('small',{class:'co'},tytul),tresc,ost&&el('small',{class:'kto'},`${ost.ktoId===me?'Twoja zmiana':'Od: '+kto(ost)}${ost.skad?' · '+ost.skad:''}`)),
     bezNarzedzi?'':el('div',{class:'narzedzia'},zgoda,pioro,dymek)),
     ...propozycje(osoba,pola).map(z=>propozycja(z,pola.length>1)),
-    ...odrzucone(osoba,pola).map(z=>el('p',{class:'cichy maly'},`Roman nie przyjął: ${ladnie(z.jest)}`)),
+    ...odrzucone(osoba,pola).map(z=>el('p',{class:'cichy maly'},`Roman junior nie przyjął: ${ladnie(z.jest)}`)),
     el('div',{class:'szuflada',inert:true},el('div',{class:'wnetrze'})));
   return r;
 }
@@ -1057,7 +1059,7 @@ function propozycja(z,zPolem=false) {
     z.plik&&el('button',{type:'button',class:'fotka','aria-label':'Powiększ zdjęcie',onclick:e=>nakladka('foto:'+z.id,e.currentTarget.querySelector('img'))},obraz(()=>S.plik(z.id),z.jest)),
     poparli&&el('p',{class:'cichy maly'},'Popiera: '+poparli),
     el('div',{class:'akcje'},S.roman?[btn('Przyjmij',()=>decyzja(z,'przyjęte'),{ic:'ok',cls:'main'}),btn('Odrzuć',()=>decyzja(z,'odrzucone'),{ic:'x'})]
-      :moja?[el('span',{class:'czeka'},'Czeka na Romana'),btn('Wycofaj',()=>cofnij(z.id),{cls:'cichy'})]
+      :moja?[el('span',{class:'czeka'},'Czeka na Romana juniora'),btn('Wycofaj',()=>cofnij(z.id),{cls:'cichy'})]
       :btn(moj?'Popierasz':'Popieram',()=>moj?cofnij(moj.id):wyslij({osoba:z.osoba,pole:'glos',jest:'popieram',dane:JSON.stringify({o})}),{ic:'ok',cls:moj?'on':''})));
 }
 
@@ -1091,7 +1093,7 @@ function formularz(osoba,pola,zamknij,{skadWiesz=true,osobaPola={}}={}) {
     if(pola.some(p=>p.k.zle)){pola.find(p=>p.k.zle).k.i.focus();return;}
     const zmienione=pola.filter((p,i)=>p.k.v&&p.k.v!==pierwotne[i]);if(!zmienione.length){blad.textContent='Najpierw coś zmień.';return pola[0].k.i.focus();}
     zamknij();for(const p of zmienione)wyslij({osoba:osobaPola[p.pole]||osoba,pole:p.pole,jest:p.k.v,bylo:WIELE.includes(p.pole)?'':p.bylo||'',skad:sk.v});
-    napisz(S.roman?'Zapisane w drzewie.':'Zapisane. Roman to zatwierdzi.');
+    napisz(S.roman?'Zapisane w drzewie.':'Zapisane. Roman junior to zatwierdzi.');
   };
   return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();zapisz();}},...pola.map(p=>p.k.w),skadWiesz&&sk.pole,blad,el('div',{class:'akcje'},el('button',{class:'btn main'},'Zapisz'),btn('Anuluj',zamknij,{cls:'cichy'})));
 }
@@ -1104,7 +1106,7 @@ const formaPola=(id,pole,nazwa,opcje={})=>z=>formularz(id,[{pole,bylo:opcje.tera
 function formaZdjecia(id) {return zamknij=>{
   const plik=el('input',{type:'file',accept:'image/*',class:'srOnly',id:'plik-'+nowyId()}),pokaz=el('div',{class:'podglad'}),opis=poleTekst({nazwa:'Co jest na zdjęciu?',podpowiedzi:['Portret','Zdjęcie rodzinne','Dokument','Grób','Dom','List']}),blad=el('p',{class:'cichy zle maly'});let dane='';
   plik.addEventListener('change',async()=>{const f=plik.files[0];if(!f)return;blad.textContent='';try{dane=await zmniejsz(f);pokaz.replaceChildren(el('img',{src:dane,alt:'Podgląd',class:'jest'}));}catch{blad.textContent='Tego pliku nie da się otworzyć. Wybierz zdjęcie.';}});
-  return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();if(!dane){blad.textContent='Najpierw wybierz zdjęcie.';return;}zamknij();wyslij({osoba:id,pole:'zdjecie',jest:opis.v||'Zdjęcie',obraz:dane});napisz(S.roman?'Zdjęcie dodane.':'Zdjęcie wysłane. Roman je zatwierdzi.');}},
+  return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();if(!dane){blad.textContent='Najpierw wybierz zdjęcie.';return;}zamknij();wyslij({osoba:id,pole:'zdjecie',jest:opis.v||'Zdjęcie',obraz:dane});napisz(S.roman?'Zdjęcie dodane.':'Zdjęcie wysłane. Roman junior je zatwierdzi.');}},
     plik,pokaz,el('label',{class:'btn',for:plik.id},icon('photo'),'Wybierz lub zrób zdjęcie'),opis.w,blad,el('div',{class:'akcje'},el('button',{class:'btn main'},'Zapisz'),btn('Anuluj',zamknij,{cls:'cichy'})));};}
 const ROLE=id=>{const ma=R.parents(id).map(x=>P(x).x);return [...[['ojciec','M'],['matka','F']].filter(([,x])=>!ma.includes(x)),g(id,['żona','F'],['mąż','M']),['syn','M'],['córka','F'],...(R.parents(id).length?[['brat','M'],['siostra','F']]:[])];};
 function formaKrewnego(id) {return (zamknij,rola='')=>{
@@ -1112,7 +1114,7 @@ function formaKrewnego(id) {return (zamknij,rola='')=>{
   const wybierz=r=>{rola=r;wyb.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.textContent===duza(r)));const sex=role.find(x=>x[0]===r)[1];imiona.replaceChildren(wyborImion(sex,O(id).living===false||/ojciec|matka/.test(r),n=>{imie.i.value=n;}));};
   const wyb=chipy(...role.map(([r])=>chip(duza(r),()=>wybierz(r))));if(rola)wybierz(rola);
   return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();if(!rola||!imie.v){blad.textContent=rola?'Wpisz albo wybierz imię.':'Wybierz, kto to jest.';return;}if(rok.zle)return rok.i.focus();zamknij();const y=rok.v;
-    wyslij({osoba:id,pole:'krewny',jest:`${rola} ${imie.v}${y?', ur. '+slownie(y):''}`,dane:JSON.stringify({rola,imie:imie.v,rok:y})});napisz(S.roman?'Dodane do drzewa.':'Dodane. Roman to zatwierdzi.');}},
+    wyslij({osoba:id,pole:'krewny',jest:`${rola} ${imie.v}${y?', ur. '+slownie(y):''}`,dane:JSON.stringify({rola,imie:imie.v,rok:y})});napisz(S.roman?'Dodane do drzewa.':'Dodane. Roman junior to zatwierdzi.');}},
     el('div',{class:'pole'},el('span',{class:'nazwa'},`Kim jest dla: ${krotko(id)}?`),wyb),imie.w,imiona,rok.w,blad,el('div',{class:'akcje'},el('button',{class:'btn main'},'Zapisz'),btn('Anuluj',zamknij,{cls:'cichy'})));};}
 
 // ---------- karta osoby ----------
@@ -1243,14 +1245,14 @@ const EKRAN={
     const karta=z=>el('article',{class:'zagadka',id:'z-'+z.id},wiersz({osoba:z.id,o:'zagadka',co:z.tytul,klasa:'dlugi',bezNarzedzi:true,tresc:zdaniem(el('h2',{},z.tytul),z.stan&&el('p',{class:'cichy'},z.stan),el('p',{},z.tekst),z.kroki&&el('ol',{class:'kroki'},z.kroki.map(k=>el('li',{},el('b',{},k[1]),' ',k[2]))),z.gdzie&&el('p',{class:'cichy maly'},'Gdzie szukać: '+z.gdzie))}),
       z.osoby.filter(x=>OS.has(x)).length?el('div',{class:'osobki'},z.osoby.filter(x=>OS.has(x)).slice(0,4).map(x=>osobka(x))):'',btn((n=>n?`Rozmowa: ${n}`:'Wiem coś o tym')(komentarze(z.id,'zagadka').length),e=>e.currentTarget.closest('.zagadka').querySelector('.wiersz').otworz('rozmowa'),{ic:'talk'}));
     return [el('h1',{},'Zagadki'),filtry([['szukamy','Szukamy'],['hipotezy','Hipotezy'],['legendy','Opowieści'],['pisma','Pisma']],f,k=>{filtr.zagadki=k;odswiez(true);}),
-      f==='pisma'?[el('p',{},`Roman wysłał ${T.letters.length} pism do archiwów i muzeów. Czekamy na odpowiedzi.`),el('ul',{class:'zrodla duze'},T.letters.map(l=>el('li',{},el('b',{},l.title),el('small',{},l.subject)))),sekcja('Co jeszcze sprawdzimy',el('ul',{class:'zrodla duze'},T.research.nextActions.map(a=>el('li',{},el('b',{},a.title),el('small',{},a.why)))))]:el('div',{class:'zagadki'},lista.map(karta))];
+      f==='pisma'?[el('p',{},`Roman junior wysłał ${T.letters.length} pism do archiwów i muzeów. Czekamy na odpowiedzi.`),el('ul',{class:'zrodla duze'},T.letters.map(l=>el('li',{},el('b',{},l.title),el('small',{},l.subject)))),sekcja('Co jeszcze sprawdzimy',el('ul',{class:'zrodla duze'},T.research.nextActions.map(a=>el('li',{},el('b',{},a.title),el('small',{},a.why)))))]:el('div',{class:'zagadki'},lista.map(karta))];
   },
   zmiany() {
     const cz=czeka(),f=filtr.zmiany||(cz.length?'czeka':'wszystko'),lista=(f==='czeka'?cz:LISTA.filter(z=>z.pole!=='glos'&&z.status!=='odrzucone'||z.status==='odrzucone'&&S.roman&&z.pole!=='glos')).slice().sort((a,b)=>a.kiedy<b.kiedy?1:-1).slice(0,120);
     pamiec('rod:widziane',new Date().toISOString());znaczek();
     const wpis=z=>el('article',{class:'wpis'},el('button',{type:'button',class:'cel',onclick:()=>idzDo(z)},el('span',{},el('b',{},nazwaCelu(z.osoba)),el('small',{},z.pole==='komentarz'?POLA[z.o]?'Rozmowa: '+POLA[z.o].toLowerCase():'Rozmowa':POLA[z.pole])),icon('next')),
       z.status==='czeka'?propozycja(z):el('div',{class:'glos'},krag(z.ktoId,z.kto),el('div',{},el('p',{class:'autor'},el('b',{},kto(z)),' ',el('small',{},kiedy(z.kiedy))),el('p',{},z.pole==='komentarz'?z.jest:slownie(z.jest).slice(0,400)),z.pole!=='komentarz'&&el('small',{class:'stan'},z.status==='odrzucone'?'Odrzucone':'W drzewie'),S.roman&&z.pole!=='komentarz'&&btn('Cofnij decyzję',()=>decyzja(z,'czeka'),{cls:'cichy'}))));
-    return [el('h1',{},cz.length?S.roman?`Do zatwierdzenia: ${cz.length}`:`Czeka na Romana: ${cz.length}`:'Zmiany'),filtry([['czeka',`Czekają ${cz.length}`],['wszystko','Wszystko']],f,k=>{filtr.zmiany=k;odswiez(true);}),
+    return [el('h1',{},cz.length?S.roman?`Do zatwierdzenia: ${cz.length}`:`Czeka na zgodę: ${cz.length}`:'Zmiany'),filtry([['czeka',`Czekają ${cz.length}`],['wszystko','Wszystko']],f,k=>{filtr.zmiany=k;odswiez(true);}),
       lista.length?el('div',{class:'wpisy'},lista.map(wpis)):el('div',{class:'pusto'},icon('ok'),el('p',{},f==='czeka'?'Nic nie czeka. Wszystkie propozycje są sprawdzone.':'Nikt jeszcze nic nie zmienił. Zacznij od siebie i rodziców.'),btn('Odpowiedz na pytania',()=>nakladka('pytania'),{cls:'main'})),
       S.roman?btn('Pobierz kopię archiwum',()=>{const a=el('a',{download:`archiwum-rodu-${new Date().toISOString().slice(0,10)}.json`,href:URL.createObjectURL(new Blob([JSON.stringify({...T,wszystkieZmiany:LISTA},null,1)],{type:'application/json'}))});a.click();},{ic:'save'}):''];
   }
@@ -1456,14 +1458,14 @@ function pytania() {
 // ---------- wygląd, próba, start ----------
 let napisT;
 function napisz(t) {const n=$('#stan');n.textContent=t;n.classList.add('widac');clearTimeout(napisT);napisT=setTimeout(()=>n.classList.remove('widac'),2600);}
-addEventListener('skrzynka',({detail})=>{const t={czeka:'Brak internetu. Zapiszę, gdy wróci.',odmowa:'Tego nie udało się zapisać. Daj znać Romanowi.'}[detail];if(t)napisz(t);});
+addEventListener('skrzynka',({detail})=>{const t={czeka:'Brak internetu. Zapiszę, gdy wróci.',odmowa:'Tego nie udało się zapisać. Daj znać Romanowi juniorowi.'}[detail];if(t)napisz(t);});
 function motyw(m,e) {
   const zrob=()=>{document.documentElement.dataset.motyw=m;keep('rod:motyw',m);$('meta[name=theme-color]').content=m==='jasny'?'#eef1ec':'#0b0e0d';PIEN?.motyw();MAPA?.motyw();if(e)wstecz();};
   if(!e||!document.startViewTransition||bezRuchu.matches)return zrob();
   document.documentElement.style.setProperty('--sx',e.clientX+'px');document.documentElement.style.setProperty('--sy',e.clientY+'px');document.documentElement.classList.add('zmianaMotywu');document.startViewTransition(zrob).finished.finally(()=>document.documentElement.classList.remove('zmianaMotywu'));
 }
 function banerProby() {
-  const b=$('#baner'),w=el('select',{'aria-label':'Kogo udajesz',onchange:()=>skonczWybor(w.value)},[...BLISCY.map(([id,t])=>[id,t]),['p_user','Roman']].map(([id,t])=>el('option',{value:id,selected:id===me},t)));
+  const b=$('#baner'),w=el('select',{'aria-label':'Kogo udajesz',onchange:()=>skonczWybor(w.value)},[...BLISCY.map(([id,t])=>[id,t]),['p_user','Roman (zatwierdza)']].map(([id,t])=>el('option',{value:id,selected:id===me},t)));
   if(![...w.options].some(o=>o.value===me))w.append(el('option',{value:me,selected:true},pierwsze(me)));
   b.hidden=false;b.replaceChildren(el('span',{},'To próba. Nic się nie zapisze.'),el('label',{},'Jesteś: ',w));document.body.classList.add('proba');
 }
