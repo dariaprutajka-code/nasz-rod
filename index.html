@@ -26,6 +26,8 @@ h1,h2,h3,p,ul,ol,blockquote{margin:0;padding:0}
 h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}
 button,input,textarea,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer;text-align:left;touch-action:manipulation}
+/* przytrzymanie palca pokazuje nasz opis, a nie menu telefonu */
+button,canvas,label.btn,.uchwyt,#film,#nawigacja{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 ::selection{background:var(--czeka);color:#0b0e0d}
 :focus{outline:none}
@@ -41,7 +43,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .btn:active,.chip:active,.osobka:active{transform:scale(.97)}
 .btn.main{background:var(--akcja);color:var(--naAkcji)}
 .btn.cichy{background:none;color:var(--cichy);padding-inline:12px}
-.btn.on{background:color-mix(in oklab,var(--ok) 24%,var(--pow2));color:var(--ok)}
+.btn.on{background:var(--pow3);color:var(--ok)}
 .okragly{border-radius:50%;width:56px;height:56px;padding:0;flex:none}
 .akcje{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .chipy{display:flex;flex-wrap:wrap;gap:8px}
@@ -57,26 +59,30 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .mala .n{font-weight:650;font-variant-numeric:tabular-nums;color:var(--czeka)}.mala.on .n{color:inherit}
 .mala.on{color:var(--ok)}
 .mala.czynna{background:var(--pow3);color:var(--tekst)}
-@media(hover:hover){.btn:hover,.chip:hover{background:color-mix(in oklab,var(--pow3) 80%,var(--tekst))}.btn.main:hover,.chip.on:hover{background:color-mix(in oklab,var(--akcja) 88%,var(--tlo))}.btn.cichy:hover{background:var(--pow3);color:var(--tekst)}.mala:hover,.kwadrat:hover{background:var(--pow3);color:var(--tekst)}.kafel:hover{background:color-mix(in oklab,var(--pow3) 70%,var(--pow2))}.osobka:hover,.pasek:hover,.cel:hover,.pusty:hover{background:var(--pow3)}.skan:hover img{transform:scale(1.04)}}
+@media(hover:hover){.btn.cichy:hover{background:var(--pow3);color:var(--tekst)}.mala:hover,.kwadrat:hover{background:var(--pow3);color:var(--tekst)}.osobka:hover,.pasek:hover,.cel:hover,.pusty:hover{background:var(--pow3)}.skan:hover img{transform:scale(1.04)}}
 
 /* scena */
 canvas{position:fixed;inset:var(--baner) 0 0;width:100%;height:calc(100dvh - var(--baner));touch-action:none;cursor:grab;outline-offset:-4px}
 canvas:active{cursor:grabbing}
 #baner{position:fixed;inset:0 0 auto;height:56px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;background:#ffc24a;color:#1d1400;font-size:.83rem;font-weight:600;line-height:1.2}
 #baner label{display:flex;align-items:center;gap:6px;flex:none}
-#baner select{height:44px;border:0;border-radius:10px;padding:0 8px;background:#1d1400;color:#fff;font-weight:600;max-width:42vw}
+#baner select{height:44px;border:0;border-radius:10px;padding:0 8px;background:#1d1400;color:#fff;font-size:16px;font-weight:600;max-width:42vw}
 #gora{position:fixed;z-index:5;top:calc(var(--baner) + 12px);left:12px;right:12px;display:flex;gap:8px}
 
 #gora::before{content:"";position:absolute;z-index:-1;inset:-12px -12px -22px;background:linear-gradient(var(--tlo) 78%,transparent);pointer-events:none}
 body:is([data-w=drzewo],[data-w=czas],[data-w=lista]) #gora::before{bottom:-76px;background:linear-gradient(var(--tlo) 82%,transparent)}
 #szukajka{flex:1;min-width:0;overflow:hidden;white-space:nowrap;display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:16px;background:var(--pow2);color:var(--cichy);font-weight:500}
+@media(max-width:379px),(max-height:460px) and (max-width:799px){
+  #szukajka{justify-content:center;gap:6px;padding:0 6px}
+  #szukajka span span{position:absolute;width:1px;overflow:hidden;clip-path:inset(50%)}
+}
 .kwadrat{width:52px;height:52px;border-radius:16px;background:var(--pow2);display:grid;place-items:center;flex:none;transition:background .18s}
 #rody{position:fixed;z-index:5;top:calc(var(--baner) + 72px);left:0;right:0;display:flex;gap:8px;overflow-x:auto;padding:2px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
 #rody::-webkit-scrollbar{display:none}
 .rod{flex:none;min-height:44px;padding:6px 14px;font-size:.88rem;background:var(--pow2);white-space:nowrap}
 .rod small{font-size:.8rem;font-variant-numeric:tabular-nums;color:inherit;opacity:.78}
 .kropka{width:11px;height:11px;border-radius:50%;flex:none}
-.kropka.l1,.wzor.l1{background:var(--l1)}.kropka.l2,.wzor.l2{background:var(--l2)}.kropka.l3,.wzor.l3{background:var(--l3)}.kropka.l4,.wzor.l4{background:var(--l4)}.kropka.l5{background:var(--l5)}
+.kropka.l1,.wzor.l1{background:var(--l1)}.kropka.l2,.wzor.l2{background:var(--l2)}.kropka.l3,.wzor.l3{background:var(--l3)}.kropka.l4,.wzor.l4{background:var(--l4)}.kropka.l5,.wzor.l5{background:var(--l5)}
 #lupy{position:fixed;z-index:4;right:12px;top:calc(var(--baner) + 128px);display:grid;gap:2px;background:var(--pow2);border-radius:14px}
 body.zKarta #lupy{display:none}
 #nawigacja{position:fixed;z-index:6;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + var(--dol));background:var(--tlo);border-top:1px solid var(--pow3)}
@@ -151,7 +157,7 @@ section h3{display:flex;align-items:center;justify-content:space-between;font-si
 .dlugi>.wierzch{flex-direction:column;gap:0}.dlugi>.wierzch>.narzedzia{margin:0 0 0 -10px}
 .wiersz+.wiersz{margin-top:6px}
 .wiersz.wskazany>.wierzch,.zagadka.wskazany{animation:wskaz 2.4s ease-out}
-@keyframes wskaz{0%,40%{background:color-mix(in oklab,var(--czeka) 26%,transparent);border-radius:14px}}
+@keyframes wskaz{0%,40%{background:var(--wskaz,var(--pow3));border-radius:14px}}
 .pusty{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--linia);color:var(--cichy);font-weight:500;line-height:1.25;transition:background .18s}
 .pusty svg{width:21px;height:21px}
 .pusty+.narzedzia{align-self:center}
@@ -175,7 +181,7 @@ blockquote{font:italic 500 1.32rem/1.38 "Brygada 1918",Georgia,serif;padding:18p
 blockquote footer{font:400 .86rem/1.4 Geologica,sans-serif;color:var(--cichy);margin-top:8px}
 
 /* propozycja i rozmowa */
-.propozycja{margin:8px 0;padding:14px;border-radius:14px;background:color-mix(in oklab,var(--czeka) 11%,var(--pow2));display:grid;gap:10px;transition:opacity .4s,transform .5s var(--ruch)}
+.propozycja{margin:8px 0;padding:14px;border-radius:14px;background:var(--pow3);display:grid;gap:10px;transition:opacity .4s,transform .5s var(--ruch)}
 @starting-style{.propozycja,.glos{opacity:0;transform:translateY(-10px)}}
 .autor{display:flex;align-items:center;gap:10px;line-height:1.25}.autor small{display:block}
 .glos .autor{display:block}.glos .autor small{display:inline;margin-left:6px}
@@ -269,7 +275,7 @@ dialog.n-pomoc h3{margin:30px 0 12px}
 .znaki{list-style:none;display:grid;gap:14px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.znaki li{display:flex;gap:14px;align-items:center}.znaki small{display:block}.znaki b{font-weight:600}
 .znak{width:52px;display:grid;place-items:center;flex:none}
 .wzor{display:grid;place-items:center;width:46px;height:28px;border-radius:9px;background:var(--pow3);font-style:normal;font-size:13px;font-weight:650}
-.wzor.prosta{background:color-mix(in oklab,var(--l2) 34%,var(--pow2));box-shadow:inset 0 0 0 2.5px var(--l2)}.wzor.hipoteza{background:none;border:2px dashed var(--l1)}.wzor.plus{width:auto;padding:0 10px;border-radius:14px;background:var(--akcja);color:var(--naAkcji)}.wzor.ktos{width:30px;height:30px;border-radius:50%;background:none;border:2px dashed var(--czeka);color:var(--czeka)}.wzor.uwaga{width:16px;height:16px;border-radius:50%;background:var(--czeka)}.wzor.zmarl{background:none;box-shadow:inset 0 0 0 1.5px var(--linia)}
+.wzor.prosta{background:var(--pow3);box-shadow:inset 0 0 0 2.5px var(--l2)}.wzor.hipoteza{background:none;border:2px dashed var(--l1)}.wzor.plus{width:auto;padding:0 10px;border-radius:14px;background:var(--akcja);color:var(--naAkcji)}.wzor.ktos{width:30px;height:30px;border-radius:50%;background:none;border:2px dashed var(--czeka);color:var(--czeka)}.wzor.uwaga{width:16px;height:16px;border-radius:50%;background:var(--czeka)}.wzor.zmarl{background:none;box-shadow:inset 0 0 0 1.5px var(--linia)}
 .pytaniaP{display:grid;gap:18px;max-width:62ch}.pyt b{font-weight:600}.pyt p{color:var(--cichy)}
 
 /* pełne widoki */
@@ -357,6 +363,38 @@ dialog.n-skan[open],dialog.n-foto[open]{display:grid;grid-template-rows:minmax(0
   .lupki{right:412px}.lupki .mala:last-child{position:fixed;right:40px;top:40px}
   #stan{bottom:36px}
 }
+/* telefon obrócony w bok: paski w jednym rzędzie, film w jednej linii */
+@media(max-height:460px){
+  #gora{top:calc(var(--baner) + 8px);left:max(12px,env(safe-area-inset-left));right:auto;width:calc(46% - 12px)}
+  #rody{top:calc(var(--baner) + 8px);left:calc(46% + 10px);padding-block:0}
+  #szukajka,.kwadrat{height:44px;border-radius:14px}.kwadrat{width:44px}
+  body:is([data-w=drzewo],[data-w=czas],[data-w=lista]) #gora::before{inset:-8px -100vw -14px;}
+  #lupy{top:calc(var(--baner) + 62px)}
+  #film p,#film .co_{display:none}
+}
+@media(max-height:460px) and (max-width:899px){
+  #nawigacja{padding:2px 4px calc(2px + var(--dol))}
+  #nawigacja button{flex-direction:row;gap:6px;min-height:44px}
+  #nawigacja .ikona{width:36px}
+  #film,#lata{bottom:calc(54px + var(--dol))}
+  #film{grid-template-columns:auto auto minmax(0,1fr) auto;padding:4px 10px;border-radius:14px}
+  #film .miedzy{display:contents}#film .okragly{grid-area:1/1;width:44px;height:44px}#film output{grid-area:1/2;font-size:1.15rem}#film .tor{grid-area:1/3;margin:0 8px}#film .tempo{grid-area:1/4;min-height:44px}
+  #lata .lata{padding:6px 12px}
+  body[data-w=lista] #widok{top:calc(var(--baner) + 60px)}
+}
+@media(max-height:460px) and (min-width:900px){
+  #gora{left:112px;width:420px}#rody,body.zKarta #rody{left:540px}
+  #nawigacja{gap:0}#nawigacja button{min-height:58px}
+  #film{padding-block:6px;bottom:12px}body[data-w=drzewo]::before,body[data-w=czas]::before{height:76px}
+}
+/* odcienie, których nie zna iPhone z iOS 15. Tam zostają zwykłe szarości. */
+@supports(color:color-mix(in oklab,red 50%,blue)){
+  :root{--wskaz:color-mix(in oklab,var(--czeka) 26%,transparent)}
+  .btn.on{background:color-mix(in oklab,var(--ok) 24%,var(--pow2))}
+  .propozycja{background:color-mix(in oklab,var(--czeka) 11%,var(--pow2))}
+  .wzor.prosta{background:color-mix(in oklab,var(--l2) 34%,var(--pow2))}
+  @media(hover:hover){.btn:hover,.chip:hover{background:color-mix(in oklab,var(--pow3) 80%,var(--tekst))}.btn.main:hover,.chip.on:hover{background:color-mix(in oklab,var(--akcja) 88%,var(--tlo))}.btn.cichy:hover{background:var(--pow3)}.kafel:hover{background:color-mix(in oklab,var(--pow3) 70%,var(--pow2))}}
+}
 /* zdjęcie rośnie z miniatury, a zmiana wyglądu rozchodzi się od palca */
 ::view-transition-group(skan){animation-duration:.45s;animation-timing-function:var(--ruch)}
 .zmianaMotywu::view-transition-old(root){animation:none}
@@ -381,20 +419,17 @@ dialog.n-skan[open],dialog.n-foto[open]{display:grid;grid-template-rows:minmax(0
 <dialog id="nakladka" aria-label="Okno"></dialog>
 <p id="stan" role="status"></p>
 <noscript>Włącz JavaScript, aby zobaczyć drzewo.</noscript>
-<script src="dane.js"></script>
+<script src="dane.js?v=db83cd8108ec"></script>
 <script>
 (() => {
-// Zasady skrzynki zmian. Ten sam kod działa w arkuszu Google (serwer/Kod.gs), w trybie próbnym i w testach.
 const POLA={imie:'Imię',nazwisko:'Nazwisko',panienskie:'Nazwisko rodowe',po_mezu:'Nazwisko po mężu',ur:'Urodzenie',ur_miejsce:'Miejsce urodzenia',zm:'Śmierć',zm_miejsce:'Miejsce śmierci',grob:'Grób',
   zajecie:'Zajęcie',wojna:'W czasie wojny',dzieci:'Liczba dzieci',malzenstwo:'Małżeństwo',historia:'Wspomnienie',zdjecie:'Zdjęcie',krewny:'Nowa osoba',blad:'Do poprawy',dom:'Ma w domu',telefon:'Chce opowiedzieć',
   notatka:'Życiorys',slub:'Ślub',slub_miejsce:'Miejsce ślubu',zrodlo:'Źródło',podpis:'Opis dokumentu',komentarz:'Komentarz',glos:'Potwierdzenie'};
-// Rozmowa nie zmienia drzewa, więc nie czeka na zgodę. W „dane” ma miejsce, którego dotyczy.
 const ROZMOWA=['komentarz','glos'];
 const WIELE=['historia','zdjecie','krewny','blad','telefon','zrodlo','komentarz','glos'];
 const KOLUMNY=['id','kiedy','kto','ktoId','osoba','nazwa','pole','bylo','jest','skad','status','decyzja','dane','plik'];
 function obsluz(spis,q,roman) {
   const wszystkie=spis.wszystkie(), swoje=z=>z.ktoId===q.ja;
-  // Propozycje widzi cała rodzina, żeby mogła je poprzeć albo skomentować. Odrzuconą widzi tylko autor i Roman.
   const widoczna=z=>z.status!=='wycofane' && (roman || swoje(z) || z.status!=='odrzucone');
   if(q.akcja==='lista')return {lista:wszystkie.filter(widoczna)};
   if(q.akcja==='plik') {
@@ -407,7 +442,6 @@ function obsluz(spis,q,roman) {
     for(const z of q.zmiany) {
       if(!/^[a-z0-9]{8,24}$/.test(z.id) || !Object.prototype.hasOwnProperty.call(POLA,z.pole) || !/^[\p{L}0-9_]{1,80}$/u.test(z.osoba) || !/^[\p{L}0-9_]{1,80}$/u.test(z.ktoId))throw Error('Zła zmiana');
       if(!z.jest || [z.jest,z.bylo,z.dane,z.skad,z.kto,z.nazwa].some(x=>x!=null && (typeof x!=='string' || x.length>6000)))throw Error('Zła treść');
-      // Powtórka po zerwanym połączeniu nie tworzy drugiego wpisu.
       if(wszystkie.some(x=>x.id===z.id))continue;
       if(z.obraz && !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{100,4000000}$/.test(z.obraz))throw Error('Złe zdjęcie');
       if(WIELE.indexOf(z.pole)<0)for(const x of wszystkie)if(x.status==='czeka' && x.ktoId===z.ktoId && x.osoba===z.osoba && x.pole===z.pole){x.status='wycofane';spis.zapisz(x);}
@@ -426,17 +460,13 @@ function obsluz(spis,q,roman) {
     return {ok:true};
   }
   if(q.akcja==='decyzja') {
-    if(!roman)throw Error('Zatwierdza tylko Roman');
+    if(!roman)throw Error('Zatwierdza tylko opiekun');
     if(!z || ['przyjęte','odrzucone','czeka'].indexOf(q.status)<0)throw Error('Zła decyzja');
     z.status=q.status;z.decyzja=new Date().toISOString();spis.zapisz(z);return {ok:true};
   }
   throw Error('Nieznana akcja');
 }
-
-// Klucz przychodzi w linku (#k=…) i zostaje w tej przeglądarce. Bez niego dane i skany są nie do odczytania.
-// Gdy przeglądarka nie pozwala zapisywać, wartości żyją do zamknięcia strony.
 const podreczne={};
-// Link testowy (&proba=1) ma własną pamięć i nigdy nie łączy się z arkuszem.
 const PROBA=/[#&]proba=1\b/.test(location.hash), szufladka=k=>PROBA&&k!=='rod:klucz'?k.replace('rod:','proba:'):k;
 const keep=(name,value)=>{name=szufladka(name);if(value)podreczne[name]=value;try{if(value)localStorage.setItem(name,value);return localStorage.getItem(name)||'';}catch{return podreczne[name]||'';}};
 const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -451,13 +481,11 @@ async function unlock() {
   } catch {}
   throw Error('Brak klucza');
 }
-// Dlaczego strona jest zamknięta i co z tym zrobić.
 function zamkniete() {
   const k=new URLSearchParams(location.hash.slice(1)).get('k');
   if(!crypto.subtle)return {tytul:'Otwórz w przeglądarce',opis:'Tu, w podglądzie, archiwum się nie otworzy.',adres:location.href};
   return k?{tytul:'Link jest ucięty',opis:'Wróć do wiadomości i stuknij cały link jeszcze raz.'}:{tytul:'Brakuje końcówki linku',opis:'Wróć do wiadomości z linkiem i stuknij go jeszcze raz.'};
 }
-// Zaszyfrowany skan jest skryptem, bo tylko tak wczyta się także z dysku, bez serwera.
 const skany=new Map();
 function skan(src) {
   if(!skany.has(src))skany.set(src,new Promise((ok,no)=>{
@@ -465,16 +493,24 @@ function skan(src) {
   }).then(async tekst=>{delete window.SKANY[src];return URL.createObjectURL(new Blob([await odszyfruj(kluczSkanow,bytes(tekst))],{type:'image/jpeg'}));}));
   return skany.get(src);
 }
-
-// Zmiany od rodziny: kolejka w telefonie, skrzynka w arkuszu i nałożenie przyjętych zmian na drzewo.
-const pamiec=(k,v)=>{k=szufladka(k);try{if(v!==undefined)localStorage.setItem(k,JSON.stringify(v));return JSON.parse(localStorage.getItem(k)||'null');}catch{return v===undefined?null:v;}};
+const tymczasowe=new Map();
+function pamiec(k,v) {
+  k=szufladka(k);
+  if(v===undefined&&tymczasowe.has(k))return tymczasowe.get(k);
+  try {
+    if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');
+    localStorage.setItem(k,JSON.stringify(v));tymczasowe.delete(k);
+  } catch {
+    if(v===undefined)return null;
+    tymczasowe.set(k,v);
+  }
+  return v;
+}
 const nowyId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const ladnie=v=>String(v||'').replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$3.$2.$1');
+const ladnie=v=>String(v||'').replace(/^(\d{4})-(\d\d)-(\d\d)$/,'$3.$2.$1').replace(/^(\d{4})-(\d\d)$/,'$2.$1');
 function skrzynka({url,klucz}) {
-  // Klucz Romana działa tylko wtedy, gdy otwiera stronę jako on. Dzięki temu może zobaczyć ją oczami innych.
   if(PROBA)url='';
   const ja=()=>keep('rod:ja'), roman=()=>ja()==='p_user'?PROBA?'próba':keep('rod:roman'):'';
-  // Bez adresu arkusza strona działa na próbę: te same zasady, zapis tylko w tej przeglądarce.
   const proba={wszystkie:()=>pamiec('rod:proba')||[],zapisz(x){const a=this.wszystkie(),i=a.findIndex(z=>z.id===x.id);i<0?a.push(x):a[i]=x;pamiec('rod:proba',a);},
     zapiszPlik:(id,d)=>pamiec('rod:plik:'+id,d),plik:id=>pamiec('rod:plik:'+id)||''};
   async function wywolaj(akcja,dane={}) {
@@ -487,54 +523,58 @@ function skrzynka({url,klucz}) {
       return j;
     } finally {clearTimeout(t);}
   }
-  let kolejka=pamiec('rod:kolejka')||[],trwa=null;
-  const stan=x=>dispatchEvent(new CustomEvent('skrzynka',{detail:x}));
+  let kolejka=pamiec('rod:kolejka')||[],trwa=null,zapisana=true,mowil='';
+  const stan=x=>{if(x!==mowil||x==='odmowa')dispatchEvent(new CustomEvent('skrzynka',{detail:x}));mowil=x;};
+  const zapamietaj=()=>{try{localStorage.setItem(szufladka('rod:kolejka'),JSON.stringify(kolejka));zapisana=true;}catch{zapisana=false;}};
   async function wyslij() {
     if(trwa)return trwa;
     if(!kolejka.length)return true;
     trwa=(async()=>{
       while(kolejka.length) {
         const [z]=kolejka;
-        try {stan('wysyłam');await wywolaj(z.cofa?'cofnij':'dodaj',z.cofa?{id:z.cofa}:{zmiany:[z]});}
-        catch(e) {if(!e.odmowa){stan('czeka');return false;}console.warn(e.message);stan('odmowa');}
-        kolejka=kolejka.filter(x=>x!==z);pamiec('rod:kolejka',kolejka);
+        try {await wywolaj(z.cofa?'cofnij':'dodaj',z.cofa?{id:z.cofa}:{zmiany:[z]});}
+        catch(e) {if(!e.odmowa){stan(zapisana?'czeka':'pelna');return false;}console.warn(e.message);stan('odmowa');}
+        kolejka=kolejka.filter(x=>x!==z);zapamietaj();
       }
       stan('zapisane');return true;
     })();
     try {return await trwa;} finally {trwa=null;}
   }
-  addEventListener('online',wyslij);setInterval(()=>kolejka.length&&wyslij(),20000);
-  const wstaw=z=>{kolejka.push(z);pamiec('rod:kolejka',kolejka);wyslij();return z.id;};
-  // Lista w pamięci zawiera też to, czego serwer jeszcze nie ma. Ekran nie czeka na sieć.
+  addEventListener('online',wyslij);setInterval(()=>kolejka.length&&navigator.onLine!==false&&wyslij(),20000);
+  const wstaw=z=>{kolejka.push(z);zapamietaj();mowil='';wyslij();return z.id;};
   const znana=()=>pamiec('rod:lista')||[];
   const miejscowa=z=>({bylo:'',skad:'',dane:'',...z,obraz:'',plik:z.obraz?'tak':'',status:roman()||ROZMOWA.includes(z.pole)?'przyjęte':'czeka',decyzja:'',kiedy:new Date().toISOString()});
+  const dopisz=(lista,n)=>[...lista.filter(x=>WIELE.includes(n.pole)||x.status!=='czeka'||x.ktoId!==n.ktoId||x.osoba!==n.osoba||x.pole!==n.pole),n];
+  const decyzje=new Map(),zdjecia=new Map();
   return {get roman(){return !!roman();},proba:!url,wyslij,znana,
-    dodaj:z=>{const n={id:nowyId(),ktoId:ja(),...z};pamiec('rod:lista',[...znana(),miejscowa(n)]);return wstaw(n);},
-    cofnij:id=>{pamiec('rod:lista',znana().filter(z=>z.id!==id));const i=kolejka.findIndex(z=>z.id===id);if(i>0){kolejka.splice(i,1);pamiec('rod:kolejka',kolejka);}else wstaw({cofa:id});},
-    decyzja:(id,status)=>wywolaj('decyzja',{id,status}),
-    plik:async id=>(kolejka.find(z=>z.id===id&&z.obraz)||{}).obraz||(await wywolaj('plik',{id})).plik,
-    // Ostatnia znana lista wystarcza, gdy nie ma internetu.
+    dodaj:z=>{const n={id:nowyId(),ktoId:ja(),...z};pamiec('rod:lista',dopisz(znana(),miejscowa(n)));return wstaw(n);},
+    cofnij:id=>{pamiec('rod:lista',znana().filter(z=>z.id!==id));const i=kolejka.findIndex(z=>z.id===id);if(i>0){kolejka.splice(i,1);zapamietaj();}else wstaw({cofa:id});},
+    async decyzja(id,status){decyzje.set(id,status);try{return await wywolaj('decyzja',{id,status});}finally{if(decyzje.get(id)===status)decyzje.delete(id);}},
+    plik(id) {
+      if(!zdjecia.has(id))zdjecia.set(id,(async()=>(kolejka.find(z=>z.id===id&&z.obraz)||{}).obraz||(await wywolaj('plik',{id})).plik)().catch(e=>{zdjecia.delete(id);throw e;}));
+      return zdjecia.get(id);
+    },
     async lista() {
-      const przed=[...kolejka];let zSerwera;
+      const przed=[...kolejka],wtedy=new Map(decyzje);let zSerwera;
       try {zSerwera=(await wywolaj('lista')).lista;} catch {return znana();}
       const wDrodze=[...new Set([...przed,...kolejka])], cofane=wDrodze.map(z=>z.cofa).filter(Boolean);
-      zSerwera=zSerwera.filter(z=>!cofane.includes(z.id));
-      return pamiec('rod:lista',zSerwera.concat(wDrodze.filter(z=>!z.cofa && !cofane.includes(z.id) && !zSerwera.some(x=>x.id===z.id)).map(miejscowa)));
+      zSerwera=zSerwera.filter(z=>!cofane.includes(z.id)).map(z=>{const d=decyzje.get(z.id)||wtedy.get(z.id);return d?{...z,status:d}:z;});
+      return pamiec('rod:lista',wDrodze.filter(z=>!z.cofa && !cofane.includes(z.id) && !zSerwera.some(x=>x.id===z.id)).map(miejscowa).reduce(dopisz,zSerwera));
     }
   };
 }
-// Do drzewa wchodzi tylko to, co Roman przyjął. Propozycje strona pokazuje obok, w miejscu, którego dotyczą.
-// Wyjątek: osobę dopisaną przez siebie autor widzi od razu.
 function naloz(atlas,lista,ja='') {
   const P=new Map(atlas.people.map(p=>[p.id,p])), RODZ=new Map(atlas.families.map(f=>[f.id,f]));
   const data=(p,typ,v)=>{
-    const [,rok,dzien,koniec]=v.match(/^(\d{4})(-\d\d-\d\d)?(?:–(\d{4}))?$/)||[];
+    const [,rok,dzien,koniec]=v.match(/^(\d{4})(-\d\d(?:-\d\d)?)?(?:–(\d{4}))?$/)||[];
     if(!rok)return;
     p[typ+'Year']=koniec?Math.round((+rok + +koniec)/2):+rok;p[typ+'Approx']=!!koniec;p[typ+'Qualifier']=koniec?'ABT':'EXACT';
     if(dzien)p[typ+'Date']=v;else delete p[typ+'Date'];
     if(typ==='death')p.living=false;
   };
-  for(const z of lista.filter(z=>z.status==='przyjęte'||z.status==='czeka'&&z.pole==='krewny'&&z.ktoId===ja).sort((a,b)=>(a.decyzja||a.kiedy)<(b.decyzja||b.kiedy)?-1:1)) {
+  const wazne=lista.filter(z=>z.status==='przyjęte'||z.status==='czeka'&&z.pole==='krewny'&&z.ktoId===ja).sort((a,b)=>(a.decyzja||a.kiedy)<(b.decyzja||b.kiedy)?-1:1);
+  for(let nowe=wazne.filter(z=>z.pole==='krewny'&&z.dane),ile=-1;nowe.length!==ile;){ile=nowe.length;nowe=nowe.filter(z=>!P.has(z.osoba)||(dodajKrewnego(z,P.get(z.osoba)),false));}
+  for(const z of wazne) {
     const slub=RODZ.get(z.osoba), skan=/^s_/.test(z.osoba)&&atlas.mediaGallery.find(m=>m.src.includes(z.osoba.slice(2)));
     if(slub&&z.pole==='slub'){data(slub,'marriage',z.jest);slub.hasMarriage=true;}
     if(slub&&z.pole==='slub_miejsce')slub.marriagePlace=z.jest;
@@ -545,19 +585,18 @@ function naloz(atlas,lista,ja='') {
     if(z.pole==='ur')data(p,'birth',z.jest);
     if(z.pole==='zm')data(p,'death',z.jest);
     if(z.pole==='ur_miejsce')p.birthPlace=z.jest;
-    if(z.pole==='zm_miejsce')p.deathPlace=z.jest;
-    if(z.pole==='grob')p.burialPlace=z.jest;
+    if(z.pole==='zm_miejsce'){p.deathPlace=z.jest;p.living=false;}
+    if(z.pole==='grob'){p.burialPlace=z.jest;p.living=false;}
     const nazwa={imie:'givenName',nazwisko:'surname',panienskie:'surname',po_mezu:'marriedName'}[z.pole];
     if(nazwa) {
       const stare=p[nazwa];p[nazwa]=z.jest;
       p.name=stare && p.name.includes(stare)?p.name.replace(stare,()=>z.jest):p.givenName+' '+p.surname+(p.marriedName && p.marriedName!==p.surname?' ('+p.marriedName+')':'');
     }
-    if(z.pole==='krewny' && z.dane)dodajKrewnego(z,p);
   }
   function dodajKrewnego(z,p) {
     const {rola,imie,rok}=JSON.parse(z.dane), kobieta=/matka|córka|żona|siostra|wnuczka/.test(rola), id='n_'+z.id;
-    const F=atlas.families, moje=F.filter(f=>f.husband===p.id||f.wife===p.id), dom=F.find(f=>f.children.includes(p.id));
-    const rodzina=(m,k,dzieci)=>{const f={id:'f_'+z.id,husband:m,wife:k,children:dzieci,confidence:'family',hasMarriage:!!(m&&k),sources:[],images:[]};F.push(f);return f;};
+    const F=atlas.families, pewne=F.filter(f=>f.confidence!=='hypothesis'), moje=pewne.filter(f=>f.husband===p.id||f.wife===p.id), dom=pewne.find(f=>f.children.includes(p.id)&&!(f.unprovenChildren||[]).includes(p.id));
+    const rodzina=(m,k,dzieci)=>{const f={id:'f_'+z.id,husband:m,wife:k,children:dzieci,confidence:'family',hasMarriage:!!(m&&k),sources:[],images:[]};F.push(f);RODZ.set(f.id,f);return f;};
     let nazwisko='[nazwisko nieznane]';
     if(rola==='ojciec'||rola==='matka') {
       const strona=rola==='ojciec'?'husband':'wife', f=dom||rodzina(null,null,[p.id]);
@@ -572,13 +611,13 @@ function naloz(atlas,lista,ja='') {
     } else if((rola==='brat'||rola==='siostra') && dom){dom.children.push(id);nazwisko=(P.get(dom.husband)||p).surname;}
     else return;
     if(kobieta)nazwisko=nazwisko.replace(/(s|c|dz)ki$/,'$1ka');
-    const n={id,name:imie+' '+nazwisko,givenName:imie,surname:nazwisko,sex:kobieta?'F':'M',branch:p.branch,confidence:'family',living:/syn|córka/.test(rola)?!(rok&&+rok.slice(0,4)<1925)&&(p.living!==false||!p.birthYear||p.birthYear>1890):p.living!==false,sources:['Dopisane przez rodzinę · '+z.kto],images:[]};
+    const dzis=new Date().getFullYear(),zyje=!(rok&&+rok.slice(0,4)<dzis-100)&&(/syn|córka/.test(rola)?p.living!==false||!p.birthYear||p.birthYear>1890:p.living!==false);
+    const n={id,name:imie+' '+nazwisko,givenName:imie,surname:nazwisko,sex:kobieta?'F':'M',branch:p.branch,confidence:'family',living:zyje,sources:['Dopisane przez rodzinę · '+z.kto],images:[]};
     if(rok)data(n,'birth',rok);
     atlas.people.push(n);P.set(id,n);
   }
   return atlas;
 }
-// Dane do pytań powstają z tego samego drzewa. Hipotezy nie mają tu krewnych, więc nikt nie dostanie o nie pytania.
 function doPytan(atlas) {
   const known=s=>s&&!/\[|nieznan/i.test(s)?s.replace(/\s*\([^)]*\)/g,'').trim():'';
   const zywi=p=>p.living!==false, people=atlas.people, ids=new Set(people.filter(p=>p.confidence!=='hypothesis').map(p=>p.id));
@@ -694,8 +733,9 @@ function makeRod(data) {
       .sort((x,y)=>x.r.d-y.r.d||(y.p.d||y.p.b||0)-(x.p.d||x.p.b||0)||x.p.n.localeCompare(y.p.n,'pl'));
   }
   function plan(u,picks,answered={}) {
-    const own=[];
-    if(!of(parents,u).length)own.push({k:'pm',t:u},{k:'pf',t:u});
+    const own=[], known=of(parents,u).map(id=>P.get(id).x);
+    if(!known.includes('F'))own.push({k:'pm',t:u});
+    if(!known.includes('M'))own.push({k:'pf',t:u});
     if(!P.get(u).hb)own.push({k:'b',t:u});
     const rest=picks.flatMap(id=>gaps(P.get(id)).map(k=>({k,t:id})));
     return [...own,...rest].filter(q=>!answered[q.k+':'+q.t]);
@@ -713,17 +753,13 @@ function makeRod(data) {
     'mąż, żona':of(mates,u),dzieci:of(kids,u),wnuki:[...new Set(of(kids,u).flatMap(x=>of(kids,x)))]});
   return {P,parents:id=>of(parents,id),kids:id=>of(kids,id),mates:id=>of(mates,id),relation,gaps,pool,plan,ancestors,add,near,about};
 }
-if(typeof module!=='undefined')module.exports={makeRod};
-
-// ---------- drobiazgi ----------
-const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+if(typeof module!=='undefined')module.exports={makeRod};const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
 function el(tag,props={},...kids) {
   const e=document.createElement(tag);
   for(const [k,v] of Object.entries(props))if(v!=null&&v!==false)k.startsWith('on')?e.addEventListener(k.slice(2),v):e.setAttribute(k,v===true?'':v);
   e.append(...kids.flat(3).filter(k=>k!=null&&k!==false&&k!==''));return e;
 }
 function svg(tag,props={},...kids){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(props))e.setAttribute(k,v);e.append(...kids);return e;}
-// Jeden zestaw ikon: kreska 1.75, okrągłe końce, siatka 24.
 const ICON={back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',down:'M5 9l7 7 7-7',ok:'M5 12.500l4.500 4.500L19 7.500',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',minus:'M5 12h14',
   pen:'M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500',talk:'M20.500 11.500a8.500 7.500 0 01-12 6.800L4 20l1.300-4a7.300 7.300 0 01-1.300-4.500 8.250 7.500 0 0116.500 0z',
   tree:'M12 3.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zM12 7.500a4.500 4.500 0 100 9 4.500 4.500 0 000-9zM12 11.900v.2',map:'M3.500 6l5.500-2.500 6 2.500 5.500-2.500v14.500L15 20.500 9 18l-5.500 2.500zM9 3.500V18M15 6v14.500',
@@ -747,8 +783,6 @@ const chip=(label,fn,{ic,on,cls=''}={})=>el('button',{type:'button',class:'chip 
 const chipy=(...k)=>el('div',{class:'chipy'},...k);
 const btn=(label,fn,{ic,cls=''}={})=>el('button',{type:'button',class:'btn '+cls,onclick:fn},ic&&icon(ic),label);
 const cichy=t=>el('p',{class:'cichy'},t);
-
-// ---------- imiona do wyboru, bez pisania ----------
 const NAMES={
   M:'Adam Adrian Albert Aleksander Aleksy Alfred Alojzy Andrzej Antoni Apolinary Arkadiusz Artur Bartłomiej Bartosz Benedykt Bernard Błażej Bogdan Bogusław Bolesław Borys Bronisław Bruno Cezary Cyprian Czesław Damian Daniel Dariusz Dawid Dominik Edmund Edward Emil Eryk Eugeniusz Fabian Feliks Filip Franciszek Fryderyk Gabriel Grzegorz Gustaw Henryk Hieronim Hubert Ignacy Igor Ireneusz Iwo Jacek Jakub Jan Janusz Jarosław Jerzy Jędrzej Józef Julian Juliusz Kacper Kajetan Kamil Karol Kazimierz Klemens Konrad Konstanty Kornel Krystian Krzysztof Ksawery Lech Leon Leopold Lesław Leszek Lucjan Ludwik Łukasz Maciej Maksymilian Marcel Marcin Marek Marian Mariusz Mateusz Michał Mieczysław Mikołaj Miłosz Mirosław Nikodem Olaf Oliwier Oskar Patryk Paweł Piotr Przemysław Radosław Rafał Remigiusz Robert Roman Ryszard Sebastian Sławomir Stanisław Stefan Sylwester Szczepan Szymon Tadeusz Teodor Teofil Tomasz Tymon Tymoteusz Wacław Waldemar Wawrzyniec Wiesław Wiktor Wincenty Witold Władysław Włodzimierz Wojciech Zbigniew Zdzisław Zenon Zygmunt'.split(' '),
   F:'Ada Adela Adrianna Agata Agnieszka Aldona Aleksandra Alicja Alina Amelia Anastazja Aneta Angelika Aniela Anna Antonina Apolonia Barbara Beata Bernadetta Blanka Bogumiła Bogusława Bożena Bronisława Cecylia Celina Czesława Danuta Daria Dominika Dorota Edyta Eleonora Elżbieta Emilia Eugenia Ewa Ewelina Felicja Feliksa Franciszka Gabriela Genowefa Grażyna Halina Hanna Helena Henryka Honorata Iga Ilona Irena Iwona Izabela Jadwiga Jagoda Janina Joanna Jolanta Józefa Judyta Julia Julianna Justyna Kamila Karolina Katarzyna Kazimiera Kinga Klara Klaudia Konstancja Kornelia Krystyna Laura Lena Leokadia Lidia Lucyna Ludwika Łucja Magdalena Maja Małgorzata Maria Marianna Mariola Marlena Marta Martyna Marzena Matylda Michalina Milena Mirosława Monika Nadia Natalia Nina Oliwia Olga Patrycja Paulina Pola Regina Renata Róża Rozalia Sabina Sandra Sara Stanisława Stefania Sylwia Teresa Urszula Wanda Weronika Wiesława Wiktoria Władysława Zenona Zofia Zuzanna'.split(' ')};
@@ -757,59 +791,51 @@ const TOP={
   Fo:'Maria Janina Anna Helena Krystyna Barbara Teresa Danuta Zofia Irena Halina Stanisława Jadwiga Elżbieta Ewa'.split(' '),
   Mn:'Jakub Jan Antoni Szymon Michał Mateusz Kacper Filip Piotr Tomasz Paweł Marcin Adam Wojciech Aleksander'.split(' '),
   Fn:'Zofia Zuzanna Julia Maja Hanna Anna Katarzyna Magdalena Aleksandra Natalia Agnieszka Joanna Monika Ewa Alicja'.split(' ')};
-
-// Imię bez pisania: najczęstsze, potem litera, potem lista.
 function wyborImion(sex,stare,done) {
   const box=el('div',{class:'wybor'}), pokaz=lista=>box.replaceChildren(chipy(...lista));
   const litery=()=>pokaz([...new Set(NAMES[sex].map(n=>n[0]))].map(L=>chip(L,()=>pokaz(NAMES[sex].filter(n=>n[0]===L).map(n=>chip(n,()=>done(n)))),{cls:'litera'})));
   pokaz([...TOP[sex+(stare?'o':'n')].map(n=>chip(n,()=>done(n))),chip('Inne imię',litery,{ic:'down'})]);
   return box;
 }
-// Data: rok, a jeśli ktoś wie, miesiąc i dzień. Wystarczy też sama dekada.
 const MIESIACE='styczeń luty marzec kwiecień maj czerwiec lipiec sierpień wrzesień październik listopad grudzień'.split(' ');
 function wyborDaty(od,do_,done,{blisko=0,dzien=true}={}) {
   const box=el('div',{class:'wybor'}),lata=[];for(let y=Math.floor(od/10)*10;y<=do_;y+=10)lata.push(y);
   const pasuje=lata.filter(y=>!blisko||y>blisko-28&&y<blisko+27),pokaz=pasuje.length>2?pasuje:lata;
   const nazwa=y=>y<1920||y>=2000?`${y}–${y+9}`:`lata ${String(y).slice(2)}.`;
   const dekady=lista=>box.replaceChildren(chipy(...lista.map(y=>chip(nazwa(y),()=>rok(y))),lista!==lata&&chip('Inne lata',()=>dekady(lata),{ic:'down'})));
-  const rok=y=>box.replaceChildren(chipy(...Array.from({length:10},(_,i)=>chip(String(y+i),()=>dzien?miesiac(y+i):done(String(y+i)))),chip('Wystarczy: '+nazwa(y),()=>done(`${y}–${y+9}`))));
+  const rok=y=>box.replaceChildren(chipy(...Array.from({length:Math.min(10,do_-y+1)},(_,i)=>chip(String(y+i),()=>dzien?miesiac(y+i):done(String(y+i)))),chip('Wystarczy: '+nazwa(y),()=>done(`${y}–${y+9}`))));
   const miesiac=y=>{done(String(y));box.replaceChildren(cichy('Znasz miesiąc?'),chipy(...MIESIACE.map((m,i)=>chip(m,()=>{const mm=String(i+1).padStart(2,'0');
     box.replaceChildren(cichy(duza(m)+' '+y+'. Który dzień?'),chipy(...Array.from({length:new Date(y,i+1,0).getDate()},(_,d)=>chip(String(d+1),()=>done(`${y}-${mm}-${String(d+1).padStart(2,'0')}`),{cls:'litera'}))));}))));};
   dekady(pokaz);return box;
 }
-// „3 marca 1926”, „3.3.1926”, „1926”, „ok. 1926”, „lata 20.” → zapis bazy. Czego nie rozumie, tego nie zapisuje.
+const RZYMSKIE='i ii iii iv v vi vii viii ix x xi xii'.split(' ');
 function czytajDate(t) {
-  t=norm(t).trim().replace(/ r\.?$/,'');let m;const dwa=n=>String(n).padStart(2,'0'),dobra=(r,mi,d)=>mi>=1&&mi<=12&&d>=1&&d<=new Date(r,mi,0).getDate()&&r>1500&&r<2100?`${r}-${dwa(mi)}-${dwa(d)}`:'';
+  t=norm(t).trim().replace(/ r\.?$/,'');let m;const dwa=n=>String(n).padStart(2,'0'),rok=r=>+r>1500&&+r<2100,dobra=(r,mi,d)=>rok(r)&&mi>=1&&mi<=12&&(d===undefined||d>=1&&d<=new Date(r,mi,0).getDate())?`${r}-${dwa(mi)}`+(d===undefined?'':'-'+dwa(d)):'';
+  const nazwany=s=>RZYMSKIE.indexOf(s)+1||MIESIACE.findIndex(x=>norm(x).slice(0,3)===(s.startsWith('maj')?'maj':s.slice(0,3)))+1;
   if(m=t.match(/^(\d{1,2})[. /-]+(\d{1,2})[. /-]+(\d{4})$/))return dobra(+m[3],+m[2],+m[1]);
-  if(m=t.match(/^(\d{4})-(\d\d)-(\d\d)$/))return dobra(+m[1],+m[2],+m[3]);
-  if(m=t.match(/^(\d{1,2}) (\p{L}{3,}) (\d{4})$/u)){const i=MIESIACE.findIndex(x=>norm(x).slice(0,3)===(m[2].startsWith('maj')?'maj':m[2].slice(0,3)));return i<0?'':dobra(+m[3],i+1,+m[1]);}
-  if(m=t.match(/^(1[5-9]\d\d|20\d\d)$/))return m[1];
-  if(m=t.match(/^(?:ok\.?|okolo)\s*(\d{4})$/))return `${+m[1]-2}–${+m[1]+2}`;
-  if(m=t.match(/^(\d{4})\s*[–-]\s*(\d{4})$/))return m[1]<m[2]?`${m[1]}–${m[2]}`:'';
+  if(m=t.match(/^(\d{4})-(\d\d)(?:-(\d\d))?$/))return dobra(+m[1],+m[2],m[3]&&+m[3]);
+  if(m=t.match(/^(\d{1,2})[. ]+(\p{L}+)[. ]+(\d{4})$/u))return dobra(+m[3],nazwany(m[2]),+m[1]);
+  if(m=t.match(/^(?!ok|okolo|lata)(\p{L}+)[. ]+(\d{4})$/u))return dobra(+m[2],nazwany(m[1]));
+  if(m=t.match(/^(\d{1,2})[./](\d{4})$/))return dobra(+m[2],+m[1]);
+  if(m=t.match(/^(\d{4})$/))return rok(m[1])?m[1]:'';
+  if(m=t.match(/^(?:ok\.?|okolo)\s*(\d{4})$/))return rok(m[1])?`${+m[1]-2}–${+m[1]+2}`:'';
+  if(m=t.match(/^(\d{4})\s*[–-]\s*(\d{4})$/))return m[1]<m[2]&&rok(m[1])&&rok(m[2])?`${m[1]}–${m[2]}`:'';
   if(m=t.match(/^lata (\d)0\.?(?:te)?$/))return `19${m[1]}0–19${m[1]}9`;
   return '';
 }
-const slownie=v=>{const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?`${+m[3]} ${['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][m[2]-1]} ${m[1]}`:/^\d{4}–\d{4}$/.test(v)?'między '+v.replace('–',' a '):String(v||'');};
-// Zdjęcie z telefonu: zmniejszone, zanim trafi do skrzynki.
+const slownie=v=>{const m=String(v||'').match(/^(\d{4})-(\d\d)(?:-(\d\d))?$/);return m?m[3]?`${+m[3]} ${['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][m[2]-1]} ${m[1]}`:`${MIESIACE[m[2]-1]} ${m[1]}`:/^\d{4}–\d{4}$/.test(v)?'między '+v.replace('–',' a '):String(v||'');};
 const zmniejsz=plik=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=()=>no(Error('zły plik'));i.onload=()=>{
   const s=Math.min(1,1600/Math.max(i.width,i.height)),c=el('canvas',{width:Math.round(i.width*s),height:Math.round(i.height*s)});c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.78));};i.src=r.result;};r.readAsDataURL(plik);});
-
-// Drzewo rodu: kto jest widoczny, gdzie stoi i jak rośnie. Układ liczy się bez ekranu, dlatego sprawdza go też test w Node.
-const RODY={reszel:'Reszelowie',gorniak:'Górniakowie',kluziak:'Kluziakowie',sobczak:'Sobczakowie',caputa:'Czaputowie'};
-const LINIA={reszel:'l1',gorniak:'l2',kluziak:'l3',sobczak:'l4',caputa:'l5'};
-
-// ---------- kto z kim ----------
+let RODY={},LINIA={};
 function rodowod(ludzie,rodziny) {
   const P=new Map(ludzie.map(p=>[p.id,p])),moje=new Map(),dom=new Map(),hip=(f,c)=>f.confidence==='hypothesis'||(f.unprovenChildren||[]).includes(c);
   for(const f of rodziny) {
     for(const r of [f.husband,f.wife])if(P.has(r))moje.set(r,[...(moje.get(r)||[]),f]);
-    // Pewni rodzice mają pierwszeństwo przed hipotezą.
     for(const c of f.children)if(P.has(c)){const b=dom.get(c);if(!b||hip(b,c)&&!hip(f,c))dom.set(c,f);}
   }
   const para=f=>[f.husband,f.wife].filter(x=>P.has(x));
   return {P,rodziny,hip,para,moje:id=>moje.get(id)||[],dom:id=>dom.get(id),rodzice:id=>dom.has(id)?para(dom.get(id)):[],dzieci:f=>f.children.filter(x=>P.has(x)),drugi:(f,id)=>para(f).find(x=>x!==id)};
 }
-// Rok urodzenia: znany albo oszacowany z najbliższych krewnych. Służy tylko do ustawienia na osi i w filmie.
 function szacujLata(G,about,dzis) {
   const rok=new Map(),wynik=new Map();
   for(const p of G.P.values()){const s=G.moje(p.id).map(f=>f.marriageYear).find(Boolean);rok.set(p.id,p.birthYear||(s?s-25:0)||about(p.id)||(p.deathYear?p.deathYear-60:0));}
@@ -824,9 +850,6 @@ function szacujLata(G,about,dzis) {
   }
   return wynik;
 }
-
-// ---------- zakres: gałąź osoby, ród albo wszyscy ----------
-// W gałęzi widać przodków, rodzeństwo i potomków. Resztę rozwija plus: „d:rodzina” pokazuje dzieci, „r:osoba” jej rodziców.
 function widoczni(G,zakres,rozwiniete=new Set()) {
   const [t,x]=[zakres[0],zakres.slice(2)];
   if(t==='w')return new Set(G.P.keys());
@@ -834,11 +857,9 @@ function widoczni(G,zakres,rozwiniete=new Set()) {
   const w=new Set([x]),gora=id=>{for(const r of G.rodzice(id))if(!w.has(r)){w.add(r);gora(r);}};
   const dol=id=>{for(const f of G.moje(id)){for(const m of G.para(f))w.add(m);for(const c of G.dzieci(f))if(!w.has(c)){w.add(c);dol(c);}}};
   gora(x);dol(x);if(G.dom(x))G.dzieci(G.dom(x)).forEach(c=>w.add(c));
-  // Rozwinięcie działa tylko wtedy, gdy jego osoba jest widoczna, więc zwinięcie chowa też wszystko dalej.
   for(let byl=-1;byl!==w.size;){byl=w.size;for(const k of rozwiniete){const id=k.slice(2);if(k[0]==='r'){if(w.has(id))gora(id);}else{const f=G.rodziny.find(f=>f.id===id);if(f&&G.para(f).some(r=>w.has(r)))[...G.para(f),...G.dzieci(f)].forEach(c=>w.add(c));}}}
   return w;
 }
-// Plusy i minusy: przy kim jest coś schowane albo rozwinięte.
 function uchwyty(G,W,rozwiniete) {
   const u=[];
   for(const id of W) {
@@ -852,48 +873,64 @@ function uchwyty(G,W,rozwiniete) {
   }
   return u;
 }
-
-// ---------- kolejność bez krzyżowania ----------
-// Przodkowie ojca po jednej stronie, matki po drugiej, małżonkowie obok siebie, rodzeństwo przy rodzicach.
+function poziomy(G,W,start,g) {
+  const szef=new Map([...W].map(x=>[x,x])),kto=x=>{while(szef.get(x)!==x)x=szef.get(x);return x;};
+  for(const f of G.rodziny){const p=G.para(f).filter(x=>W.has(x));if(p.length===2)szef.set(kto(p[0]),kto(p[1]));}
+  const nad=new Map(),pod=new Map(),wezly=[...new Set([...W].map(kto))];for(const w of wezly){nad.set(w,new Set());pod.set(w,new Set());}
+  for(const c of W)for(const r of G.rodzice(c))if(W.has(r)&&kto(r)!==kto(c)){nad.get(kto(c)).add(kto(r));pod.get(kto(r)).add(kto(c));}
+  const porzadek=[],stan=new Map(),wejdz=w=>{stan.set(w,1);for(const d of [...pod.get(w)]){if(stan.get(d)===1){pod.get(w).delete(d);nad.get(d).delete(w);}else if(!stan.has(d))wejdz(d);}stan.set(w,2);porzadek.unshift(w);};
+  wezly.forEach(w=>stan.has(w)||wejdz(w));
+  const p=new Map(wezly.map(w=>[w,g.get(w)])),s=kto(start),stale=new Set([s]);p.set(s,0);
+  for(const w of [...porzadek].reverse()){const d=[...pod.get(w)].filter(x=>stale.has(x));if(d.length){stale.add(w);p.set(w,Math.min(...d.map(x=>p.get(x)))-1);}}
+  for(let i=0,ruch=true;ruch&&i<40;i++) {
+    ruch=false;const ustaw=(w,v)=>{if(v!==p.get(w)){p.set(w,v);ruch=true;}};
+    for(const w of porzadek)if(!stale.has(w)&&nad.get(w).size)ustaw(w,Math.max(...[...nad.get(w)].map(x=>p.get(x)))+1);
+    for(const w of [...porzadek].reverse())if(!stale.has(w)&&!nad.get(w).size&&pod.get(w).size)ustaw(w,Math.min(...[...pod.get(w)].map(x=>p.get(x)))-1);
+  }
+  for(const w of porzadek)if(!stale.has(w))for(const x of nad.get(w))p.set(w,Math.max(p.get(w),p.get(x)+1));
+  return new Map([...W].map(x=>[x,p.get(kto(x))]));
+}
 function kolejnosc(G,W,start,rok) {
   const seq=[],g=new Map(),jest=id=>W.has(id)&&!g.has(id),wg=(a,b)=>rok(a)-rok(b);
-  // Przodek w linii prostej stoi tak wysoko, jak każe najdłuższa droga do niego. Bywa przodkiem dwa razy, gdy krewni brali ślub.
-  const pion=new Map([[start,0]]);for(let ruch=true,i=0;ruch&&i<60;i++){ruch=false;for(const [id,p] of [...pion]){const f=G.dom(id),r=f?G.para(f).filter(x=>W.has(x)):[],q=Math.min(p-1,...r.map(x=>pion.get(x)??0));for(const x of r)if(pion.get(x)!==q){pion.set(x,q);ruch=true;}}}
+  const pion=new Set([start]),brat=new Set(),slub=new Set(),zajety=x=>!W.has(x)||pion.has(x)||brat.has(x)||slub.has(x);
+  function chron(id) {
+    const przodkowie=[id],kto=[];for(let i=0;i<przodkowie.length;i++)for(const r of G.rodzice(przodkowie[i]))if(!zajety(r)){pion.add(r);przodkowie.push(r);}
+    for(const a of przodkowie){kto.push(a);if(G.dom(a))for(const x of G.dzieci(G.dom(a)))if(!zajety(x)){brat.add(x);kto.push(x);}}
+    for(const x of kto)for(const f of G.moje(x)){const m=G.drugi(f,x);if(m&&!zajety(m))slub.add(m);}
+  }
+  chron(start);
+  const razem=(x,y)=>x!==y&&G.moje(x).some(f=>{const m=G.drugi(f,x);return m&&G.moje(y).some(q=>G.drugi(q,y)===m);}),wspolnie=l=>{const w=[];for(const x of l)if(!w.includes(x))w.push(x,...l.filter(y=>!w.includes(y)&&razem(x,y)));return w;};
   function zMalzonkami(id,p,strona,bez) {
     const r=G.moje(id).filter(f=>f!==bez),m=r.map(f=>G.drugi(f,id)).filter((x,i,a)=>x&&jest(x)&&a.indexOf(x)===i);
-    const dzieci=()=>{for(const f of r)G.dzieci(f).filter(jest).sort(wg).forEach(c=>dol(c,p+1));};
+    const dzieci=()=>{for(const f of r)wspolnie(G.dzieci(f).filter(jest).sort(wg)).forEach(c=>dol(c,p+1));},z=(x,s)=>malzonek(x,p,s,r.find(f=>G.drugi(f,id)===x));
     g.set(id,p);const przed=strona==='przed'?m:m.length>1?m.slice(0,1):[],po=m.filter(x=>!przed.includes(x));
-    // Kto stoi po lewej stronie pary, wchodzi do rzędu ostatni, żeby nikt nie wcisnął się między małżonków.
-    if(strona==='przed')dzieci();przed.forEach(x=>malzonek(x,p,'przed'));seq.push(id);po.forEach(x=>malzonek(x,p,'za'));if(strona!=='przed')dzieci();
+    if(strona==='przed')dzieci();przed.forEach(x=>z(x,'przed'));seq.push(id);po.forEach(x=>z(x,'za'));if(strona!=='przed')dzieci();
   }
-  function malzonek(id,p,strona){if(!jest(id)||pion.has(id))return;if(G.rodzice(id).some(jest))gora(id,p,strona);else zMalzonkami(id,p,strona);}
-  function dol(id,p){if(jest(id)&&!pion.has(id))zMalzonkami(id,p,'za');}
+  function malzonek(id,p,strona,f){if(!jest(id)||pion.has(id)||brat.has(id))return;if(G.rodzice(id).some(jest)){chron(id);gora(id,p,strona);}else zMalzonkami(id,p,strona,f);}
+  function dol(id,p,swoj){if(jest(id)&&!pion.has(id)&&!slub.has(id)&&(swoj||!brat.has(id)))zMalzonkami(id,p,'za');}
+  function obcy(id,bez,byl=new Set()){if(byl.has(id))return false;byl.add(id);return G.moje(id).some(f=>f!==bez&&(G.rodzice(G.drugi(f,id)).some(jest)||G.dzieci(f).some(c=>W.has(c)&&obcy(c,null,byl))));}
   function gora(id,p,strona,bez) {
-    if(!jest(id))return;p=pion.get(id)??p;const f=G.dom(id);g.set(id,p);
-    const rodz=f?G.dzieci(f).filter(jest).sort(wg):[],ojciec=()=>f&&W.has(f.husband)&&gora(f.husband,p-1,'przed',f),matka=()=>f&&W.has(f.wife)&&gora(f.wife,p-1,'za',f),ja=()=>{g.delete(id);zMalzonkami(id,p,strona,bez);},ich=l=>l.forEach(c=>dol(c,p));
-    if(strona==='za'){ja();ich(rodz);ojciec();matka();}
-    // Rodzina małżonka też jest na drzewie: moja cała staje po lewej, jego po prawej.
-    else if(strona==='przed'||[id,...rodz].some(x=>G.moje(x).some(q=>q!==bez&&G.rodzice(G.drugi(q,x)).some(jest)))){ojciec();matka();ich(rodz);ja();}
-    else{const starsi=rodz.filter(c=>rok(c)<=rok(id));ojciec();ich(starsi);ja();ich(rodz);matka();}
+    if(!jest(id))return;const f=G.dom(id);g.set(id,p);
+    const obok=(l,s)=>[...l].sort((a,b)=>s*(razem(a,id)-razem(b,id)));
+    const rodz=f?wspolnie(G.dzieci(f).filter(jest).sort(wg)):[],rodzic=(r,s)=>f&&r&&W.has(r)&&(pion.has(r)||!zajety(r))&&gora(r,p-1,s,f),ojciec=()=>rodzic(f?.husband,'przed'),matka=()=>rodzic(f?.wife,'za'),ja=()=>{g.delete(id);zMalzonkami(id,p,strona,bez);},ich=l=>l.forEach(c=>dol(c,p,true));
+    if(strona==='za'){ja();ich(obok(rodz,-1));ojciec();matka();}
+    else if(strona==='przed'||[id,...rodz].some(x=>obcy(x,bez))){ojciec();matka();ich(obok(rodz,1));ja();}
+    else{const starszy=c=>razem(c,id)||rok(c)<=rok(id),starsi=rodz.filter(c=>starszy(c)||rodz.some(x=>starszy(x)&&razem(x,c)));ojciec();ich(obok(starsi,1));ja();ich(rodz);matka();}
   }
   gora(start,0,'srodek');
-  // Rodziny bez dowodu połączenia stają dalej, na wysokości swoich lat.
   const reszta=[...W].filter(jest).sort((a,b)=>rok(b)-rok(a));
-  for(const id of reszta)if(jest(id))gora(id,Math.round((rok(id)-rok(start))/29),'srodek');
-  return {seq,g};
+  for(const id of reszta)if(jest(id)){chron(id);gora(id,Math.round((rok(id)-rok(start))/29),'srodek');}
+  return {seq,g:poziomy(G,W,start,g)};
 }
-// Najbliższe celu położenia, które zachowują kolejność i odstępy.
 function pava(cel,waga) {
   const b=[];
   cel.forEach((c,i)=>{b.push([c,waga[i],1]);while(b.length>1&&b[b.length-2][0]>b[b.length-1][0]){const [y,w,n]=b.pop(),a=b.pop();b.push([(a[0]*a[1]+y*w)/(a[1]+w),a[1]+w,a[2]+n]);}});
   return b.flatMap(([y,,n])=>Array(n).fill(y));
 }
 const PION={w:134,h:64,krok:142,odstep:16,para:4}, BOK={w:186,h:48,krok:284,odstep:10,para:3};
-// Pokolenia: każde w swoim rzędzie, małżeństwa sklejone, dzieci pod środkiem rodziców.
 function ulozPokolenia(G,W,seq,g,{pion,od,ksztalt=1,rozciagnij=1}) {
   const M=pion?PION:BOK,dl=pion?M.w:M.h,kol=new Map(),b=new Map(),slub=(x,y)=>G.moje(x).some(f=>G.drugi(f,x)===y),wspolny=(x,y)=>G.dom(x)&&G.dom(x)===G.dom(y);
   for(const id of seq){const p=g.get(id);(kol.get(p)||kol.set(p,[]).get(p)).push(id);}
-  // Blok to małżeństwo albo jedna osoba.
   const bloki=new Map();
   for(const [p,l] of kol) {
     const t=[];let s=0;
@@ -911,7 +948,6 @@ function ulozPokolenia(G,W,seq,g,{pion,od,ksztalt=1,rozciagnij=1}) {
   const s=od==='mlode'?-1:1,poz=new Map(),szer=Math.max(...b.values())-Math.min(...b.values())+dl,krok=Math.min(M.krok*rozciagnij,Math.max(M.krok,szer*(pion?1/ksztalt:ksztalt)/klucze.length));for(const id of seq){const q=s*g.get(id)*krok;poz.set(id,pion?{x:b.get(id),y:q,w:M.w,h:M.h}:{x:q,y:b.get(id),w:M.w,h:M.h});}
   return poz;
 }
-// Oś czasu: pasek to życie, od urodzenia do śmierci.
 const ROK=8.5, PAS=34, RZAD=42, NAPIS=212;
 function ulozCzas(G,W,seq,lata,porzadek,px=ROK) {
   const poz=new Map(),pas=id=>{const l=lata.get(id);return {x:(l.ur-1850)*px,w:Math.max(10,(l.do-l.ur)*px),h:PAS};};
@@ -919,7 +955,6 @@ function ulozCzas(G,W,seq,lata,porzadek,px=ROK) {
     const s=porzadek==='mlode'?-1:1;[...seq].sort((a,b)=>s*(lata.get(a).ur-lata.get(b).ur)).forEach((id,i)=>poz.set(id,{...pas(id),y:(i-seq.length/2)*RZAD}));return poz;
   }
   const n=seq.length,P=seq.map(pas),nr=new Map(seq.map((id,i)=>[id,i])),wiezy=[],y=new Float64Array(n),kon=P.map(p=>p.x+Math.max(p.w,NAPIS)+14);
-  // Pilnujemy tylko najbliższych sąsiadów, których paski zachodzą na siebie w czasie.
   for(let j=1;j<n;j++){let wolne=[[P[j].x,kon[j]]];for(let i=j-1;i>=0&&wolne.length;i--){const nowe=[];let styk=false;for(const [a,b] of wolne){if(P[i].x>=b||kon[i]<=a){nowe.push([a,b]);continue;}styk=true;if(P[i].x>a)nowe.push([a,P[i].x]);if(kon[i]<b)nowe.push([kon[i],b]);}if(styk)wiezy.push([i,j]);wolne=nowe;}}
   const przod=()=>{for(const [i,j] of wiezy)if(y[j]<y[i]+RZAD)y[j]=y[i]+RZAD;};przod();
   const sasiedzi=seq.map(id=>[...G.rodzice(id),...G.moje(id).flatMap(f=>[G.drugi(f,id),...G.dzieci(f)])].map(x=>nr.get(x)).filter(x=>x!=null));
@@ -929,11 +964,9 @@ function ulozCzas(G,W,seq,lata,porzadek,px=ROK) {
   }
   przod();const sr=y.reduce((a,b)=>a+b,0)/n;seq.forEach((id,i)=>poz.set(id,{...P[i],y:y[i]-sr}));return poz;
 }
-if(typeof module!=='undefined')module.exports={RODY,LINIA,rodowod,szacujLata,widoczni,uchwyty,kolejnosc,ulozPokolenia,ulozCzas,PION,BOK};
-
-// Płótno z kamerą: przesuwanie, szczypanie, kółko, rozpęd i lot do celu. Rysuje tylko wtedy, gdy coś się zmienia.
+if(typeof module!=='undefined')module.exports={rodowod,szacujLata,widoczni,uchwyty,kolejnosc,ulozPokolenia,ulozCzas,poziomy,PION,BOK};
 const bezRuchu=matchMedia('(prefers-reduced-motion: reduce)');
-// Lot van Wijka i Nuija: oddala się i przybliża po drodze, dzięki czemu widać, dokąd lecimy.
+CanvasRenderingContext2D.prototype.roundRect??=function(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();};
 function tor([x0,y0,w0],[x1,y1,w1]) {
   const dx=x1-x0,dy=y1-y0,d2=dx*dx+dy*dy,q=1.41,q2=q*q;let S,i;
   if(d2<1e-6){S=Math.log(w1/w0)/q;i=t=>[x0+t*dx,y0+t*dy,w0*Math.exp(q*t*S)];}
@@ -943,7 +976,7 @@ function tor([x0,y0,w0],[x1,y1,w1]) {
   }
   i.dlugosc=Math.abs(S);return i;
 }
-const lagodnie=t=>1-Math.pow(1-t,4);
+const lagodnie=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),4);
 function scena(plotno,{rysuj,stuk,najedz,min=.12,max=4,granica=1100}) {
   const c=plotno.getContext('2d'),cam={x:0,y:0,k:.3},m={g:0,p:0,d:0,l:0};
   let W=1,H=1,dpr=1,lot=null,rozped=null,ruchDo=0,klatka=0,czynna=false;
@@ -965,16 +998,15 @@ function scena(plotno,{rysuj,stuk,najedz,min=.12,max=4,granica=1100}) {
     c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);rysuj(c,t);
     if(lot||rozped||t<ruchDo)pros();
   }
-  // Cel lotu: punkt świata, powiększenie i miejsce zasłonięte przez karty.
   function lec({x=cam.x,y=cam.y,k=cam.k,m:nowe={}},ms) {
     const m1={g:0,p:0,d:0,l:0,...nowe};k=Math.max(min,Math.min(max,k));rozped=null;
     if(bezRuchu.matches||ms===0){Object.assign(m,m1);Object.assign(cam,{x,y,k});lot=null;return pros();}
     const t=tor([cam.x,cam.y,W/cam.k],[x,y,W/k]);
     lot={tor:t,m0:{...m},m1,szer:W,ms:ms||Math.min(1500,Math.max(520,t.dlugosc*620))};pros();
   }
-  const palce=new Map();let start=null,ost=0;
+  const palce=new Map();let start=null,ost=0,dlugo=0;
   const lokalne=e=>{const r=plotno.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
-  plotno.addEventListener('pointerdown',e=>{plotno.setPointerCapture(e.pointerId);palce.set(e.pointerId,lokalne(e));lot=null;rozped=null;if(palce.size===1)start={p:lokalne(e),t:e.timeStamp,ruch:false,v:[0,0]};else if(start)start.ruch=true;});
+  plotno.addEventListener('pointerdown',e=>{plotno.setPointerCapture(e.pointerId);palce.set(e.pointerId,lokalne(e));lot=null;rozped=null;clearTimeout(dlugo);if(palce.size===1){const s=start={p:lokalne(e),ruch:false,v:[0,0]};if(e.pointerType==='touch'&&najedz)dlugo=setTimeout(()=>{if(start===s&&!s.ruch){s.dlugo=true;najedz(s.p,true);}},480);}else if(start)start.ruch=true;});
   plotno.addEventListener('pointermove',e=>{
     const byl=palce.get(e.pointerId),p=lokalne(e);if(!byl){if(e.pointerType==='mouse')najedz?.(p);return;}
     if(palce.size===1) {
@@ -988,13 +1020,12 @@ function scena(plotno,{rysuj,stuk,najedz,min=.12,max=4,granica=1100}) {
     }
     palce.set(e.pointerId,p);pilnuj();pros();
   });
-  plotno.addEventListener('pointerleave',()=>najedz?.(null));
+  plotno.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&najedz?.(null));
   const koniec=e=>{
-    if(!palce.delete(e.pointerId)||!start)return;
+    clearTimeout(dlugo);if(!palce.delete(e.pointerId)||!start)return;
     if(e.type==='pointerup'&&!start.ruch&&!palce.size) {
       const p=lokalne(e);
-      if(e.pointerType==='touch'&&e.timeStamp-start.t>480)najedz?.(p,true);
-      else if(e.timeStamp-ost<300)przybliz(2.2,p);else if(!stuk(p,swiat(...p)))ost=e.timeStamp;
+      if(start.dlugo);else if(e.timeStamp-ost<300)przybliz(2.2,p);else if(!stuk(p,swiat(...p)))ost=e.timeStamp;
     } else if(start.ruch&&!palce.size&&!bezRuchu.matches&&e.timeStamp-(start.t2||0)<60&&Math.hypot(...start.v)>2){rozped={x:start.v[0],y:start.v[1]};pros();}
     if(!palce.size)start=null;
   };
@@ -1006,18 +1037,15 @@ function scena(plotno,{rysuj,stuk,najedz,min=.12,max=4,granica=1100}) {
   plotno.addEventListener('wheel',e=>{e.preventDefault();lot=null;const p=lokalne(e),w=swiat(...p);cam.k*=Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016));pilnuj();const [a,b]=srodek();cam.x=w[0]-(p[0]-a)/cam.k;cam.y=w[1]-(p[1]-b)/cam.k;pilnuj();pros();},{passive:false});
   plotno.addEventListener('keydown',e=>{const s={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     if(s){lec({x:cam.x+s[0]*90/cam.k,y:cam.y+s[1]*90/cam.k,m:{...m}},260);e.preventDefault();}else if(e.key==='+'||e.key==='=')przybliz(1.6);else if(e.key==='-')przybliz(1/1.6);});
-  // Ukryte płótno nie ma rozmiaru, więc zostaje przy ostatnim znanym.
   const zmierz=()=>{const w=plotno.clientWidth,h=plotno.clientHeight,d=Math.min(2.5,devicePixelRatio||1);if(!w||w===W&&h===H&&d===dpr)return;W=w;H=h;dpr=d;plotno.width=W*dpr;plotno.height=H*dpr;pros();};
   new ResizeObserver(zmierz).observe(plotno);
-  return {cam,ekran,swiat,lec,przybliz,odswiez:pros,granice(b,a){brzeg=b;min=a;},get trzyma(){return palce.size>0;},ruszaj(ms){ruchDo=Math.max(ruchDo,performance.now()+ms);pros();},get W(){return W;},get H(){return H;},get m(){return m;},
+  return {cam,ekran,swiat,lec,przybliz,odswiez:pros,granice(b,a){brzeg=b;min=a;},get trzyma(){return palce.size>0;},get rusza(){return !!start?.ruch;},ruszaj(ms){ruchDo=Math.max(ruchDo,performance.now()+ms);pros();},get W(){return W;},get H(){return H;},get m(){return m;},
     wlacz(x){czynna=x;if(x){zmierz();pros();}}};
 }
-// Napisy bez nakładania się: pierwszy w kolejce wygrywa.
 function napisy(c,tlo,szer) {
   const zajete=[];
   return {dlugosc(t,{waga,rozmiar}){c.font=`${waga} ${rozmiar}px Geologica,sans-serif`;return c.measureText(t).width;},zajmij:(x,y,w,h)=>zajete.push([x,y,w,h]),pisz(t,x,y,{rozmiar=14,waga=500,kolor,srodek=true,drugi='',kolor2,zawsze=false}) {
     c.font=`${waga} ${rozmiar}px Geologica,sans-serif`;const w=Math.max(c.measureText(t).width,drugi?c.measureText(drugi).width*.86:0),h=rozmiar*(drugi?2.4:1.3);
-    // Napis przy krawędzi przesuwa się do środka zamiast się ucinać.
     if(srodek&&x>0&&x<szer)x=Math.max(w/2+6,Math.min(szer-w/2-6,x));const l=srodek?x-w/2:x;if(!zawsze&&(l<2||l+w>szer-2))return false;
     if(!zawsze&&zajete.some(q=>l<q[0]+q[2]+5&&l+w+5>q[0]&&y<q[1]+q[3]+2&&y+h+2>q[1]))return false;
     zajete.push([l,y,w,h]);c.textAlign='left';c.textBaseline='top';c.lineJoin='round';c.lineWidth=4;c.strokeStyle=tlo;c.strokeText(t,srodek?x-c.measureText(t).width/2:x,y);c.fillStyle=kolor;c.fillText(t,srodek?x-c.measureText(t).width/2:x,y);
@@ -1025,20 +1053,19 @@ function napisy(c,tlo,szer) {
     return true;}};
 }
 const kolorki=()=>{const s=getComputedStyle(document.documentElement),k={};for(const n of ['tlo','pow','pow2','pow3','linia','tekst','cichy','czeka','woda','akcja','naAkcji','l1','l2','l3','l4','l5'])k[n]=s.getPropertyValue('--'+n).trim();return k;};
-// Kolor pośredni liczymy sami, bo płótno w starszych telefonach nie zna color-mix.
-const MIX=(a,b,q)=>{const h=s=>[1,3,5].map(i=>parseInt(s.length<5?s[(i+1)/2].repeat(2):s.slice(i,i+2),16)),x=h(a),y=h(b);return `rgb(${x.map((v,i)=>Math.round(v*q+y[i]*(1-q))).join(',')})`;};
-
-// ---------- drzewo ----------
-// Ten sam człowiek to ta sama ramka w każdym układzie. Przy zmianie widoku ramki przelatują na nowe miejsca.
+const kanaly=s=>s[0]==='#'?[1,3,5].map(i=>parseInt(s.length<5?s[(i+1)/2].repeat(2):s.slice(i,i+2),16)):s.match(/\d+/g).slice(0,3).map(Number);
+const MIX=(a,b,q)=>{const x=kanaly(a),y=kanaly(b);return `rgb(${x.map((v,i)=>Math.round(v*q+y[i]*(1-q))).join(',')})`;};
+const jasnosc=s=>{const [r,g,b]=kanaly(s).map(v=>(v/=255)<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*r+.7152*g+.0722*b;},kontrast=(a,b)=>{const [x,y]=[jasnosc(a),jasnosc(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05);};
+const czytelny=(napis,tlo)=>{const ku=jasnosc(napis)>jasnosc(tlo)?'#fff':'#000';for(let q=1;q>0;q-=.08){const k=q===1?napis:MIX(napis,ku,q);if(kontrast(k,tlo)>=4.6)return k;}return ku;};
 function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
   let K,B,G=null,lata=new Map(),opis=()=>({}),W=new Set(),N=new Map(),krawedzie=[],uch=[],kolumny=[],U={typ:'drzewo',pion:true,od:'stare',zakres:'w'},kto='',ja='',uwagi=new Set(),swiatlo=null,ruch=null,film=null,rok=0,etapy=[],etap=-1,rozmiesc=null,kadr=0,blysk=0,prad=0,nad='',minRok=1700;
-  const farby=()=>{K=kolorki();B={};for(const l of ['l1','l2','l3','l4','l5'])B[l]={tlo:MIX(K[l],K.pow2,.17),mocne:MIX(K[l],K.pow2,.34),obrys:MIX(K[l],K.pow2,.62),galaz:MIX(K[l],K.tlo,.72)};};farby();
+  const farby=()=>{K=kolorki();B={};for(const l of ['l1','l2','l3','l4','l5'])B[l]={tlo:MIX(K[l],K.pow2,.17),mocne:MIX(K[l],K.pow2,.34),obrys:MIX(K[l],K.pow2,.62),galaz:MIX(K[l],K.tlo,.72)};
+    for(const l in B)Object.assign(B[l],{cichyNaTle:czytelny(K.cichy,B[l].tlo),cichyNaMocnym:czytelny(K.cichy,B[l].mocne),naKolorze:czytelny(K.tlo,K[l])});};farby();
   const DZIS_=()=>new Date().getFullYear(),pokol=()=>U.typ==='drzewo';
-  // Nowe miejsca. Kto dopiero wchodzi, wyrasta z najbliższej widocznej osoby.
   function uklad(nowy,{kotwica='',ms=820,rozwiniete=new Set(),rokZostaje=false}={}) {
     film=null;if(!rokZostaje)rok=0;
     const byly=N,bylo=U;U={...U,...nowy};const t=performance.now();
-    W=widoczni(G,U.zakres,rozwiniete);U.px=ROK*(W.size<90?1:S.W>900?2.4:1.2);const rk=id=>lata.get(id).ur;
+    W=widoczni(G,U.zakres,rozwiniete);U.px=ROK*(W.size<90?1:S.H<=460&&S.W>S.H?5:S.W>900?2.4:1.2);const rk=id=>lata.get(id).ur;
     let start=U.zakres[0]==='o'?U.zakres.slice(2):W.has('p_user')?'p_user':[...W].sort((a,b)=>(!!G.P.get(b).direct-!!G.P.get(a).direct)||rk(b)-rk(a))[0];
     const {seq,g}=kolejnosc(G,W,start,rk),poz=(rozmiesc=(w,l)=>pokol()?ulozPokolenia(G,w,l,g,{...U,ksztalt:S.W/Math.max(1,S.H),rozciagnij:U.zakres[0]==='o'?1:S.W>900?3:1.25}):ulozCzas(G,w,l,lata,U.sort||'rodziny',U.px))(W,seq);
     U.kolej=seq;etapy=[{do:1e9,poz}];etap=0;
@@ -1049,10 +1076,9 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     }
     for(const n of N.values())if(!n.r0){const z=[...G.rodzice(n.id),...G.moje(n.id).flatMap(f=>[...G.para(f),...G.dzieci(f)])].map(x=>byly.get(x)).find(Boolean),c=n.cel;n.r0=z?{x:z.x+z.w/2-c.w*.2,y:z.y+z.h/2-c.h*.2,w:c.w*.4,h:c.h*.4,a:0}:{x:c.x,y:c.y,w:c.w,h:c.h,a:0};}
     krawedzie=[];const przodkowie=new Set([start]);{const q=[start];while(q.length)for(const r of G.rodzice(q.pop()))if(!przodkowie.has(r)){przodkowie.add(r);q.push(r);}}
-    // Gałąź jest grubsza tam, gdzie niesie więcej osób, jak w prawdziwym drzewie.
     const ile=new Map(),licz=(id,gora,byl=new Set())=>{if(ile.has(id))return ile.get(id);if(byl.has(id))return 0;byl.add(id);let s=1;if(gora)for(const r of G.rodzice(id))s+=W.has(r)?licz(r,1,byl):0;else for(const f of G.moje(id))for(const c of G.dzieci(f))s+=W.has(c)?licz(c,0,byl):0;ile.set(id,s);return s;};
     for(const f of G.rodziny){const r=G.para(f).filter(x=>W.has(x));if(r.length)for(const c of G.dzieci(f))if(W.has(c))krawedzie.push({r:r.map(x=>N.get(x)),d:N.get(c),hip:G.hip(f,c),q:licz(c,przodkowie.has(c)),klucze:r.map(x=>x+'>'+c),id:f.id});}
-    uch=U.zakres[0]==='o'&&pokol()?uchwyty(G,W,rozwiniete):[];
+    uch=U.zakres[0]==='o'&&pokol()?uchwyty(G,W,rozwiniete):[];uch.forEach((u,i)=>{u.nr=i;});
     kolumny=[];if(pokol()&&U.zakres[0]==='o')for(const n of N.values())if(!kolumny.some(k=>k.g===n.g)){const M=U.pion?PION:BOK;kolumny.push({g:n.g,q:(U.pion?n.cel.y+M.h/2:n.cel.x+M.w/2)});}
     const v=[...N.values()].map(n=>n.cel),x0=Math.min(...v.map(c=>c.x)),y0=Math.min(...v.map(c=>c.y)),x1=Math.max(...v.map(c=>c.x+Math.max(c.w,pokol()?0:190))),y1=Math.max(...v.map(c=>c.y+c.h));U.ramy=[x0,y0,x1,y1];
     minRok=Math.min(...[...N.values()].map(n=>n.ur));S.granice([x0,y0,x1,y1],Math.min(.3,.4*Math.min(S.W/(x1-x0+80),S.H/(y1-y0+80))));
@@ -1060,7 +1086,6 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     if(!ruch)for(const n of N.values()){Object.assign(n,n.cel);n.a=1;}
     if(rok)naEtap(0);S.ruszaj(ms+200);
   }
-  // W filmie drzewo układa się od nowa co kilkanaście urodzin, więc od pierwszej pary jest zwarte.
   function podziel(gesto) {
     const ur=[...N.values()].map(n=>n.ur).sort((a,b)=>a-b),cale=etapy[etapy.length-1];etapy=[];
     for(let p=0;p<ur.length;){const y=Math.max(ur[Math.min(ur.length,Math.max(p+3,Math.ceil(p*(gesto?1.16:1.5))))-1],(etapy.length?etapy[etapy.length-1].do:0)+(gesto?5:22));etapy.push({do:y});p=ur.filter(u=>u<=y).length;}
@@ -1074,15 +1099,15 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     if(ms&&!bezRuchu.matches)ruch={t0:performance.now(),ms,k:null,inny:false};else{ruch=null;for(const id of e.poz.keys()){const n=N.get(id);Object.assign(n,n.cel);n.a=1;}}
     S.ruszaj((ms||0)+200);
   }
-  // Ile osoby już widać w danym roku filmu: 0 przed narodzinami, 1 po rozwinięciu.
   const jest=n=>!rok?1:Math.max(0,Math.min(1,(rok-n.ur+1.2)/2.4));
   const zyl=n=>!rok||n.do>=rok;
   function pasek(n){return pokol()||!rok?n.w:Math.max(10,Math.min(n.w,(rok-n.ur)*U.px));}
   function rysuj(c,t) {
     if(!G)return;const {cam,ekran}=S;
+    if(film&&S.rusza)film.kamera=false;
     if(film){const dt=Math.min(60,t-(film.t??t));film.t=t;rok+=dt/1000*film.tempo;if(rok>=DZIS_()+1){film=null;rok=0;naEtap(500);prad=t+2600;naRok(0,true);}else{naEtap(film.tempo>20?380:850);const r=Math.floor(rok);if(r!==film.r){film.r=r;naRok(r,false);}}S.ruszaj(250);if(film?.kamera&&!S.trzyma)kadruj(dt);}
     else if(t<kadr&&rok&&!S.trzyma)kadruj(40);
-    let e=1;if(ruch){const p=Math.min(1,(t-ruch.t0)/ruch.ms);e=1-Math.pow(1-p,4);
+    let e=1;if(ruch){const p=Math.min(1,(t-ruch.t0)/ruch.ms);e=lagodnie(p);
       for(const n of N.values()){if(rok&&!etapy[etap].poz.has(n.id))continue;const a=n.r0,b=n.cel;for(const s of ['x','y','w','h'])n[s]=a[s]+(b[s]-a[s])*e;n.a=a.a+(1-a.a)*e;}
       if(ruch.k){const n=N.get(ruch.k[0]);cam.x=n.x+n.w/2+ruch.k[1];cam.y=n.y+n.h/2+ruch.k[2];}
       if(p===1){for(const n of N.values()){Object.assign(n,n.cel);n.a=1;}ruch=null;}else S.ruszaj(120);}
@@ -1090,7 +1115,6 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     if(!pokol())os(c,t,k);
     c.save();c.translate(ox,oy);c.scale(k,k);
     const cicho=swiatlo?.zbior.size?.26:1,wszyscy=U.zakres[0]!=='o',s=U.od==='mlode'?-1:1;
-    // Gałęzie: najpierw ciche, potem te, które świecą.
     c.lineCap='round';
     const przejscie=ruch?.inny?Math.max(0,(e-.45)/.55):1,luzno=!pokol()&&U.sort&&U.sort!=='rodziny';
     for(const jasne of [false,true])for(const w of krawedzie) {
@@ -1103,9 +1127,7 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
       else for(const n of r){const x=d.x,y0=n.y+n.h/2+(d.y>n.y?n.h/2:-n.h/2)-(d.y>n.y?3:-3),y1=d.y+d.h/2,z=Math.sign(y1-y0),o=Math.min(14,Math.abs(y1-y0)),X=Math.max(n.x+4,x-16);c.lineWidth=Math.max(sw?2.2*px:px,sw?3:1.8);c.beginPath();c.moveTo(X,y0);c.lineTo(X,y0+(y1-z*o-y0)*q);if(q>.9)c.quadraticCurveTo(X,y1,x+1,y1);c.stroke();}
     }
     c.setLineDash([]);
-    // Światło płynie od najstarszych do wybranej osoby.
     if(t<prad&&swiatlo&&!bezRuchu.matches&&pokol()&&!ruch){c.globalAlpha=Math.min(1,(prad-t)/600);c.strokeStyle=K.tekst;c.lineWidth=Math.max(1.6*px,2);c.setLineDash([12,46]);c.lineDashOffset=-t*.09;for(const w of krawedzie)if(w.klucze.some(x=>swiatlo.kraw.has(x))&&jest(w.d)>=1)galaz(c,polaczenie(w.r,w.d,s),1);c.setLineDash([]);S.ruszaj(100);}
-    // Ramki.
     const tekst=14.5*k,czytelne=tekst>=7.4,ramka=[];
     for(const n of N.values()) {
       const q=jest(n);n.widac=false;if(!q)continue;const w=pasek(n);if(n.x>rx||n.x+Math.max(w,pokol()?0:190)<lx||n.y>by||n.y+n.h<ty)continue;
@@ -1122,15 +1144,12 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     }
     c.globalAlpha=1;c.restore();
     if(!ruch&&!film&&!rok)rysujUchwyty(c,k,s);
-    // Z daleka ramki są małe, więc najważniejsi dostają napis obok.
     if(!czytelne&&(!ruch||rok)){const T=napisy(c,K.tlo,S.W),waga=n=>n.id===kto?0:n.id===ja?1:swiatlo?.zbior.has(n.id)?2:n.wprost?3+(film?-n.ur/1e4:n.g?Math.abs(n.g)/99:0):9;
       for(const n of ramka.filter(n=>waga(n)<9).sort((a,b)=>waga(a)-waga(b)).slice(0,70)){const [a,b]=ekran(n.x+pasek(n)/2,n.y+n.h);T.pisz(n.id===ja?'Ty':n.imie+' '+n.nazwisko,a,b+2,{rozmiar:n.id===kto?15:12.5,waga:n.id===kto||n.id===ja?650:550,kolor:K.tekst,zawsze:n.id===kto});}}
     if(pokol()){if(!rok&&!ruch)naglowki(c,k,ramka);}else lataNaGorze(c,k);
     const w=N.get(kto);if(w&&!bezRuchu.matches){const p=(t-blysk)/700;if(p<1){const [a,b]=ekran(w.x,w.y),o=6+lagodnie(p)*26;c.globalAlpha=1-p;c.strokeStyle=K.tekst;c.lineWidth=2;c.beginPath();c.roundRect(a-o,b-o,w.w*k+2*o,w.h*k+2*o,12*k+o);c.stroke();c.globalAlpha=1;S.ruszaj(60);}}
   }
-  // Od środka pary do środka dziecka, zawsze w stronę następnego pokolenia.
   function polaczenie(r,d,s) {
-    // Przy trzecim małżeństwie para nie zawsze stoi obok siebie. Gałąź wychodzi wtedy od tej osoby, która wskazuje właściwą rodzinę.
     if(r.length>1&&Math.abs(U.pion?r[0].x-r[1].x:r[0].y-r[1].y)>1.6*(U.pion?r[0].w:r[0].h))r=[[...r].sort((a,b)=>G.moje(a.id).length-G.moje(b.id).length)[0]];
     if(U.pion){const x=r.reduce((a,n)=>a+n.x+n.w/2,0)/r.length,y=s>0?Math.max(...r.map(n=>n.y+n.h)):Math.min(...r.map(n=>n.y));return [x,y-(r.length>1?s*r[0].h/2:0),d.x+d.w/2,s>0?d.y:d.y+d.h,1];}
     const y=r.reduce((a,n)=>a+n.y+n.h/2,0)/r.length,x=s>0?Math.max(...r.map(n=>n.x+n.w)):Math.min(...r.map(n=>n.x));return [x-(r.length>1?s*18:0),y,s>0?d.x:d.x+d.w,d.y+d.h/2,0];
@@ -1140,22 +1159,24 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     if(q>=1)c.bezierCurveTo(...a,...b,x1,y1);else for(let i=1;i<=14;i++){const u=q*i/14,v=1-u;c.lineTo(v*v*v*x0+3*v*v*u*a[0]+3*v*u*u*b[0]+u*u*u*x1,v*v*v*y0+3*v*v*u*a[1]+3*v*u*u*b[1]+u*u*u*y1);}
     c.stroke();
   }
-  // Skrócone napisy liczymy raz, bo mierzenie tekstu jest najwolniejsze.
   const miary=new Map();
   function zmiesc(c,t,szer){const klucz=c.font+t+szer;if(miary.has(klucz))return miary.get(klucz);let s=t;if(c.measureText(s).width>szer){while(s.length>2&&c.measureText(s+'…').width>szer)s=s.slice(0,-1);s=s.trimEnd()+'…';}miary.set(klucz,s);return s;}
   function podpis(c,n,w,wyb,ciemna) {
-    c.textBaseline='alphabetic';const jasny=wyb?K.tlo:ciemna?K.cichy:K.tekst,cichy=wyb?K.tlo:K.cichy,im=n.id===ja&&!wyb?'Ty, '+n.imie:n.imie;
+    c.textBaseline='alphabetic';const F=B[n.l],naK=F.naKolorze,jasny=wyb?naK:ciemna?K.cichy:K.tekst,cichy=wyb?naK:ciemna?K.cichy:n.wprost||n.id===ja?F.cichyNaMocnym:F.cichyNaTle,im=n.id===ja&&!wyb?'Ty, '+n.imie:n.imie;
     if(pokol()&&U.pion){c.textAlign='center';const x=n.x+n.w/2,s=n.w-14;c.fillStyle=jasny;c.font='650 15px Geologica,sans-serif';c.fillText(zmiesc(c,im,s),x,n.y+21);c.font='500 13.5px Geologica,sans-serif';c.fillText(zmiesc(c,n.nazwisko,s),x,n.y+38);c.fillStyle=cichy;c.font='400 12.5px Geologica,sans-serif';c.fillText(zmiesc(c,n.kim||n.lata||'lata nieznane',s),x,n.y+54);}
     else if(pokol()){c.textAlign='left';const x=n.x+13,s=n.w-24;c.fillStyle=jasny;c.font='600 14.5px Geologica,sans-serif';c.fillText(zmiesc(c,`${im} ${n.nazwisko}`,s),x,n.y+20);c.fillStyle=cichy;c.font='400 12px Geologica,sans-serif';c.fillText(zmiesc(c,[n.kim,n.lata].filter(Boolean).join(' · ')||'lata nieznane',s),x,n.y+37);}
-    else {c.textAlign='left';c.fillStyle=wyb&&w>120?K.tlo:ciemna?K.cichy:K.tekst;c.font='600 14px Geologica,sans-serif';const x=n.x+10,t=`${im} ${n.nazwisko}`;c.fillText(t,x,n.y+22);const d=c.measureText(t).width;c.font='400 12px Geologica,sans-serif';c.fillStyle=wyb&&w>d+90?K.tlo:K.cichy;c.fillText(n.lata||'lata nieznane',x+d+8,n.y+22);}
+    else {c.textAlign='left';const x=n.x+10,t=`${im} ${n.nazwisko}`,l=n.lata||'lata nieznane';c.font='600 14px Geologica,sans-serif';const d=c.measureText(t).width;c.font='400 12px Geologica,sans-serif';const e=c.measureText(l).width;
+      const pisz=(naPasku,obok,czcionka,co,gdzie,dl)=>{c.font=czcionka;const k=n.x+w,czesc=(kolor,od,szer)=>{c.save();c.beginPath();c.rect(od,n.y,szer,n.h);c.clip();c.fillStyle=kolor;c.fillText(co,gdzie,n.y+22);c.restore();};
+        if(naPasku===obok||gdzie+dl<=k||gdzie>=k){c.fillStyle=gdzie>=k?obok:naPasku;c.fillText(co,gdzie,n.y+22);}else{czesc(naPasku,n.x,w);czesc(obok,k,dl);}};
+      pisz(jasny,ciemna?K.cichy:K.tekst,'600 14px Geologica,sans-serif',t,x,d);pisz(cichy,K.cichy,'400 12px Geologica,sans-serif',l,x+d+8,e);}
   }
-  // Plus rozwija, minus zwija. Znak zapytania to miejsce na nieznanych rodziców.
   function rysujUchwyty(c,k,s) {
-    if(k<.42){for(const u of uch)u.e=null;return;}
+    if(k<.42){for(const u of uch)u.e=null;brak=null;return;}
     const r=Math.max(11,Math.min(15,14*k));
     for(const u of uch) {
       const n=N.get(u.id),strona=u.gora?-s:s,f=u.f&&G.para(u.f).map(x=>N.get(x)).filter(Boolean)||[n],mx=f.reduce((a,x)=>a+x.x+x.w/2,0)/f.length,my=f.reduce((a,x)=>a+x.y+x.h/2,0)/f.length;
-      const [x,y]=U.pion?S.ekran(u.gora?n.x+n.w/2:mx,strona>0?n.y+n.h+(u.gora?13:15):n.y-(u.gora?13:15)):S.ekran(strona>0?n.x+n.w+17:n.x-17,u.gora?n.y+n.h/2:my);
+      let [x,y]=U.pion?S.ekran(u.gora?n.x+n.w/2:mx,strona>0?n.y+n.h+(u.gora?13:15):n.y-(u.gora?13:15)):S.ekran(strona>0?n.x+n.w+17:n.x-17,u.gora?n.y+n.h/2:my);
+      while(uch.some(q=>q!==u&&q.nr<u.nr&&q.e&&Math.hypot(q.e[0]-x,q.e[1]-y)<2*r+6))U.pion?x+=2*r+10:y+=2*r+4;
       u.e=[x,y,r];if(x<-20||y<-20||x>S.W+20||y>S.H+20)continue;const t=u.zwin?'−':'+'+(u.n||''),jasny=nad===u.k;
       c.font='650 12.5px Geologica,sans-serif';const w=Math.max(2*r,c.measureText(t).width+14);c.globalAlpha=swiatlo&&!swiatlo.zbior.has(u.id)?.5:1;c.beginPath();c.roundRect(x-w/2,y-r,w,2*r,r);c.fillStyle=jasny?K.tekst:u.zwin?K.pow3:K.akcja;c.fill();c.lineWidth=2.5;c.strokeStyle=K.tlo;c.stroke();c.fillStyle=u.zwin&&!jasny?K.tekst:K.naAkcji;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y+.5);c.globalAlpha=1;
     }
@@ -1165,30 +1186,26 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
   const POKOLENIA={'-1':'Rodzice','-2':'Dziadkowie','-3':'Pradziadkowie','-4':'Prapradziadkowie',1:'Dzieci',2:'Wnuki',3:'Prawnuki'};
   function naglowki(c,k,ramka) {
     if(!kolumny.length||k<.3)return;c.font='550 12.5px Geologica,sans-serif';c.textBaseline='middle';
-    // Pokolenia liczymy ode mnie, tak jak podpisy na ramkach. Gdy mnie nie widać, od osoby, której to gałąź.
     const zero=N.get(ja)?.g||0;
     for(const {g:rzad,q} of kolumny){const g=rzad-zero,t=POKOLENIA[g]||(g<-4?`${-g} pokoleń wstecz`:'');if(!t)continue;const w=c.measureText(t).width+20,[x,y]=S.ekran(U.pion?0:q,U.pion?q:0),X=U.pion?S.m.l+12:x-w/2,Y=U.pion?y-13:S.m.g+2;if(U.pion?y<S.m.g+20||y>S.H-S.m.d-10:x-w/2<S.m.l+4||x+w/2>S.W-S.m.p-4)continue;if(U.pion&&ramka.some(n=>{const [a,b]=S.ekran(n.x,n.y);return a<X+w+6&&a+n.w*k>X&&b<Y+26&&b+n.h*k>Y;}))continue;c.globalAlpha=.92;c.fillStyle=K.pow2;c.beginPath();c.roundRect(X,Y,w,26,13);c.fill();c.globalAlpha=1;c.fillStyle=K.cichy;c.textAlign='left';c.fillText(t,X+10,Y+13.500);}
   }
-  const coIle=k=>[10,25,50,100].find(c=>c*U.px*k>52)||100;
-  // Lata w tle osi czasu i wojny jako pasy.
+  const coIle=k=>[10,25,50,100,200].find(c=>c*U.px*k>52)||400;
   function os(c,t,k) {
     const X=y=>S.ekran((y-1850)*U.px,0)[0],co=coIle(k);
     for(const [a,b] of [[1914,1918.9],[1939,1945.5]]){c.fillStyle=K.pow2;c.fillRect(X(a),0,Math.max(2,X(b)-X(a)),S.H);}
     c.lineWidth=1;c.strokeStyle=K.linia;for(let y=1700;y<=DZIS_()+4;y+=co){const x=X(y);if(x<0||x>S.W)continue;c.globalAlpha=y%50?.35:.8;c.beginPath();c.moveTo(x,0);c.lineTo(x,S.H);c.stroke();}c.globalAlpha=1;
     if(rok){const x=X(rok);c.strokeStyle=K.czeka;c.lineWidth=2;c.beginPath();c.moveTo(x,S.m.g+18);c.lineTo(x,S.H);c.stroke();}
   }
-  // Lata zostają na górze, a paski chowają się pod nimi.
   function lataNaGorze(c,k) {
     const X=y=>S.ekran((y-1850)*U.px,0)[0],co=coIle(k),y0=S.m.g-8;c.fillStyle=K.tlo;c.fillRect(0,0,S.W,y0+26);c.font='550 12.5px Geologica,sans-serif';c.textAlign='center';c.textBaseline='middle';
     for(let y=1700;y<=DZIS_()+4;y+=co){const x=X(y);if(x<S.m.l+14||x>S.W-14||rok&&Math.abs(X(rok)-x)<44)continue;c.fillStyle=y%50?K.cichy:K.tekst;c.fillText(y,x,y0+13);}
     if(rok){c.fillStyle=K.czeka;c.font='650 14px Geologica,sans-serif';c.fillText(Math.floor(rok),X(rok),y0+13);}
   }
-  // Kamera filmu trzyma w kadrze to, co już wyrosło. Na osi czasu jedzie z latami.
   function kadruj(dt) {
-    const v=[...N.values()].filter(n=>jest(n)>.05);if(!v.length)return;const {m,cam}=S,sz=S.W-m.l-m.p,wy=S.H-m.g-m.d;let a,b,cc,d,maks=1;
+    const v=[...N.values()].filter(n=>jest(n)>.05);if(!v.length)return;const {m,cam}=S,sz=Math.max(80,S.W-m.l-m.p),wy=Math.max(80,S.H-m.g-m.d);let a,b,cc,d,maks=1;
     if(pokol()){a=Math.min(...v.map(n=>n.cel.x));b=Math.max(...v.map(n=>n.cel.x+n.w));cc=Math.min(...v.map(n=>n.cel.y));d=Math.max(...v.map(n=>n.cel.y+n.h));}
     else{const z=v.filter(n=>n.do>=rok-6);const l=z.length?z:v;b=(rok-1850)*U.px+170;a=Math.min(b-60*U.px,...l.map(n=>n.x));cc=Math.min(...l.map(n=>n.y));d=Math.max(...l.map(n=>n.y+n.h));}
-    const kk=Math.min(maks,sz/(b-a+70),wy/(d-cc+90)),w=1-Math.exp(-dt/430);cam.k*=Math.pow(kk/cam.k,w);cam.x+=((a+b)/2-cam.x)*w;cam.y+=((cc+d)/2-cam.y)*w;
+    const kk=Math.max(.02,Math.min(maks,sz/(b-a+70),wy/(d-cc+90))),w=1-Math.exp(-dt/430);cam.k*=Math.pow(kk/cam.k,w);cam.x+=((a+b)/2-cam.x)*w;cam.y+=((cc+d)/2-cam.y)*w;
   }
   const trafiony=([x,y],zapas=0)=>{let naj=null,d=1e9;for(const n of N.values()){if(!n.widac)continue;const [a,b]=S.ekran(n.x,n.y),w=Math.max(pasek(n),!pokol()&&S.cam.k>.5?NAPIS:0)*S.cam.k,h=n.h*S.cam.k,q=Math.hypot(Math.max(a-x,0,x-a-w),Math.max(b-y,0,y-b-h));if(q<d){d=q;naj=n;}}return d<=zapas?naj:null;};
   const uchwyt=([x,y],z)=>S.cam.k<.42||rok?null:uch.filter(u=>u.e).map(u=>[Math.hypot(u.e[0]-x,u.e[1]-y),u]).filter(q=>q[0]<z).sort((a,b)=>a[0]-b[0])[0]?.[1];
@@ -1196,40 +1213,35 @@ function drzewo(plotno,{wybierz,rozwin,dopisz,najedz,film:naRok}) {
     const u=!film&&uchwyt(p,24);if(u){rozwin(u);return true;}
     if(brak&&!rok&&Math.hypot(brak[0]-p[0],brak[1]-p[1])<26){dopisz(kto);return true;}
     const n=trafiony(p,10);
-    // Z daleka stuknięcie najpierw przybliża, bo ramki są mniejsze niż palec.
     if(n&&(S.cam.k*n.h>20||n.id===kto)){wybierz(n.id);return true;}
     if(S.cam.k<.42){S.lec({x:wx,y:wy,k:Math.max(.72,Math.min(1,S.cam.k*3)),m:{...S.m}});return true;}
     if(kto){wybierz('');return true;}return false;
   },najedz(p,palec) {
+    if(palec)nad='';
     const u=p&&!film&&uchwyt(p,18),n=p&&!u&&trafiony(p,4),nowy=u?u.k:n?n.id:'';if(nowy===nad)return;nad=nowy;plotno.style.cursor=nowy?'pointer':'';S.odswiez();
     if(n){const [x,y]=S.ekran(n.x,n.y);najedz({id:n.id,x,y,w:Math.min(pasek(n),400)*S.cam.k,h:n.h*S.cam.k});}else if(u)najedz({uchwyt:u,x:u.e[0]-u.e[2],y:u.e[1]-u.e[2],w:2*u.e[2],h:2*u.e[2]});else najedz(null);
   }});
+  plotno.addEventListener('wheel',()=>{if(film)film.kamera=false;},{passive:true});
   return {scena:S,uklad,get U(){return U;},get rok(){return rok;},get film(){return !!film;},get minRok(){return minRok;},get widoczne(){return W;},wezly:()=>N,
-    ustaw(d){G=d.G;lata=d.lata;opis=d.podpis;},motyw(){farby();miary.clear();S.odswiez();},uwagi(z){uwagi=z;S.odswiez();},ja(id){ja=id;},
-    // Świeci droga do osoby i jej najbliżsi. Bez wybranej osoby całe drzewo jest równie jasne.
+    ustaw(d){G=d.G;lata=d.lata;opis=d.podpis;},motyw(){farby();miary.clear();S.odswiez();},uwagi(z){uwagi=z;S.odswiez();},ja(id){ja=id;},get farby(){return {...B,K};},
     swiec(id,kraw=[],ruszaj=true){kto=id;blysk=performance.now();if(!id&&!kraw.length)swiatlo=null;else{swiatlo={zbior:new Set([...(id?[id]:[]),...kraw.flat()]),kraw:new Set(kraw.map(([a,b])=>a+'>'+b))};}if(ruszaj&&kraw.length)prad=performance.now()+2600;S.ruszaj(900);},
     rok_(r){film=null;rok=r;naEtap(r?300:600);kadr=r?performance.now()+1300:0;S.ruszaj(1400);},
-    graj(tempo=9){if(!rok||rok>=DZIS_())rok=minRok-1;film={tempo,kamera:true};if(rok===minRok-1||etapy.length<2)podziel(tempo<=20);swiatlo=null;kto='';S.ruszaj(300);},tempo(x){if(film)film.tempo=x;},stop(){if(film){film=null;S.odswiez();}},kameraWolna(){if(film)film.kamera=false;},
-    // Dla pomocy: gdzie na ekranie jest osoba, plus albo to, co pod palcem.
+    graj(tempo=9){if(!rok||rok>=DZIS_())rok=minRok-1;film={tempo,kamera:true};if(rok===minRok-1||etapy.length<2)podziel(tempo<=20);swiatlo=null;kto='';S.ruszaj(300);},tempo(x){if(film)film.tempo=x;},stop(){if(film){film=null;S.odswiez();}},kameraWolna(x=true){if(film)film.kamera=!x;},
     gdzie(id){const n=N.get(id);if(!n)return null;const [x,y]=S.ekran(n.x,n.y);return {id,x,y,w:Math.min(pasek(n),400)*S.cam.k,h:n.h*S.cam.k};},
     gdziePlus(k){const u=uch.find(u=>u.k===k?.k);return u?.e?{uchwyt:u,x:u.e[0]-u.e[2],y:u.e[1]-u.e[2],w:2*u.e[2],h:2*u.e[2]}:null;},
+    plusy:()=>uch.filter(u=>u.e),
     plus(){const {m}=S,x=(S.W+m.l-m.p)/2,y=(S.H+m.g-m.d)/2,d=u=>Math.hypot(u.e[0]-x,u.e[1]-y);return uch.filter(u=>!u.zwin&&!u.gora&&u.e).sort((a,b)=>d(a)-d(b))[0]||null;},
     co(p){const u=uchwyt(p,24),n=!u&&trafiony(p,10);return u?this.gdziePlus(u):n?this.gdzie(n.id):null;},
-    // Cały układ albo jedna osoba w wolnym miejscu ekranu.
-    calosc(m,ms){const [a,b,x,y]=U.ramy,w=S.W-(m.l||0)-(m.p||0)-24,h=S.H-(m.g||0)-(m.d||0)-24;S.lec({x:(a+x)/2,y:(b+y)/2,k:Math.min(1,w/(x-a),h/(y-b)),m},ms);},
-    // Najbliżsi w kadrze: od dziadków do wnuków, o ile litery zostają czytelne.
+    calosc(m,ms){const [a,b,x,y]=U.ramy,w=Math.max(80,S.W-(m.l||0)-(m.p||0)-24),h=Math.max(80,S.H-(m.g||0)-(m.d||0)-24);S.lec({x:(a+x)/2,y:(b+y)/2,k:Math.min(1,w/(x-a),h/(y-b)),m},ms);},
     bliscy(id,m,ms,min){const n=N.get(id);if(!n)return;const z=new Set([id]),dodaj=(q,ile,f)=>{if(ile)for(const x of f(q))if(W.has(x)){z.add(x);dodaj(x,ile-1,f);}};dodaj(id,2,x=>G.rodzice(x));dodaj(id,2,x=>G.moje(x).flatMap(f=>G.dzieci(f)));for(const f of G.moje(id))for(const x of G.para(f))if(W.has(x))z.add(x);
-      const v=[...z].map(x=>N.get(x).cel),a=Math.min(...v.map(c=>c.x)),b=Math.max(...v.map(c=>c.x+c.w)),y0=Math.min(...v.map(c=>c.y)),y1=Math.max(...v.map(c=>c.y+c.h)),w=S.W-(m.l||0)-(m.p||0)-24,h=S.H-(m.g||0)-(m.d||0)-52,k=Math.max(min,Math.min(1.05,w/(b-a),h/(y1-y0))),c=n.cel,trzymaj=(sr,ja,wol,cale)=>cale<=wol?sr:Math.max(ja-wol*.18,Math.min(ja+wol*.18,sr));
+      const v=[...z].map(x=>N.get(x).cel),a=Math.min(...v.map(c=>c.x)),b=Math.max(...v.map(c=>c.x+c.w)),y0=Math.min(...v.map(c=>c.y)),y1=Math.max(...v.map(c=>c.y+c.h)),w=Math.max(80,S.W-(m.l||0)-(m.p||0)-24),h=Math.max(80,S.H-(m.g||0)-(m.d||0)-52),k=Math.max(min,Math.min(1.05,w/(b-a),h/(y1-y0))),c=n.cel,trzymaj=(sr,ja,wol,cale)=>cale<=wol?sr:Math.max(ja-wol*.18,Math.min(ja+wol*.18,sr));
       S.lec({x:trzymaj((a+b)/2,c.x+c.w/2,w/k,b-a),y:trzymaj((y0+y1)/2,c.y+c.h/2,h/k,y1-y0),k,m},ms);},
     do(id,m,ms,k=.95){const n=N.get(id);if(n)S.lec({x:Math.min(n.cel.x+Math.min(n.cel.w,pokol()?1e9:240)/2,pokol()?1e9:(DZIS_()+6-1850)*U.px-(S.W-(m.l||0)-(m.p||0))/2/k),y:n.cel.y+n.cel.h/2,k:Math.max(k,Math.min(1.3,S.cam.k)),m},ms);}};
 }
-
-// ---------- mapa ----------
 function mapa(plotno,{wybierz}) {
   let K=kolorki(),kraje=[],rzeki=null,miejsca=[],trasy=[],wybrane='',droga=0;
   const rzut=(lon,lat)=>[(lon-21.4)*68.5,(51.5-lat)*111.2];
   function ustaw({geo,places,routes,nazwy}) {
-    // Dane są przycięte do prostokąta. Jego krawędzi nie rysujemy, zostają same granice i brzeg morza.
     const pkt=Object.values(geo.countries).flat(2),brzegi=[0,1].flatMap(i=>[[i,Math.min(...pkt.map(p=>p[i]))],[i,Math.max(...pkt.map(p=>p[i]))]]),naBrzegu=(a,b)=>brzegi.some(([i,v])=>Math.abs(a[i]-v)<.02&&Math.abs(b[i]-v)<.02);
     kraje=Object.entries(geo.countries).map(([kod,w])=>{const d=new Path2D();for(const r of w)[...r,r[0]].forEach((p,i,t)=>i&&!(kod!=='POL'&&naBrzegu(t[i-1],p))?d.lineTo(...rzut(...p)):d.moveTo(...rzut(...p)));return [kod,d];});
     rzeki=new Path2D();for(const r of Object.values(geo.rivers))for(const l of r)l.forEach(([a,b],i)=>i?rzeki.lineTo(...rzut(a,b)):rzeki.moveTo(...rzut(a,b)));
@@ -1257,17 +1269,13 @@ function mapa(plotno,{wybierz}) {
     const [d,m]=miejsca.map(m=>[Math.hypot(m.sx-x,m.sy-y)-m.pr,m]).sort((a,b)=>a[0]-b[0])[0];
     if(d<24)wybierz('m_'+m.id);else if(S.cam.k<3)S.lec({x:wx,y:wy,k:S.cam.k*2.6,m:{...S.m}});else wybierz('');return true;
   }});
-  const obejmij=(lista,m,ms)=>{const x=lista.map(p=>p.x),y=lista.map(p=>p.y),a=Math.min(...x),b=Math.max(...x),e=Math.min(...y),f=Math.max(...y),w=S.W-(m.l||0)-(m.p||0)-70,h=S.H-(m.g||0)-(m.d||0)-90;S.lec({x:(a+b)/2,y:(e+f)/2,k:Math.min(w/Math.max(30,b-a),h/Math.max(30,f-e)),m},ms);};
+  const obejmij=(lista,m,ms)=>{const x=lista.map(p=>p.x),y=lista.map(p=>p.y),a=Math.min(...x),b=Math.max(...x),e=Math.min(...y),f=Math.max(...y),w=Math.max(80,S.W-(m.l||0)-(m.p||0)-70),h=Math.max(80,S.H-(m.g||0)-(m.d||0)-90);S.lec({x:(a+b)/2,y:(e+f)/2,k:Math.min(w/Math.max(30,b-a),h/Math.max(30,f-e)),m},ms);};
   return {scena:S,ustaw,motyw(){K=kolorki();S.odswiez();},
     licz(ile,r){rok=r;for(const m of miejsca)m.n=ile[m.id]||0;S.odswiez();},
     wybierz(id,m){wybrane=id;const p=miejsca.find(x=>x.id===id);if(p)S.lec({x:p.x,y:p.y,k:Math.max(4.5,S.cam.k),m});S.odswiez();},
-    // Dwa widoki: okolice Lublina i cała wędrówka. Przycisk „pokaż całość” przełącza między nimi.
     calosc(m,ms,okolica=!blisko_){blisko_=okolica;obejmij(okolica?miejsca.filter(p=>p.x>0):miejsca,m,ms);},
     trasy(){cos=performance.now();S.ruszaj(1600);}};
 }
-
-// ---------- opisy: jeden słownik dla całej strony ----------
-// Pierwsze pasujące miejsce wygrywa. Ten sam opis widać po najechaniu, po przytrzymaniu palca i w trybie „Co to jest?”.
 const OPISY=[
   ['#szukajka','Szukaj osoby','Wpisz imię, nazwisko albo rok. Drzewo ustawi się na tej osobie.'],
   ['#motyw','Jasny albo ciemny','Zmienia kolory całej strony. Zapamiętam Twój wybór.'],
@@ -1284,7 +1292,7 @@ const OPISY=[
   ['#nawigacja [data-w=drzewo]','Drzewo','Ludzie połączeni gałęziami. Stuknij osobę, żeby ją otworzyć.'],['#nawigacja [data-w=czas]','Oś czasu','Każdy pasek to jedno życie, od urodzenia do śmierci.'],
   ['#nawigacja [data-w=lista]','Lista','Wszystkie osoby. Posortuj je według wieku, nazwiska albo braków.'],['#nawigacja [data-w=zmiany]','Zmiany','Co kto zaproponował i skomentował. Liczba to nowości od Twojej ostatniej wizyty.'],['#nawigacja [data-w=wiecej]','Więcej','Mapa, dokumenty, zagadki, pytania i ustawienia.'],
   ['#zamknijKarte','Zamknij kartę','Wrócisz do drzewa.'],
-  ['.mala[data-r=popraw]','Popraw','Wpisz, jak powinno być. Zmianę sprawdzi Roman junior, zanim wejdzie do drzewa.'],
+  ['.mala[data-r=popraw]','Popraw',()=>`Wpisz, jak powinno być. Zmianę sprawdzi ${OPIEKUN.kto}, zanim wejdzie do drzewa.`],
   ['.mala[data-r=rozmowa]','Skomentuj','Napisz, co o tym wiesz. Komentarz od razu widzi cała rodzina.'],
   ['.narzedzia .mala','Zgadza się','Potwierdź, że to prawda. Liczba mówi, ile osób już potwierdziło.'],
   ['.lupki .mala',b=>b.getAttribute('aria-label'),'Dokument możesz też powiększyć dwoma palcami.'],
@@ -1299,7 +1307,7 @@ const OPISY=[
   ['.osobka, .imieLink, .droga button',b=>b.querySelector('b')?.textContent||b.textContent,'Otwiera kartę tej osoby.'],
   ['.kafel, .pasek',b=>b.querySelector('b, span')?.firstChild?.textContent||'',b=>b.querySelector('small')?.textContent||'Otwiera to miejsce.'],
   ['#baner select','Kim jesteś w próbie','Zobacz stronę oczami innej osoby z rodziny.'],
-  ['.formularz .btn.main, .pytanie .btn.main','Zapisz','Nic nie zepsujesz. Zmianę najpierw sprawdza Roman junior.'],
+  ['.formularz .btn.main, .pytanie .btn.main','Zapisz',()=>`Nic nie zepsujesz. Zmianę najpierw sprawdza ${OPIEKUN.kto}.`],
   ['.cel','Pokaż to miejsce','Otwiera kartę dokładnie tam, gdzie jest ta zmiana.'],
   ['button, a.btn, label.btn',b=>b.getAttribute('aria-label')||b.textContent.trim(),'']
 ];
@@ -1310,7 +1318,6 @@ function opisCzego(e) {
   }
   return null;
 }
-// Dymek jest jeden. Gdy otwarte jest okno, mieszka w nim, bo okno zasłania resztę strony.
 let dymekCo=null;
 function dymek(r,...tresc) {
   const d=$('#dymek');if(!r){d.classList.remove('widac');dymekCo=null;return;}
@@ -1327,7 +1334,6 @@ function dymekDrzewa(x) {
   const id=x.id,n=R.kids(id).length,b=braki(id).map(q=>q[1]),stan_=stan.o===id?'':'Kliknij, żeby otworzyć i uzupełnić.';
   dymek(gdzie,el('b',{},krotko(id)),el('span',{},[duza(kim(id)),lata(O(id)),n&&`${n} ${plural(n,'dziecko','dzieci','dzieci')}`].filter(Boolean).join(' · ')||'Lata nieznane'),b.length&&el('span',{class:'brak'},'Brakuje: '+b.join(', ')),stan_&&el('small',{},stan_));
 }
-// Tryb „Co to jest?”: stuknięcie wyjaśnia zamiast działać.
 let pytam=false;
 function trybPytan(x) {
   pytam=x;document.body.classList.toggle('pytam',x);const b=$('#pytamPas');b.hidden=!x;dymek();
@@ -1339,37 +1345,34 @@ function pomocStart() {
   addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||pytam||e.target.id==='drzewo')return;const o=opisCzego(e.target);if(!o){clearTimeout(zegar);if(dymekCo)dymek();return;}if(o.e!==dymekCo){if(dymekCo)dymek();pozniej(e.target,380);}});
   addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&!e.target.matches('input,textarea,select')&&performance.now()-cicho>400)pozniej(e.target,500);});
   addEventListener('focusout',()=>{clearTimeout(zegar);if(dymekCo)dymek();});
-  // Klawiatura i kliknięcie chowają opis. Escape zamyka najpierw opis, potem okno.
   addEventListener('keydown',e=>{if(e.key==='Escape'&&pytam){trybPytan(false);e.stopImmediatePropagation();e.preventDefault();}else if(e.key!=='Tab'){clearTimeout(zegar);dymek();}},true);
-  let dotyk=null;
+  let dotyk=null,blok=false;addEventListener('click',e=>{if(blok){e.stopPropagation();e.preventDefault();}},true);addEventListener('contextmenu',e=>{if(blok||e.target.closest?.('canvas'))e.preventDefault();});
   addEventListener('pointerdown',e=>{cicho=performance.now();clearTimeout(zegar);if($('#samouczek').contains(e.target)||$('#pytamPas').contains(e.target))return;dymek();
     if(pytam){e.stopPropagation();if(e.target.id!=='drzewo')e.preventDefault();return;}
-    if(e.pointerType==='touch'&&e.target.id!=='drzewo'){dotyk={x:e.clientX,y:e.clientY,z:setTimeout(()=>{if(pokazOpis(e.target)){const stop=x=>{x.stopPropagation();x.preventDefault();};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,true),1500);}},480)};}},true);
+    if(e.pointerType==='touch'&&e.target.id!=='drzewo'){dotyk={x:e.clientX,y:e.clientY,z:setTimeout(()=>{if(pokazOpis(e.target))blok=true;},480)};}},true);
   addEventListener('pointermove',e=>{if(dotyk&&Math.hypot(e.clientX-dotyk.x,e.clientY-dotyk.y)>10){clearTimeout(dotyk.z);dotyk=null;}},true);
-  for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{if(dotyk)clearTimeout(dotyk.z);dotyk=null;},true);
+  for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{if(dotyk)clearTimeout(dotyk.z);dotyk=null;if(blok)setTimeout(()=>{blok=false;},300);},true);
   addEventListener('scroll',()=>dymek(),true);
   addEventListener('click',e=>{if(!pytam||$('#pytamPas').contains(e.target))return;e.stopPropagation();e.preventDefault();
     if(e.target.id==='drzewo'){const r=e.target.getBoundingClientRect(),x=DRZ.co([e.clientX-r.left,e.clientY-r.top]);x?dymekDrzewa(x):dymek({x:e.clientX,y:e.clientY,w:0,h:0},el('b',{},'Drzewo'),el('span',{},'Stuknij ramkę z nazwiskiem, a powiem, kto to jest.'));}
+    else if(e.target.id==='mapa')dymek({x:e.clientX,y:e.clientY,w:0,h:0},el('b',{},'Mapa rodu'),el('span',{},'Kółko to miejscowość, a liczba mówi, ilu naszych tam żyło. Linie to przeprowadzki.'));
     else if(!pokazOpis(e.target))dymek({x:e.clientX,y:e.clientY,w:0,h:0},el('span',{},'To zwykły tekst. Stuknij przycisk albo osobę.'));},true);
 }
-
-// ---------- samouczek ----------
-// Prowadzi po prawdziwej stronie i niczego nie zapisuje. Przykładem jest rodzic albo ktoś z najbliższych.
 function samouczek() {
   const s=$('#samouczek'),bliski=R.parents(me)[0]||R.kids(me)[0]||R.mates(me)[0]||me,czekaj=ms=>new Promise(r=>setTimeout(r,bezRuchu.matches?Math.min(ms,60):ms)),prost=e=>{if(!e)return null;const b=e.getBoundingClientRect();return b.width?{x:b.x,y:b.y,w:b.width,h:b.height}:null;};
   const naDrzewie=q=>{if(!q)return null;const r=$('#drzewo').getBoundingClientRect();return {x:q.x+r.left,y:q.y+r.top,w:q.w,h:q.h};},najst=Math.min(...[...LATA.values()].map(l=>l.ur)),mysz=matchMedia('(hover:hover)').matches;
   let i=0,plus=null;const KROKI=[
     {t:'To jest nasze drzewo',d:`${T.people.length} osób, najstarsi urodzeni około ${najst} roku. Pokażę w kilku krokach, jak się po nim poruszać.`,tak:'Pokaż mi',nie:'Nie teraz'},
-    {przed:async()=>{idz({w:'drzewo',z:undefined});await czekaj(700);},cel:()=>naDrzewie(DRZ.gdzie(zakres().slice(2))),t:'Każda ramka to człowiek',d:mysz?'Linie prowadzą do rodziców i dzieci. Drzewo przesuwasz myszą, a kółkiem przybliżasz.':'Linie prowadzą do rodziców i dzieci. Drzewo przesuwasz palcem, a dwoma palcami przybliżasz.'},
+    {przed:async()=>{idz({w:'drzewo',z:undefined},true);await czekaj(700);},cel:()=>naDrzewie(DRZ.gdzie(zakres().slice(2))),t:'Każda ramka to człowiek',d:mysz?'Linie prowadzą do rodziców i dzieci. Drzewo przesuwasz myszą, a kółkiem przybliżasz.':'Linie prowadzą do rodziców i dzieci. Drzewo przesuwasz palcem, a dwoma palcami przybliżasz.'},
     {przed:async()=>{plus=DRZ.plus();const q=naDrzewie(DRZ.gdziePlus(plus));if(q&&(q.x<30||q.x>innerWidth-60||q.y<190||q.y>innerHeight*.55)){DRZ.do(plus.id,marginesy());await czekaj(750);}},pomin:()=>!plus,cel:()=>naDrzewie(DRZ.gdziePlus(plus)),t:'Plus rozwija gałąź',d:'Liczba mówi, ilu krewnych jest schowanych. Stuknij i zobacz.',tak:'Rozwiń',rob:async()=>{rozwinGalaz(plus);await czekaj(1500);}},
     {cel:()=>prost($('#rody')),t:'Cały ród jednym stuknięciem',d:'Każdy ród ma swój kolor. „Wszyscy” pokazuje całe drzewo.'},
-    {cel:()=>prost($('#film')),t:'Zobacz, jak rośliśmy',d:'Film pokazuje rodzinę rok po roku. Suwakiem zatrzymasz się w dowolnym czasie.',tak:'Uruchom film',rob:async()=>{odtworz((DZIS-DRZ.minRok)/6);await Promise.race([new Promise(r=>addEventListener('koniecFilmu',r,{once:true})),czekaj(9000)]);if(DRZ.film)zatrzymaj();DRZ.rok_(0);rokFilmu(0);naStart();await czekaj(500);}},
+    {cel:()=>prost($('#film')),t:'Zobacz, jak rośliśmy',d:'Film pokazuje rodzinę rok po roku. Suwakiem zatrzymasz się w dowolnym czasie.',tak:'Uruchom film',rob:async()=>{odtworz((DZIS-DRZ.minRok)/6);await Promise.race([new Promise(r=>addEventListener('koniecFilmu',r,{once:true})),czekaj(9000)]);if(s.hidden)return;if(DRZ.film)zatrzymaj();DRZ.rok_(0);rokFilmu(0);naStart();await czekaj(500);}},
     {przed:async()=>{otworz(bliski);await czekaj(800);},cel:()=>prost($('#karta .glowa')),t:'Karta osoby',d:'Stuknięcie w ramkę otwiera kartę. Przyciski z plusem to rzeczy, których jeszcze nie wiemy. Wiesz? Dopisz.'},
-    {przed:async()=>{ustawKarte('pelna');await czekaj(500);$('#karta .os .wiersz')?.scrollIntoView({block:'start'});await czekaj(120);},cel:()=>prost($('#karta .os .wiersz .wierzch')),t:'Popraw jak w Wikipedii',d:'Ptaszek: zgadza się. Ołówek: popraw. Dymek: skomentuj. Nic nie zepsujesz, bo każdą zmianę sprawdza Roman junior.'},
-    {przed:async()=>{idz({w:'drzewo'});naStart();await czekaj(700);},cel:()=>{const a=prost($('#motyw')),b=prost($('#wyglad'));return {x:a.x,y:a.y,w:b.x+b.w-a.x,h:a.h};},t:'Ustaw po swojemu',d:'Słońce włącza jasny wygląd. Suwaki zmieniają kolejność: od najstarszych albo od najmłodszych.'},
+    {przed:async()=>{ustawKarte('pelna');await czekaj(500);$('#karta .os .wiersz')?.scrollIntoView({block:'start'});await czekaj(120);},cel:()=>prost($('#karta .os .wiersz .wierzch')),t:'Popraw jak w Wikipedii',d:`Ptaszek: zgadza się. Ołówek: popraw. Dymek: skomentuj. Nic nie zepsujesz, bo każdą zmianę sprawdza ${OPIEKUN.kto}.`},
+    {przed:async()=>{zamknijKarte();await czekaj(60);naStart();await czekaj(700);},cel:()=>{const a=prost($('#motyw')),b=prost($('#wyglad'));return {x:a.x,y:a.y,w:b.x+b.w-a.x,h:a.h};},t:'Ustaw po swojemu',d:'Słońce włącza jasny wygląd. Suwaki zmieniają kolejność: od najstarszych albo od najmłodszych.'},
     {cel:()=>prost($('#pomoc')),t:'Zgubisz się? Znak zapytania',d:mysz?'Najedź na dowolny przycisk, a zobaczysz, co robi. Tutaj wrócisz też do samouczka.':'Przytrzymaj dowolny przycisk, a powiem, co robi. Tutaj wrócisz też do samouczka.',tak:'Zaczynam'}];
   const swiatlo_=el('div',{class:'otwor'}),chmura=el('div',{class:'chmura'});s.replaceChildren(swiatlo_,chmura);s.hidden=false;document.body.classList.add('uczy');dymek();
-  const koniec=()=>{s.hidden=true;s.replaceChildren();document.body.classList.remove('uczy');removeEventListener('resize',ustaw);removeEventListener('keydown',klawisz,true);keep('rod:samouczek','byl');if(DRZ.film)zatrzymaj();DRZ.rok_(0);rokFilmu(0);if(stan.o)idz({w:'drzewo'});else if(drzewne(stan.w))naStart();$('#pomoc').focus({preventScroll:true});dymek();};
+  const koniec=()=>{s.hidden=true;s.replaceChildren();document.body.classList.remove('uczy');removeEventListener('resize',ustaw);removeEventListener('keydown',klawisz,true);keep('rod:samouczek','byl');if(DRZ.film)zatrzymaj();DRZ.rok_(0);rokFilmu(0);if(stan.o)zamknijKarte();else if(drzewne(stan.w))naStart();$('#pomoc').focus({preventScroll:true});dymek();};
   const klawisz=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();koniec();}if(e.key==='Tab'){const b=[...chmura.querySelectorAll('button')],k=b.indexOf(document.activeElement);e.preventDefault();b[(k+(e.shiftKey?-1:1)+b.length)%b.length]?.focus();}};
   function ustaw() {
     const K=KROKI[i],r=K.cel?.()||null,o=8;s.classList.toggle('srodek_',!r);
@@ -1385,32 +1388,29 @@ function samouczek() {
   }
   let zajety=false;
   async function dalej(){if(zajety)return;zajety=true;const K=KROKI[i];if(K.rob){s.classList.add('zmienia');await K.rob();}if(!s.hidden)await pokaz(i+1);zajety=false;}
-  // Stuknięcie w podświetlone miejsce też prowadzi dalej.
   s.onclick=e=>{if(chmura.contains(e.target)||!KROKI[i].cel)return;const r=swiatlo_.getBoundingClientRect();if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)dalej();};
   addEventListener('resize',ustaw);addEventListener('keydown',klawisz,true);pokaz(0);
 }
-
-// ---------- okno pomocy ----------
 function pomoc() {
   const znak=(z,t,d)=>el('li',{},el('span',{class:'znak','aria-hidden':'true'},z),el('span',{},el('b',{},t),el('small',{},d))),r=(kl,t='')=>el('i',{class:'wzor '+kl},t),pyt=(t,d)=>el('div',{class:'pyt'},el('b',{},t),el('p',{},d));
   return [gorka('Pomoc'),el('div',{class:'akcje'},btn('Pokaż samouczek',()=>{wstecz();setTimeout(samouczek,350);},{cls:'main',ic:'play'}),btn('Co to jest? Wskaż, a wyjaśnię',()=>{wstecz();setTimeout(()=>trybPytan(true),350);},{ic:'palec'})),
     el('h3',{},'Znaki na drzewie'),el('ul',{class:'znaki'},
-      ...Object.entries(RODY).slice(0,4).map(([k,t])=>znak(r('kolor '+LINIA[k]),t,'kolor tego rodu')),
+      ...Object.entries(RODY).map(([k,t])=>znak(r('kolor '+LINIA[k]),t,'kolor tego rodu')),
       znak(r('prosta'),'Mocniejsza ramka','przodek w linii prostej'),znak(r('hipoteza'),'Przerywana ramka','przypuszczenie, szukamy dowodu'),znak(r('plus','+6'),'Plus z liczbą','tylu krewnych jest schowanych, stuknij'),znak(r('ktos','+'),'Żółty plus','nie znamy rodziców, możesz ich dopisać'),znak(r('uwaga'),'Żółta kropka','ktoś zaproponował zmianę albo skomentował'),znak(r('zmarl'),'Wygaszona ramka w filmie','ta osoba w tym roku już nie żyje')),
     el('h3',{},'Częste pytania'),el('div',{class:'pytaniaP'},
-      pyt('Czy mogę coś zepsuć?','Nie. Każdą zmianę najpierw sprawdza Roman junior. Dopiero potem wchodzi do drzewa.'),
+      pyt('Czy mogę coś zepsuć?',`Nie. Każdą zmianę najpierw sprawdza ${OPIEKUN.kto}. Dopiero potem wchodzi do drzewa.`),
       pyt('Kto widzi to, co napiszę?','Tylko osoby z linkiem, czyli najbliższa rodzina. Komentarz widać od razu, propozycję też, z Twoim imieniem.'),
       pyt('Nie znam dokładnej daty.','Wystarczy rok albo „lata 20.”. Zaznacz też „Nie mam pewności”.'),
       pyt('Pomyliłem się.','Przy swojej propozycji stuknij „Wycofaj”. Komentarz usuwa krzyżyk obok niego.'),
       pyt('Brakuje osoby. Jak ją dodać?','Otwórz kartę jej rodzica, dziecka albo małżonka i w części „Rodzina” stuknij „Dodaj inną osobę”.'),
       pyt('Nie ma mnie, bo jestem kimś innym.','Wejdź w „Więcej” i stuknij „Jesteś”. Wybierz siebie z listy.'),
-      pyt('Gdzie to się zapisuje?','W prywatnym arkuszu Google Romana juniora. Bez internetu zmiana czeka w telefonie i wysyła się sama.'),
+      pyt('Gdzie to się zapisuje?',`W prywatnym arkuszu Google ${OPIEKUN.kogo}. Bez internetu zmiana czeka w telefonie i wysyła się sama.`),
       pyt('Litery są za małe.','Wejdź w „Wygląd” i włącz „Duże litery”.'))];
 }
-
-// ---------- stan ----------
 let D,R,T,S,G,RAW,BLISCY=[],LISTA=[],me='',OS=new Map(),RODZ=new Map(),DRZ,MAPA,CZASY=[],GDZIE=new Map();
-let LATA=new Map(),KIM=new Map();
+let LATA=new Map(),KIM=new Map(),DAL=new Map();
+let OPIEKUN={},IMIENNICY={},MIEJSCOWOSCI=[],GROBY=[],MIEJSCA={},SZUKAJ={};
+function ustawSlowa(s){RODY=s.rody;LINIA=s.linie;OPIEKUN=s.opiekun;IMIENNICY=s.imiennicy;MIEJSCOWOSCI=s.miejscowosci;GROBY=s.groby;MIEJSCA={...s.miejsca};SZUKAJ=s.szukaj;}
 const DZIS=new Date().getFullYear(), szeroko=matchMedia('(min-width:900px)');
 const P=id=>R.P.get(id), O=id=>OS.get(id), F=id=>O(id)?.sex==='F', g=(id,m,f)=>F(id)?f:m;
 const krotko=id=>{const p=O(id);return p?p.name.replace(/^prof\. /,'').replace(/\s*\([^)]*\)/g,'').replace(/\s*\[[^\]]*\]/g,' (?)').trim()||p.name:'';};
@@ -1419,44 +1419,39 @@ const lata=p=>{const b=p.birthYear&&(p.birthApprox||p.birthQualifier==='ABT'?'ok
 const pelna=(x,typ)=>{const y=x[typ+'Year']||(x[typ+'Date']||'').slice(0,4);if(!y)return '';const q={BEF:'przed ',AFT:'po ',ABT:'ok. '}[x[typ+'Qualifier']]||(x[typ+'Approx']?'ok. ':'');return q+(x[typ+'Date']?slownie(x[typ+'Date']):y);};
 const kiedy=t=>{const d=new Date(t),min=(Date.now()-d)/6e4;return min<2?'przed chwilą':min<60?`${Math.round(min)} min temu`:d.toDateString()===new Date().toDateString()?'dziś, '+d.toTimeString().slice(0,5):d.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:d.getFullYear()===DZIS?undefined:'numeric'});};
 const wiek=n=>`${n} ${plural(n,'rok','lata','lat')}`;
-
-// Drzewo z bazy plus zmiany od rodziny.
 function przelicz(lista=S.znana()) {
   LISTA=lista.map(z=>{let o=z.pole;if(ROZMOWA.includes(z.pole))try{o=JSON.parse(z.dane).o;}catch{}return {...z,o};});
   T=naloz(JSON.parse(RAW),LISTA,me);OS=new Map(T.people.map(p=>[p.id,p]));RODZ=new Map(T.families.map(f=>[f.id,f]));D=doPytan(T);R=makeRod(D);liczMiejsca();
-  G=rodowod(T.people,T.families);LATA=szacujLata(G,id=>R.about(id),DZIS);KIM=new Map();
+  G=rodowod(T.people,T.families);LATA=szacujLata(G,id=>R.about(id),DZIS);KIM=new Map();DAL=new Map();
   if(DRZ) {
     DRZ.ustaw({G,lata:LATA,podpis:id=>{const p=O(id),n=s=>/^\[/.test(s||'')||!s?'(?)':s;return {imie:p.givenName&&!/^\[/.test(p.givenName)?p.givenName.replace(/\s*\(.*$/,'').split(' ')[0]:'(?)',nazwisko:n((p.surname||'').split(' / ')[0]),lata:lata(p),kim:zakres()[0]==='o'?kim(id):''};}});DRZ.ja(me);
     DRZ.uwagi(new Set(LISTA.filter(z=>z.status==='czeka'||z.pole==='komentarz'&&z.status==='przyjęte').flatMap(z=>RODZ.has(z.osoba)?[RODZ.get(z.osoba).husband,RODZ.get(z.osoba).wife]:[z.osoba])));
   }
 }
-// Kim ta osoba jest dla mnie. Liczone raz, bo drzewo pyta o to przy każdym układzie.
 const kim=id=>{if(!KIM.has(id))KIM.set(id,id===me?'to Ty':pokrewny(id));return KIM.get(id);};
+const daleko=id=>{if(!DAL.has(id))DAL.set(id,R.P.has(me)?R.relation(me,id)?.d??99:99);return DAL.get(id);};
 const propozycje=(osoba,pola)=>LISTA.filter(z=>z.osoba===osoba&&pola.includes(z.pole)&&z.status==='czeka');
 const odrzucone=(osoba,pola)=>LISTA.filter(z=>z.osoba===osoba&&pola.includes(z.pole)&&z.status==='odrzucone'&&z.ktoId===me&&Date.now()-new Date(z.decyzja||z.kiedy)<12096e5);
 const komentarze=(osoba,o)=>LISTA.filter(z=>z.pole==='komentarz'&&z.osoba===osoba&&z.o===o&&z.status==='przyjęte');
 const glosy=(osoba,o,w)=>LISTA.filter(z=>z.pole==='glos'&&z.osoba===osoba&&z.o===o&&z.status==='przyjęte'&&(w===undefined||z.bylo===w));
 const czeka=()=>LISTA.filter(z=>z.status==='czeka');
-function nazwaCelu(id) {
+function nazwaCelu(id,zapas='') {
   if(OS.has(id))return krotko(id);
   if(RODZ.has(id))return [RODZ.get(id).husband,RODZ.get(id).wife].filter(Boolean).map(krotko).join(' i ');
+  const nowa=nowaOsoba(id);if(nowa)return `${nowa.imie} (${nowa.z.status==='czeka'?'nowa osoba':'już nie w drzewie'})`;
   const sk=/^s_/.test(id)&&T.mediaGallery.find(m=>m.src.includes(id.slice(2)));if(sk)return sk.cap;
   const z=zagadki().find(z=>z.id===id);if(z)return z.tytul;
-  return MIEJSCA[id.slice(2)]||'Archiwum';
+  return MIEJSCA[id.slice(2)]||zapas||'Archiwum';
 }
-// Każda zmiana od razu trafia do skrzynki i od razu widać ją na miejscu.
+const nowaOsoba=id=>{const z=/^n_/.test(id)&&LISTA.find(z=>z.pole==='krewny'&&z.id===id.slice(2));return z?{z,imie:JSON.parse(z.dane||'{}').imie||z.jest}:null;};
 function wyslij(z) {const id=S.dodaj({kto:krotko(me),nazwa:nazwaCelu(z.osoba).slice(0,200),...z});przelicz();odswiez();return id;}
 function cofnij(id) {S.cofnij(id);przelicz();odswiez();}
 async function decyzja(z,status) {
-  const byla=S.znana();pamiec('rod:lista',byla.map(x=>x.id===z.id?{...x,status,decyzja:new Date().toISOString()}:x));przelicz();odswiez();
+  const zmien=(st,dec)=>{pamiec('rod:lista',S.znana().map(x=>x.id===z.id?{...x,status:st,decyzja:dec}:x));przelicz();odswiez();};zmien(status,new Date().toISOString());
   try{await S.decyzja(z.id,status);napisz(status==='przyjęte'?'Przyjęte. Jest już w drzewie.':status==='odrzucone'?'Odrzucone.':'Wróciło do sprawdzenia.');}
-  catch{pamiec('rod:lista',byla);przelicz();odswiez();napisz('Nie udało się zapisać. Spróbuj jeszcze raz.');}
+  catch{zmien(z.status,z.decyzja);napisz('Nie udało się zapisać. Spróbuj jeszcze raz.');}
 }
-
-// ---------- klocki strony ----------
-// Tata i syn mają to samo imię, więc pod wpisami trzeba ich odróżnić.
-const ROMANI={p_roman_reszel:'Roman senior',p_user:'Roman junior'};
-const kto=z=>z.ktoId===me?'Ty':ROMANI[z.ktoId]?ROMANI[z.ktoId]:P(z.ktoId)?pierwsze(z.ktoId):String(z.kto||'').split(' ')[0];
+const kto=z=>z.ktoId===me?'Ty':IMIENNICY[z.ktoId]?IMIENNICY[z.ktoId]:P(z.ktoId)?pierwsze(z.ktoId):String(z.kto||'').split(' ')[0];
 const linia=id=>LINIA[O(id)?.branch]||'l1';
 const krag=(id,nazwa)=>el('span',{class:'krag '+(O(id)?linia(id):'l1'),'aria-hidden':'true'},(krotko(id)||nazwa||'?').replace(/[^\p{L} ]/gu,'').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join(''));
 const osobka=(id,dopis)=>el('button',{type:'button',class:'osobka',onclick:()=>otworz(id)},krag(id),el('span',{},el('b',{},krotko(id)),el('small',{},[dopis,lata(O(id))].filter(Boolean).join(' · '))));
@@ -1472,9 +1467,6 @@ function miniatura(m) {
   const n=komentarze('s_'+hash(m.src),'podpis').length;
   return el('button',{type:'button',class:'skan','aria-label':'Powiększ: '+m.cap,onclick:e=>nakladka('skan:'+hash(m.src),e.currentTarget.querySelector('img'))},el('span',{class:'ramka'},obraz(()=>skan(m.src),m.cap)),el('span',{class:'podpis'},m.cap),n?el('span',{class:'ile'},icon('talk'),n):'');
 }
-
-// ---------- miejsce, które można poprawić, potwierdzić i skomentować ----------
-// Wszystko dzieje się w szufladzie pod wierszem. Nic nie przenosi na inną stronę.
 function wiersz({osoba,o,pola=[o],tytul,tresc,puste='',wartosc,formularz,co=tytul,klasa='',bezTytulu,bezNarzedzi}) {
   const r=el('div',{class:'wiersz '+klasa,'data-m':osoba+'/'+o}), szuflada=()=>r.querySelector(':scope>.szuflada');
   const otworzSzuflade=(rodzaj,...arg)=>{
@@ -1488,7 +1480,6 @@ function wiersz({osoba,o,pola=[o],tytul,tresc,puste='',wartosc,formularz,co=tytu
   const zamknij=()=>{const s=szuflada();s.classList.remove('otwarta');s.inert=true;delete s.dataset.r;r.querySelectorAll(':scope>.wierzch .mala').forEach(b=>b.classList.remove('czynna'));setTimeout(()=>{if(!s.dataset.r)s.firstChild.replaceChildren();},300);};
   r.otworz=otworzSzuflade;
   const gl=wartosc?glosy(osoba,o,wartosc):[],moj=gl.find(z=>z.ktoId===me),n=komentarze(osoba,o).length;
-  // Gdy pod treścią jest miejsce, przyciski mają nazwy.
   const nazwy=/imie|dlugi|rodzina/.test(klasa)&&!puste,pioro=formularz&&!puste&&klasa!=='rodzina'&&mala('pen',`Popraw: ${co}`,()=>otworzSzuflade('popraw'),{napis:nazwy&&'Popraw'}),dymek=mala('talk',`Skomentuj: ${co}`,()=>otworzSzuflade('rozmowa'),{n,napis:nazwy&&'Skomentuj'});
   if(pioro)pioro.dataset.r='popraw';dymek.dataset.r='rozmowa';
   const zgoda=wartosc&&mala('ok',moj?`Cofnij potwierdzenie: ${co}`:`Zgadza się: ${co}`,()=>{if(moj)cofnij(moj.id);else{wyslij({osoba,pole:'glos',jest:'zgadza się',bylo:wartosc,dane:JSON.stringify({o})});napisz('Potwierdzone. Dziękuję!');}},{n:gl.length,on:!!moj,napis:nazwy&&'Zgadza się'});
@@ -1497,7 +1488,7 @@ function wiersz({osoba,o,pola=[o],tytul,tresc,puste='',wartosc,formularz,co=tytu
     puste?el('button',{type:'button',class:'pusty',onclick:()=>otworzSzuflade('popraw')},icon('plus'),el('span',{},puste)):el('div',{class:'srodek'},tytul&&!bezTytulu&&el('small',{class:'co'},tytul),tresc,ost&&el('small',{class:'kto'},`${ost.ktoId===me?'Twoja zmiana':'Od: '+kto(ost)}${ost.skad?' · '+ost.skad:''}`)),
     bezNarzedzi?'':el('div',{class:'narzedzia'},zgoda,pioro,dymek)),
     ...propozycje(osoba,pola).map(z=>propozycja(z,pola.length>1)),
-    ...odrzucone(osoba,pola).map(z=>el('p',{class:'cichy maly'},`Roman junior nie przyjął: ${ladnie(z.jest)}`)),
+    ...odrzucone(osoba,pola).map(z=>el('p',{class:'cichy maly'},`${OPIEKUN.kto} nie przyjął: ${ladnie(z.jest)}`)),
     el('div',{class:'szuflada',inert:true},el('div',{class:'wnetrze'})));
   return r;
 }
@@ -1515,21 +1506,16 @@ function propozycja(z,zPolem=false) {
     z.plik&&el('button',{type:'button',class:'fotka','aria-label':'Powiększ zdjęcie',onclick:e=>nakladka('foto:'+z.id,e.currentTarget.querySelector('img'))},obraz(()=>S.plik(z.id),z.jest)),
     poparli&&el('p',{class:'cichy maly'},'Popiera: '+poparli),
     el('div',{class:'akcje'},S.roman?[btn('Przyjmij',()=>decyzja(z,'przyjęte'),{ic:'ok',cls:'main'}),btn('Odrzuć',()=>decyzja(z,'odrzucone'),{ic:'x'})]
-      :moja?[el('span',{class:'czeka'},'Czeka na Romana juniora'),btn('Wycofaj',()=>cofnij(z.id),{cls:'cichy'})]
+      :moja?[el('span',{class:'czeka'},'Czeka na '+OPIEKUN.kogo),btn('Wycofaj',()=>cofnij(z.id),{cls:'cichy'})]
       :btn(moj?'Popierasz':'Popieram',()=>moj?cofnij(moj.id):wyslij({osoba:z.osoba,pole:'glos',jest:'popieram',dane:JSON.stringify({o})}),{ic:'ok',cls:moj?'on':''})));
 }
-
-// ---------- formularze w szufladzie ----------
 const SKAD=['Pamiętam','Ktoś mi mówił','Mam dokument','Widać na grobie','Nie mam pewności'];
-const MIEJSCOWOSCI=['Lublin','Kazimierz Dolny','Wąwolnica','Krzczonów','Janowiec','Warszawa'];
-const GROBY=['Lublin, Lipowa','Lublin, Majdanek','Lublin, Unicka','Kazimierz Dolny','Wąwolnica','Krzczonów'];
 const PRACA=[['Rolnik','farm'],['Kolej','rail'],['Wojsko','army'],['Szkoła','school'],['Handel','shop'],['Biuro','office'],['Fabryka','factory'],['Szpital','med'],['Kierowca','car'],['Rzemiosło','craft'],['Szycie','sew'],['Dom, dzieci','home']];
 const WOJNA=[['Wojsko','army'],['Armia Krajowa','medal'],['Bataliony Chłopskie','farm'],['Obóz lub więzienie','key'],['Roboty w Niemczech','factory'],['Dom, zwykłe życie','home']];
 function zrodloWiedzy() {
   const w=chipy(...SKAD.map(s=>chip(s,e=>{const b=e.currentTarget,on=b.classList.contains('on');w.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.toggle('on',!on);})));
   return {pole:el('div',{class:'pole'},el('span',{class:'nazwa'},'Skąd to wiesz?'),w),get v(){return (w.querySelector('.on')?.textContent||'').toLowerCase();}};
 }
-// Pole formularza zna swoją wartość: .v to zapis do bazy, .zle to powód, dla którego nie można zapisać.
 function poleTekst({nazwa,teraz='',dlugie,podpowiedzi=[],miejsce=''}) {
   const i=el(dlugie?'textarea':'input',{maxlength:dlugie?5800:200,rows:dlugie?6:null,autocomplete:'off',autocapitalize:dlugie?'sentences':'words',placeholder:miejsce});i.value=teraz;
   const w=el('label',{class:'pole'},el('span',{class:'nazwa'},nazwa),i);
@@ -1542,14 +1528,13 @@ function poleDaty({nazwa,teraz='',od=1700,do_=DZIS,okolo=0}) {
   return {w:el('div',{class:'pola'},el('label',{class:'pole'},el('span',{class:'nazwa'},nazwa),i),echo,wybor,chip('Wybierz bez pisania',e=>{e.currentTarget.remove();wybor.append(wyborDaty(od,do_,d=>{i.value=slownie(d).replace(/^między (\d+) a (\d+)$/,'$1–$2');pokaz();},{blisko:okolo}));},{ic:'down'})),i,
     get v(){return czytajDate(i.value);},get zle(){return i.value.trim()&&!czytajDate(i.value)?'data':'';}};
 }
-// Pola: [{pole, kontrolka, bylo}]. Zapisuje tylko to, co się zmieniło.
 function formularz(osoba,pola,zamknij,{skadWiesz=true,osobaPola={}}={}) {
   const sk=zrodloWiedzy(),blad=el('p',{class:'cichy zle maly','aria-live':'assertive'}),pierwotne=pola.map(p=>p.k.v);
   const zapisz=()=>{
     if(pola.some(p=>p.k.zle)){pola.find(p=>p.k.zle).k.i.focus();return;}
     const zmienione=pola.filter((p,i)=>p.k.v&&p.k.v!==pierwotne[i]);if(!zmienione.length){blad.textContent='Najpierw coś zmień.';return pola[0].k.i.focus();}
     zamknij();for(const p of zmienione)wyslij({osoba:osobaPola[p.pole]||osoba,pole:p.pole,jest:p.k.v,bylo:WIELE.includes(p.pole)?'':p.bylo||'',skad:sk.v});
-    napisz(S.roman?'Zapisane w drzewie.':'Zapisane. Roman junior to zatwierdzi.');
+    napisz(S.roman?'Zapisane w drzewie.':`Zapisane. ${OPIEKUN.kto} to zatwierdzi.`);
   };
   return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();zapisz();}},...pola.map(p=>p.k.w),skadWiesz&&sk.pole,blad,el('div',{class:'akcje'},el('button',{class:'btn main'},'Zapisz'),btn('Anuluj',zamknij,{cls:'cichy'})));
 }
@@ -1562,7 +1547,7 @@ const formaPola=(id,pole,nazwa,opcje={})=>z=>formularz(id,[{pole,bylo:opcje.tera
 function formaZdjecia(id) {return zamknij=>{
   const plik=el('input',{type:'file',accept:'image/*',class:'srOnly',id:'plik-'+nowyId()}),pokaz=el('div',{class:'podglad'}),opis=poleTekst({nazwa:'Co jest na zdjęciu?',podpowiedzi:['Portret','Zdjęcie rodzinne','Dokument','Grób','Dom','List']}),blad=el('p',{class:'cichy zle maly'});let dane='';
   plik.addEventListener('change',async()=>{const f=plik.files[0];if(!f)return;blad.textContent='';try{dane=await zmniejsz(f);pokaz.replaceChildren(el('img',{src:dane,alt:'Podgląd',class:'jest'}));}catch{blad.textContent='Tego pliku nie da się otworzyć. Wybierz zdjęcie.';}});
-  return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();if(!dane){blad.textContent='Najpierw wybierz zdjęcie.';return;}zamknij();wyslij({osoba:id,pole:'zdjecie',jest:opis.v||'Zdjęcie',obraz:dane});napisz(S.roman?'Zdjęcie dodane.':'Zdjęcie wysłane. Roman junior je zatwierdzi.');}},
+  return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();if(!dane){blad.textContent='Najpierw wybierz zdjęcie.';return;}zamknij();wyslij({osoba:id,pole:'zdjecie',jest:opis.v||'Zdjęcie',obraz:dane});napisz(S.roman?'Zdjęcie dodane.':`Zdjęcie wysłane. ${OPIEKUN.kto} je zatwierdzi.`);}},
     plik,pokaz,el('label',{class:'btn',for:plik.id},icon('photo'),'Wybierz lub zrób zdjęcie'),opis.w,blad,el('div',{class:'akcje'},el('button',{class:'btn main'},'Zapisz'),btn('Anuluj',zamknij,{cls:'cichy'})));};}
 const ROLE=id=>{const ma=R.parents(id).map(x=>P(x).x);return [...[['ojciec','M'],['matka','F']].filter(([,x])=>!ma.includes(x)),g(id,['żona','F'],['mąż','M']),['syn','M'],['córka','F'],...(R.parents(id).length?[['brat','M'],['siostra','F']]:[])];};
 function formaKrewnego(id) {return (zamknij,rola='')=>{
@@ -1570,10 +1555,8 @@ function formaKrewnego(id) {return (zamknij,rola='')=>{
   const wybierz=r=>{rola=r;wyb.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.textContent===duza(r)));const sex=role.find(x=>x[0]===r)[1];imiona.replaceChildren(wyborImion(sex,O(id).living===false||/ojciec|matka/.test(r),n=>{imie.i.value=n;}));};
   const wyb=chipy(...role.map(([r])=>chip(duza(r),()=>wybierz(r))));if(rola)wybierz(rola);
   return el('form',{class:'formularz',onsubmit:e=>{e.preventDefault();if(!rola||!imie.v){blad.textContent=rola?'Wpisz albo wybierz imię.':'Wybierz, kto to jest.';return;}if(rok.zle)return rok.i.focus();zamknij();const y=rok.v;
-    wyslij({osoba:id,pole:'krewny',jest:`${rola} ${imie.v}${y?', ur. '+slownie(y):''}`,dane:JSON.stringify({rola,imie:imie.v,rok:y})});napisz(S.roman?'Dodane do drzewa.':'Dodane. Roman junior to zatwierdzi.');}},
+    wyslij({osoba:id,pole:'krewny',jest:`${rola} ${imie.v}${y?', ur. '+slownie(y):''}`,dane:JSON.stringify({rola,imie:imie.v,rok:y})});napisz(S.roman?'Dodane do drzewa.':`Dodane. ${OPIEKUN.kto} to zatwierdzi.`);}},
     el('div',{class:'pole'},el('span',{class:'nazwa'},`Kim jest dla: ${krotko(id)}?`),wyb),imie.w,imiona,rok.w,blad,el('div',{class:'akcje'},el('button',{class:'btn main'},'Zapisz'),btn('Anuluj',zamknij,{cls:'cichy'})));};}
-
-// ---------- karta osoby ----------
 const PEWNOSC={scan:'Mamy akt',index:'Z indeksu akt',family:'Z opowieści rodziny',gravestone:'Z nagrobka',hypothesis:'Hipoteza'};
 const DZIEJE=[[1795,'Polska znika z map'],[1830,'Powstanie listopadowe'],[1863,'Powstanie styczniowe'],[1914,'Wybucha I wojna światowa'],[1918,'Polska odzyskuje niepodległość'],[1939,'Wybucha II wojna światowa'],[1945,'Koniec wojny'],[1989,'Koniec PRL-u']];
 function sciezka(a,b) {
@@ -1583,7 +1566,6 @@ function sciezka(a,b) {
 }
 const pokrewny=id=>{const r=id!==me&&R.P.has(me)&&R.relation(me,id);return r?r.w:'';};
 const sekcja=(tytul,...k)=>el('section',{},el('h3',{},tytul),...k);
-// Czego jeszcze nie wiemy. Stuknięcie prowadzi prosto do właściwego miejsca na karcie.
 function braki(id) {
   const p=O(id),b=[],nz=p.living===false;if(!p.givenName||/^\[/.test(p.givenName)||/^\[/.test(p.surname||''))b.push(['imie','nazwisko']);
   if(!p.birthYear)b.push(['ur','rok urodzenia']);else if(!p.birthPlace)b.push(['ur','miejsce urodzenia']);if(nz&&!p.deathYear)b.push(['zm','rok śmierci']);if(!G.rodzice(id).length)b.push(['krewny','rodzice']);if(nz&&!p.burialPlace)b.push(['grob','grób']);return b;
@@ -1600,32 +1582,33 @@ function kartaOsoby(id) {
     el('p',{class:'pewnosc '+p.confidence},PEWNOSC[p.confidence]),
     el('div',{class:'akcje skroty'},zakres()!=='o:'+id&&btn('Pokaż gałąź',()=>galaz(id),{ic:'galaz',cls:'main'}),...braki(id).map(([o,t])=>chip(t,()=>uzupelnij(id,o),{ic:'plus',cls:'duch'}))),
     droga.length>2?el('div',{class:'droga','aria-label':'Jak jesteście spokrewnieni'},droga.map((x,i)=>[i?icon('next'):'',x===id?el('b',{},pierwsze(x)):el('button',{type:'button',onclick:()=>otworz(x)},x===me?'Ty':pierwsze(x))])):'');
-  // Życie jako jedna oś: fakty rodziny i wielka historia obok siebie.
   const os=[],b=p.birthYear,ok=p.birthApprox||p.birthQualifier==='ABT';
   const fakt=(rok,ostatnie,o)=>os.push({rok,ostatnie,w:wiersz({osoba:id,klasa:'zdarzenie',...o})});
   const dUr=pelna(p,'birth'),dZm=pelna(p,'death'),razem=(a,m)=>el('p',{class:'fakt'},a||m||'',a&&m?el('span',{},m):'');
   fakt(b||-1,0,{o:'ur',pola:['ur','ur_miejsce'],tytul:'Urodzenie',wartosc:[dUr,p.birthPlace].filter(Boolean).join(', '),tresc:razem(dUr,p.birthPlace),puste:dUr||p.birthPlace?'':`Kiedy ${g(id,'urodził się','urodziła się')}?`,formularz:formaUrodzenia(id)});
   for(const f of rody){const m=f.husband===id?f.wife:f.husband;if(!f.hasMarriage&&!m)continue;const d=pelna(f,'marriage');
-    os.push({rok:f.marriageYear||(Math.min(...f.children.map(c=>O(c)?.birthYear||9999))-1)||9998,w:wiersz({osoba:f.id,klasa:'zdarzenie',o:'slub',pola:['slub','slub_miejsce'],tytul:m?`Ślub: ${krotko(m)}`:'Ślub',wartosc:[d,f.marriagePlace].filter(Boolean).join(', '),tresc:razem(d,f.marriagePlace),puste:d||f.marriagePlace?'':`Kiedy był ślub z: ${m?pierwsze(m):'?'}?`,formularz:formaSlubu(f)})});}
+    const pierwsze_=Math.min(...f.children.map(c=>O(c)?.birthYear||9999),9999);
+    os.push({rok:f.marriageYear||Math.min(pierwsze_<9999?pierwsze_-1:b?b+25:9998,(p.deathYear||9999)-.5),w:wiersz({osoba:f.id,klasa:'zdarzenie',o:'slub',pola:['slub','slub_miejsce'],tytul:m?`Ślub: ${krotko(m)}`:'Ślub',wartosc:[d,f.marriagePlace].filter(Boolean).join(', '),tresc:razem(d,f.marriagePlace),puste:d||f.marriagePlace?'':`Kiedy był ślub z: ${m?pierwsze(m):'?'}?`,formularz:formaSlubu(f)})});}
   const dzieci=R.kids(id).filter(c=>O(c)?.birthYear);
   for(const c of dzieci)os.push({rok:O(c).birthYear,w:el('div',{class:'zdarzenie dziecko'},el('small',{class:'co'},`${O(c).birthYear} · ${g(c,'Rodzi się syn','Rodzi się córka')}`),el('button',{type:'button',class:'imieLink',onclick:()=>otworz(c)},pierwsze(c),icon('next')))});
   const koniec=p.deathYear||(nz?Math.max(b||0,...rody.map(f=>f.marriageYear||0),...dzieci.map(c=>O(c).birthYear)):DZIS);
   if(b)for(const [rok,t] of DZIEJE)if(rok>=b&&rok<=koniec)os.push({rok:rok+.5,w:el('div',{class:'zdarzenie dzieje'},el('small',{},`${rok} · ${t}`),el('span',{},rok-b<1?`${g(id,'Rodzi się','Rodzi się')} w tym roku`:`${ok?'Około ':''}${wiek(rok-b)}`))});
   if(nz) {
-    const w=p.deathYear&&b&&p.deathDate&&p.birthDate?new Date(p.deathDate).getFullYear()-b-(p.deathDate.slice(5)<p.birthDate.slice(5)?1:0):0;
+    const w=p.deathDate?.length===10&&p.birthDate?.length===10?p.deathYear-b-(p.deathDate.slice(5)<p.birthDate.slice(5)?1:0):0;
     fakt(9999,1,{o:'zm',pola:['zm','zm_miejsce'],tytul:'Śmierć'+(w>0?` · ${wiek(w)}`:''),co:'Śmierć',wartosc:[dZm,p.deathPlace].filter(Boolean).join(', '),tresc:razem(dZm,p.deathPlace),puste:dZm||p.deathPlace?'':`Kiedy ${g(id,'zmarł','zmarła')}?`,formularz:formaSmierci(id)});
     fakt(10000,2,{o:'grob',tytul:'Grób',wartosc:p.burialPlace,tresc:el('p',{class:'fakt'},p.burialPlace||''),puste:p.burialPlace?'':'Gdzie jest grób?',formularz:formaPola(id,'grob','Gdzie jest grób?',{teraz:p.burialPlace||'',podpowiedzi:GROBY})});
   }
   os.sort((x,y)=>x.rok-y.rok);
   const odRodziny=pole=>LISTA.filter(z=>z.osoba===id&&z.pole===pole&&z.status==='przyjęte').pop();
   const zwykle=(pole,tytul,puste,podpowiedzi)=>{const z=odRodziny(pole);return wiersz({osoba:id,o:pole,tytul,wartosc:z&&z.jest,tresc:el('p',{class:'fakt'},z?z.jest:''),puste:z?'':puste,formularz:formaPola(id,pole,tytul,{teraz:z?z.jest:'',podpowiedzi})});};
+  const zPytan=(pole,tytul,podpowiedzi)=>LISTA.some(z=>z.osoba===id&&z.pole===pole&&/przyjęte|czeka/.test(z.status))?zwykle(pole,tytul,tytul+'?',podpowiedzi):'';
   const wiekWojna=b&&b<1931&&koniec>1938||!b&&R.about(id)>1860&&R.about(id)<1931;
   const wspomnienia=LISTA.filter(z=>z.osoba===id&&z.pole==='historia'&&z.status==='przyjęte');
   const historia=sekcja('Opowieść',
     wiersz({osoba:id,o:'notatka',tytul:'Życiorys',bezTytulu:true,co:'życiorys',wartosc:p.notes,klasa:'dlugi',tresc:el('p',{class:'zyciorys'},p.notes||''),puste:p.notes?'':'Napisz kilka zdań o tej osobie',formularz:formaPola(id,'notatka','Życiorys',{teraz:p.notes||'',dlugie:true})}),
     ...wspomnienia.map(z=>el('blockquote',{},el('p',{},z.jest),el('footer',{},`${kto(z)}, ${kiedy(z.kiedy)}`))),
     wiersz({osoba:id,o:'historia',co:'wspomnienia',puste:ja?'Dodaj swoje wspomnienie':'Dodaj wspomnienie',formularz:formaPola(id,'historia',ja?'Co chcesz opowiedzieć?':`Co pamiętasz? ${nazwa}`,{dlugie:true,bezZrodla:true})}),
-    zwykle('zajecie',ja?'Zajęcie':nz?g(id,'Czym się zajmował','Czym się zajmowała'):'Czym się zajmuje',nz?`Czym ${g(id,'się zajmował','się zajmowała')}?`:'Czym się zajmuje?',PRACA),wiekWojna?zwykle('wojna','W czasie wojny',`Co ${g(id,'robił','robiła')} w czasie wojny?`,WOJNA):'');
+    zwykle('zajecie',ja?'Zajęcie':nz?g(id,'Czym się zajmował','Czym się zajmowała'):'Czym się zajmuje',nz?`Czym ${g(id,'się zajmował','się zajmowała')}?`:'Czym się zajmuje?',PRACA),wiekWojna?zwykle('wojna','W czasie wojny',`Co ${g(id,'robił','robiła')} w czasie wojny?`,WOJNA):'',zPytan('dzieci','Liczba dzieci'),zPytan('malzenstwo','Małżeństwo'));
   if(p.notes&&'speechSynthesis' in window)historia.querySelector('h3').append(mala('say','Przeczytaj na głos',()=>{const s=speechSynthesis;if(s.speaking)return s.cancel();const u=new SpeechSynthesisUtterance(nazwa+'. '+p.notes);u.lang='pl-PL';u.rate=.92;s.speak(u);}));
   const rodzina=[['Rodzice',R.parents(id)],['Rodzeństwo',[...new Set(R.parents(id).flatMap(x=>R.kids(x)))].filter(x=>x!==id)],[g(id,'Żona','Mąż'),R.mates(id)],['Dzieci',R.kids(id)]].filter(([,x])=>x.length);
   const hipRodzice=T.families.filter(f=>f.children.includes(id)&&(f.confidence==='hypothesis'||(f.unprovenChildren||[]).includes(id))).flatMap(f=>[f.husband,f.wife]).filter(x=>OS.has(x));
@@ -1645,22 +1628,19 @@ function kartaOsoby(id) {
   return [glowa,
     sekcja('Życie',el('div',{class:'os'},os.map(x=>x.w))),historia,sekcja('Rodzina',rod),dok,
     mury.length?sekcja('Zagadki',...mury.map(z=>el('button',{type:'button',class:'pasek',onclick:()=>idz({w:'zagadki',m:z.id})},el('span',{},z.tytul),icon('next')))):'',skadWiemy,
-    ja?'':sekcja('Coś się nie zgadza?',wiersz({osoba:id,o:'blad',pola:['blad'],co:'błąd na tej karcie',puste:'Zgłoś błąd na tej karcie',formularz:formaPola(id,'blad','Co jest nie tak?',{dlugie:true,bezZrodla:true,podpowiedzi:['To nie jest nasza rodzina','Ta osoba jest tu dwa razy',nz?'':g(id,'Już nie żyje','Już nie żyje')].filter(Boolean)})})),
+    ja?'':sekcja('Coś się nie zgadza?',wiersz({osoba:id,o:'blad',pola:['blad'],co:'błąd na tej karcie',puste:'Zgłoś błąd na tej karcie',formularz:formaPola(id,'blad','Co jest nie tak?',{dlugie:true,bezZrodla:true,podpowiedzi:['To nie jest nasza rodzina','Ta osoba jest tu dwa razy']})}),
+      nz?'':wiersz({osoba:id,o:'zm',pola:['zm','zm_miejsce'],co:'datę śmierci',puste:'Ta osoba już nie żyje',formularz:formaSmierci(id)})),
     historiaZmian.length?sekcja('Historia zmian',el('ul',{class:'zrodla'},historiaZmian.map(z=>el('li',{},`${kiedy(z.kiedy)}, ${kto(z)}: ${POLA[z.pole].toLowerCase()} „${slownie(z.jest).slice(0,120)}”`)))):''];
 }
-
-// ---------- mapa: kto, gdzie i kiedy ----------
-const MIEJSCA={kowalew:'Kowalew',szkudla:'Szkudła',wadowice:'Okolice Wadowic',janowiec:'Janowiec',kazimierz:'Kazimierz Dolny',wilkow:'Wilków',wawolnica:'Wąwolnica',belzyce:'Bełżyce',krzczonow:'Krzczonów',lublin:'Lublin'};
 function liczMiejsca() {
-  const txt=s=>' '+norm(s).replace(/[^a-z]+/g,' ').trim()+' ',nazwy=T.places.map(pl=>norm(pl.name).split(/\s*[/(,)&]\s*/).filter(x=>x&&!/pow\.|ul\./.test(x)&&!['wielkopolska','galicja austriacka'].includes(x)));
+  const txt=s=>' '+norm(s).replace(/[^a-z]+/g,' ').trim()+' ',nazwy=T.places.map(pl=>norm(pl.name).split(/\s*[/(,)&]\s*/).filter(x=>x&&!/pow\.|ul\./.test(x)&&!SZUKAJ.pomijaj.includes(x))),tez=Object.fromEntries(Object.entries(SZUKAJ.tez).map(([k,w])=>[k,new RegExp(w)]));
   for(const p of T.places)MIEJSCA[p.id]??=p.name;
   const rody=new Map();for(const f of T.families)if(f.confidence!=='hypothesis')for(const x of [f.husband,f.wife])if(x)rody.set(x,[...(rody.get(x)||[]),f]);
   GDZIE=new Map();CZASY=[];
   for(const p of T.people) {
     const moje=rody.get(p.id)||[],zapisy=[p.birthPlace,p.deathPlace,p.burialPlace,...moje.map(f=>f.marriagePlace)].filter(Boolean).map(txt);
-    GDZIE.set(p.id,T.places.filter((pl,i)=>zapisy.some(t=>pl.id==='stok'?t.includes(' stok par klementowice '):nazwy[i].some(a=>t.includes(' '+a+' '))||pl.id==='szkudla'&&/ (szkudl|sobotk)/.test(t)||pl.id==='zemborzyce'&&t.includes(' zemborzyc')||pl.id==='wadowice'&&t.includes(' wadowicki ')||pl.id==='wilkow'&&t.includes(' wilkow '))).map(pl=>pl.id));
+    GDZIE.set(p.id,T.places.filter((pl,i)=>zapisy.some(t=>SZUKAJ.tylko[pl.id]?t.includes(SZUKAJ.tylko[pl.id]):nazwy[i].some(a=>t.includes(' '+a+' '))||tez[pl.id]?.test(t))).map(pl=>pl.id));
     if(p.confidence==='hypothesis')continue;
-    // Lata życia: pewne, gdy znamy obie daty. Bez daty śmierci liczymy najwyżej 90 lat.
     const slady=[...moje.map(f=>f.marriageYear),...moje.flatMap(f=>f.children).map(c=>OS.get(c)?.birthYear)].filter(Boolean),dz=p.deathQualifier==='EXACT'&&p.deathYear,od=p.birthYear||Math.min(...slady,dz||Infinity);if(!isFinite(od))continue;
     CZASY.push({id:p.id,od,do:dz||(p.living!==false?DZIS:p.birthYear?Math.min(p.deathYear||9999,p.birthYear+90):Math.max(...slady,od)),pewne:!!(p.birthYear&&(dz||p.living!==false))});
   }
@@ -1684,8 +1664,6 @@ function kartaMiejsca(id) {
   return [el('div',{class:'glowa'},wiersz({osoba:'m_'+id,o:'miejsce',co:'miejsce',klasa:'imie',tresc:[el('h2',{tabindex:'-1'},MIEJSCA[id]),el('p',{class:'kim'},`${osoby.length} ${plural(osoby.length,'osoba','osoby','osób')} z naszej rodziny`)]})),
     trasy.length?sekcja('Kto tu przyjechał i wyjechał',el('ul',{class:'zrodla'},trasy.map(r=>el('li',{},r.label)))):'',sekcja('Kto był tu z naszych',lista,wiecej)];
 }
-
-// ---------- dokumenty, zagadki, zmiany ----------
 const zdaniem=(...k)=>k.filter(Boolean);
 let zagadkiZ;
 function zagadki() {
@@ -1699,9 +1677,8 @@ function zagadki() {
 const filtry=(opcje,teraz,zmien)=>el('div',{class:'filtry',role:'group'},opcje.map(([k,t])=>chip(t,()=>zmien(k),{on:k===teraz})));
 const filtr={skany:'wszystkie',zagadki:'szukamy',zmiany:'',lista:'stare'};
 const RODZAJ=m=>/^Grób/.test(m.cap)?'groby':/^Zapiski/.test(m.cap)?'zapiski':'akty';
-// Lista wszystkich z paskiem życia na wspólnej osi.
 const SORT={stare:['Od najstarszych',(a,b)=>LATA.get(a.id).ur-LATA.get(b.id).ur],mlode:['Od najmłodszych',(a,b)=>LATA.get(b.id).ur-LATA.get(a.id).ur],nazwisko:['Nazwiskami',(a,b)=>(a.surname||'żż').replace(/^\[/,'żż').localeCompare((b.surname||'żż').replace(/^\[/,'żż'),'pl')||a.givenName.localeCompare(b.givenName,'pl')],
-  wiek:['Najdłużej żyli',(a,b)=>dlugosc(b)-dlugosc(a)],dzieci:['Najwięcej dzieci',(a,b)=>R.kids(b.id).length-R.kids(a.id).length],braki:['Do uzupełnienia',(a,b)=>(R.P.has(me)?R.relation(me,a.id)?.d??99:0)-(R.P.has(me)?R.relation(me,b.id)?.d??99:0)]};
+  wiek:['Najdłużej żyli',(a,b)=>dlugosc(b)-dlugosc(a)],dzieci:['Najwięcej dzieci',(a,b)=>R.kids(b.id).length-R.kids(a.id).length],braki:['Do uzupełnienia',(a,b)=>daleko(a.id)-daleko(b.id)]};
 const dlugosc=p=>p.birthYear&&(p.deathYear||p.living!==false)?(p.deathYear||DZIS)-p.birthYear:0;
 let listaOd=1700;
 function wierszListy(p) {
@@ -1733,12 +1710,12 @@ const EKRAN={
     const karta=z=>el('article',{class:'zagadka',id:'z-'+z.id},wiersz({osoba:z.id,o:'zagadka',co:z.tytul,klasa:'dlugi',bezNarzedzi:true,tresc:zdaniem(el('h2',{},z.tytul),z.stan&&el('p',{class:'cichy'},z.stan),el('p',{},z.tekst),z.kroki&&el('ol',{class:'kroki'},z.kroki.map(k=>el('li',{},el('b',{},k[1]),' ',k[2]))),z.gdzie&&el('p',{class:'cichy maly'},'Gdzie szukać: '+z.gdzie))}),
       z.osoby.filter(x=>OS.has(x)).length?el('div',{class:'osobki'},z.osoby.filter(x=>OS.has(x)).slice(0,4).map(x=>osobka(x))):'',btn((n=>n?`Rozmowa: ${n}`:'Wiem coś o tym')(komentarze(z.id,'zagadka').length),e=>e.currentTarget.closest('.zagadka').querySelector('.wiersz').otworz('rozmowa'),{ic:'talk'}));
     return [el('h1',{},'Zagadki'),filtry([['szukamy','Szukamy'],['hipotezy','Hipotezy'],['legendy','Opowieści'],['pisma','Pisma']],f,k=>{filtr.zagadki=k;odswiez(true);}),
-      f==='pisma'?[el('p',{},`Roman junior wysłał ${T.letters.length} pism do archiwów i muzeów. Czekamy na odpowiedzi.`),el('ul',{class:'zrodla duze'},T.letters.map(l=>el('li',{},el('b',{},l.title),el('small',{},l.subject)))),sekcja('Co jeszcze sprawdzimy',el('ul',{class:'zrodla duze'},T.research.nextActions.map(a=>el('li',{},el('b',{},a.title),el('small',{},a.why)))))]:el('div',{class:'zagadki'},lista.map(karta))];
+      f==='pisma'?[el('p',{},`${OPIEKUN.kto} wysłał ${T.letters.length} pism do archiwów i muzeów. Czekamy na odpowiedzi.`),el('ul',{class:'zrodla duze'},T.letters.map(l=>el('li',{},el('b',{},l.title),el('small',{},l.subject)))),sekcja('Co jeszcze sprawdzimy',el('ul',{class:'zrodla duze'},T.research.nextActions.map(a=>el('li',{},el('b',{},a.title),el('small',{},a.why)))))]:el('div',{class:'zagadki'},lista.map(karta))];
   },
   zmiany() {
     const cz=czeka(),f=filtr.zmiany||(cz.length?'czeka':'wszystko'),lista=(f==='czeka'?cz:LISTA.filter(z=>z.pole!=='glos'&&z.status!=='odrzucone'||z.status==='odrzucone'&&S.roman&&z.pole!=='glos')).slice().sort((a,b)=>a.kiedy<b.kiedy?1:-1).slice(0,120);
     pamiec('rod:widziane',new Date().toISOString());znaczek();
-    const wpis=z=>el('article',{class:'wpis'},el('button',{type:'button',class:'cel',onclick:()=>idzDo(z)},el('span',{},el('b',{},nazwaCelu(z.osoba)),el('small',{},z.pole==='komentarz'?POLA[z.o]?'Rozmowa: '+POLA[z.o].toLowerCase():'Rozmowa':POLA[z.pole])),icon('next')),
+    const wpis=z=>el('article',{class:'wpis'},el('button',{type:'button',class:'cel',onclick:()=>idzDo(z)},el('span',{},el('b',{},nazwaCelu(z.osoba,z.nazwa)),el('small',{},z.pole==='komentarz'?POLA[z.o]?'Rozmowa: '+POLA[z.o].toLowerCase():'Rozmowa':POLA[z.pole])),icon('next')),
       z.status==='czeka'?propozycja(z):el('div',{class:'glos'},krag(z.ktoId,z.kto),el('div',{},el('p',{class:'autor'},el('b',{},kto(z)),' ',el('small',{},kiedy(z.kiedy))),el('p',{},z.pole==='komentarz'?z.jest:slownie(z.jest).slice(0,400)),z.pole!=='komentarz'&&el('small',{class:'stan'},z.status==='odrzucone'?'Odrzucone':'W drzewie'),S.roman&&z.pole!=='komentarz'&&btn('Cofnij decyzję',()=>decyzja(z,'czeka'),{cls:'cichy'}))));
     return [el('h1',{},cz.length?S.roman?`Do zatwierdzenia: ${cz.length}`:`Czeka na zgodę: ${cz.length}`:'Zmiany'),filtry([['czeka',`Czekają ${cz.length}`],['wszystko','Wszystko']],f,k=>{filtr.zmiany=k;odswiez(true);}),
       lista.length?el('div',{class:'wpisy'},lista.map(wpis)):el('div',{class:'pusto'},icon('ok'),el('p',{},f==='czeka'?'Nic nie czeka. Wszystkie propozycje są sprawdzone.':'Nikt jeszcze nic nie zmienił. Zacznij od siebie i rodziców.'),btn('Odpowiedz na pytania',()=>nakladka('pytania'),{cls:'main'})),
@@ -1747,21 +1724,21 @@ const EKRAN={
 };
 
 const kopia=()=>el('a',{download:`archiwum-rodu-${new Date().toISOString().slice(0,10)}.json`,href:URL.createObjectURL(new Blob([JSON.stringify({...T,wszystkieZmiany:LISTA},null,1)],{type:'application/json'}))}).click();
-
-// ---------- nawigacja ----------
 const WIDOKI=[['drzewo','Drzewo','drzewko'],['czas','Oś czasu','czas'],['lista','Lista','lista'],['zmiany','Zmiany','list'],['wiecej','Więcej','wiecej']];
-// Zakres drzewa zostaje przy przechodzeniu między widokami: gałąź osoby (o:), ród (r:) albo wszyscy (w).
 const zakres=()=>stan.z||'o:'+(R.P.has(me)?czyjaLinia():'p_user');
 let ROZW=new Set(),WYG={od:'stare',sort:'rodziny'};
-// Gałąź czyta się z góry na dół. Cały ród na telefonie mieści się tylko w bok.
 const wPionie=()=>WYG.pion??(szeroko.matches||zakres()[0]==='o');
 const drzewne=w=>w==='drzewo'||w==='czas';
 const galaz=id=>{ROZW=new Set();idz({w:drzewne(stan.w)?stan.w:'drzewo',z:'o:'+id,o:szeroko.matches?id:undefined});};
 function ustawZakres(z){ROZW=new Set();idz({w:stan.w,z});}
 
 let stan={w:'drzewo'},pokazane={};
-// Stan: w widok, o karta, m miejsce na karcie, n nakładka. Adres z kluczem zostaje bez zmian.
-function idz(nowy,zamien) {if(!('z' in nowy)&&stan.z)nowy={...nowy,z:stan.z};stan=nowy;history[zamien?'replaceState':'pushState'](stan,'');rysuj();}
+function idz(nowy,zamien) {
+  if(!('z' in nowy)&&stan.z)nowy={...nowy,z:stan.z};
+  nowy.pod=nowy.o?zamien?stan.pod:stan.o?stan.pod&&{...stan.pod,n:stan.pod.n+1}:{w:stan.w,z:stan.z,n:1}:undefined;
+  stan=nowy;history[zamien?'replaceState':'pushState'](stan,'');rysuj();
+}
+function zamknijKarte() {const p=stan.pod;if(p&&p.w===stan.w&&p.z===stan.z&&!stan.n)history.go(-p.n);else idz({w:stan.w},true);}
 addEventListener('popstate',e=>{stan=e.state?.w?e.state:{w:'drzewo'};rysuj();});
 const otworz=(id,m)=>idz({w:['czas','lista'].includes(stan.w)?stan.w:'drzewo',o:id,m});
 const nakladka=(n,img)=>{const zrob=()=>idz({...stan,n});if(img?.src&&document.startViewTransition&&!bezRuchu.matches){img.style.viewTransitionName='skan';document.startViewTransition(()=>{img.style.viewTransitionName='';zrob();}).finished.catch(()=>{});}else zrob();};
@@ -1770,17 +1747,19 @@ function idzDo(z) {
   const id=z.osoba,o=z.o||z.pole;
   if(OS.has(id))return otworz(id,`${id}/${{ur_miejsce:'ur',zm_miejsce:'zm',nazwisko:'imie',panienskie:'imie',po_mezu:'imie'}[o]||o}`);
   if(RODZ.has(id))return otworz(RODZ.get(id).husband||RODZ.get(id).wife,id+'/slub');
+  const nowa=nowaOsoba(id);if(nowa&&OS.has(nowa.z.osoba))return otworz(nowa.z.osoba,nowa.z.osoba+'/krewny');
+  if(/^n_/.test(id))return napisz('Tej osoby nie ma już w drzewie.');
   if(/^s_/.test(id))return idz({w:'skany',n:'skan:'+id.slice(2)});
   if(/^m_/.test(id))return idz({w:'mapa',o:id});
   idz({w:'zagadki',m:id});
 }
 function marginesy() {
-  const mapa=stan.w==='mapa',karta=!!stan.o;if(szeroko.matches)return mapa?{g:karta?24:100,l:104,p:karta?516:24,d:karta?24:170}:{g:166,l:104,p:karta?516:24,d:$('#film').offsetHeight+32};
-  return {g:mapa?76:134,l:0,p:mapa||karta?0:52,d:karta?innerHeight*.56:(mapa?$('#lata'):$('#film')).offsetHeight+92};
+  const mapa=stan.w==='mapa',karta=!!stan.o;
+  const plotno=mapa?$('#mapa'):$('#drzewo'),t=plotno.getBoundingClientRect().top,dol=e=>e.getBoundingClientRect().bottom,pas=(mapa?$('#lata'):$('#film')).getBoundingClientRect(),paski=Math.round(Math.max(dol($('#gora')),mapa?0:dol($('#rody')))-t);
+  if(szeroko.matches)return mapa?{g:karta?24:100,l:104,p:karta?516:24,d:karta?24:170}:{g:paski+34,l:104,p:karta?516:24,d:$('#film').offsetHeight+32};
+  return {g:paski+14,l:0,p:mapa||karta?0:52,d:karta?innerHeight*.56:Math.round(innerHeight-pas.top)+9};
 }
-// Kto nie ma w drzewie rodziców, widzi linię dziecka albo męża czy żony.
 const czyjaLinia=()=>[me,...R.kids(me),...R.mates(me)].find(x=>R.ancestors(x).length>1)||me;
-// Co świeci: droga ode mnie do tej osoby i jej najbliżsi.
 function swiatlo(id,ruch) {
   if(!id)return DRZ.swiec('',[],false);
   const o=[];for(const r of G.rodzice(id))o.push([r,id]);for(const f of G.moje(id))for(const d of G.dzieci(f))for(const r of G.para(f))o.push([r,d]);
@@ -1795,10 +1774,10 @@ function podmien(k,nowe,odZera) {
 }
 const trescKarty=()=>stan.o.startsWith('m_')?kartaMiejsca(stan.o.slice(2)):kartaOsoby(stan.o);
 function rysuj() {
+  if(stan.z?.startsWith('o:')&&!OS.has(stan.z.slice(2)))stan={...stan,z:undefined};
   const s=stan,byl=pokazane,b=document.body,nowaKarta=s.o!==byl.o,nowyWidok=s.w!==byl.w;
-  if(s.o&&!s.o.startsWith('m_')&&!OS.has(s.o))return idz({w:'drzewo'},true);
+  if(s.o&&!s.o.startsWith('m_')&&!OS.has(s.o))return idz({w:drzewne(s.w)||s.w==='lista'?s.w:'drzewo'},true);
   try{speechSynthesis.cancel();}catch{}
-  // Osoba spoza widocznej gałęzi: drzewo przestawia się na nią.
   if(drzewne(s.w)&&s.o&&!widoczni(G,zakres(),ROZW).has(s.o)){ROZW=new Set();s.z='o:'+s.o;history.replaceState(s,'');}
   const nowyZakres=zakres()!==byl.zakres,plotnoTeraz=drzewne(s.w);
   b.dataset.w=s.w;b.dataset.z=zakres()[0];b.classList.toggle('zKarta',!!s.o);
@@ -1807,7 +1786,8 @@ function rysuj() {
   $('#widok').hidden=plotno;$('#film').hidden=!plotnoTeraz||!!s.o&&!szeroko.matches;$('#rody').hidden=!plotnoTeraz&&s.w!=='lista';$('#lata').hidden=s.w!=='mapa'||!!s.o;$('#lupy').hidden=!plotno;
   if(!plotno&&(nowyWidok||s.w==='lista'&&nowyZakres))podmien($('#widok'),EKRAN[s.w](),true);
   if(nowyZakres||nowyWidok)chipyRodow();
-  if(s.w==='mapa'&&nowyWidok){clearInterval(graRok);graRok=0;$('#lata').replaceChildren(pasekLat());}
+  if(nowyWidok){clearInterval(graRok);graRok=0;}
+  if(s.w==='mapa'&&nowyWidok){$('#lata').replaceChildren(pasekLat());}
   const k=$('#karta');
   if(s.o&&nowaKarta){podmien($('#karta .tresc'),trescKarty(),true);$('#tytulKarty').textContent=nazwaCelu(s.o);k.classList.add('widac');k.inert=false;ustawKarte(byl.o&&k.dataset.h==='pelna'&&!s.m?'pelna':s.m?'pelna':'pol');if(!byl.start)$('#karta h2').focus({preventScroll:true});}
   if(!s.o){k.classList.remove('widac');k.inert=true;}
@@ -1825,17 +1805,15 @@ function rysuj() {
   pokazNakladke(s.n,s.n!==byl.n);
   pokazane={...s,zakres:zakres(),glebia:(byl.glebia||0)+1};
 }
-// Przewija do miejsca, którego dotyczy zmiana, i na chwilę je rozjaśnia.
 function wskaz(m) {
   const cel=document.querySelector(`#karta [data-m="${CSS.escape(m)}"]`)||document.getElementById('z-'+m);
   if(!cel){const z=zagadki().find(z=>z.id===m);if(z&&filtr.zagadki!==z.rodzaj){filtr.zagadki=z.rodzaj;odswiez(true);return wskaz(m);}return;}
   setTimeout(()=>{cel.scrollIntoView({block:'center',behavior:bezRuchu.matches?'auto':'smooth'});cel.classList.add('wskazany');setTimeout(()=>cel.classList.remove('wskazany'),2400);},280);
 }
-// Po zmianie danych odświeża to, co widać, i nie rusza otwartych szuflad.
 function odswiez(odZera) {
+  if(stan.o&&!stan.o.startsWith('m_')&&!OS.has(stan.o)||stan.z?.startsWith('o:')&&!OS.has(stan.z.slice(2))){stan={...stan};rysuj();}
   if(stan.o)podmien($('#karta .tresc'),trescKarty());
   if(EKRAN[stan.w])podmien($('#widok'),EKRAN[stan.w](),odZera===true);
-  // W czasie filmu nowe dane czekają, aż się skończy.
   if(DRZ.film)zalegle=true;else if(drzewne(stan.w)){uloz({ms:0,zostan:true});swiatlo(stan.o||'',false);}
   if(stan.n&&/^(skan|foto):/.test(stan.n)){const w=$('#nakladka .opisSkanu');if(w)podmien(w,opisSkanu(stan.n));}
   znaczek();
@@ -1843,11 +1821,8 @@ function odswiez(odZera) {
 function znaczek() {
   const od=pamiec('rod:widziane')||'',n=S.roman?czeka().length:LISTA.filter(z=>z.ktoId!==me&&z.kiedy>od&&z.pole!=='glos'&&z.status!=='odrzucone').length,z=$('#nawigacja [data-w=zmiany] .znaczek');z.textContent=n||'';z.hidden=!n;
 }
-
-// ---------- drzewo, zakresy i film ----------
 let intro=false,zalegle=false;
 const uloz=({ms,kotwica,zostan}={})=>DRZ.uklad({typ:stan.w==='czas'?'czas':'drzewo',zakres:zakres(),pion:wPionie(),od:WYG.od,sort:WYG.sort},{ms,rozwiniete:ROZW,kotwica:kotwica||(zostan&&stan.o)||'',rokZostaje:zostan});
-// Czytelny początek: gałąź pokazuje swoją osobę, a ród i wszyscy całość.
 function naStart(ms) {
   const z=zakres();if(z[0]!=='o')return DRZ.calosc(marginesy(),ms);
   const id=z.slice(2);const q=document.documentElement.classList.contains('duze')?1.18:1;if(stan.w==='czas')DRZ.do(id,marginesy(),ms,.88*q);else DRZ.bliscy(id,marginesy(),ms,.86*q);
@@ -1855,24 +1830,22 @@ function naStart(ms) {
 function rozwinGalaz(u) {if(ROZW.has(u.k))ROZW.delete(u.k);else ROZW.add(u.k);uloz({kotwica:u.id});wykres();rokFilmu(0);}
 function chipyRodow() {
   const z=zakres(),ile={};for(const p of T.people)ile[p.branch]=(ile[p.branch]||0)+1;const os_=z[0]==='o'?z.slice(2):R.P.has(me)?czyjaLinia():'p_user',moja=os_===me||os_===czyjaLinia();
-  const c=(k,t,n,l)=>{const b=el('button',{type:'button',class:'chip rod'+(z===k?' on':''),'data-z':k,'aria-pressed':String(z===k),onclick:()=>z===k?(DRZ.stop(),naStart()):ustawZakres(k)},l&&el('i',{class:'kropka '+l}),t,n&&el('small',{},n));return b;};
+  const c=(k,t,n,l)=>{const b=el('button',{type:'button',class:'chip rod'+(z===k?' on':''),'data-z':k,'aria-pressed':String(z===k),onclick:()=>z===k?(zatrzymaj(),naStart()):ustawZakres(k)},l&&el('i',{class:'kropka '+l}),t,n&&el('small',{},n));return b;};
   $('#rody').replaceChildren(c('o:'+os_,moja?'Moja gałąź':'Gałąź: '+pierwsze(os_),''),...(!moja?[c('o:'+czyjaLinia(),'Moja gałąź','')]:[]),c('w','Wszyscy',T.people.length),...Object.entries(RODY).map(([k,t])=>c('r:'+k,t,ile[k],LINIA[k])));
   $('#rody .on')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
-// Film: suwak lat na wykresie, który pokazuje, ilu nas żyło i w których rodach.
 const EPOKI=[[1795,'I Rzeczpospolita'],[1914,'Zabory'],[1918,'I wojna światowa'],[1939,'Międzywojnie'],[1945,'II wojna światowa'],[1989,'PRL'],[9999,'Wolna Polska']];
 let FI={},dane={od:1700,ids:[]},tempo=1;
 function panelFilmu() {
   FI.graj=el('button',{type:'button',class:'btn main okragly',id:'graj','aria-label':'Odtwórz film',onclick:()=>DRZ.film?zatrzymaj():odtworz()},icon('play'));
   FI.rok=el('output',{},'Dziś');FI.co=el('span',{class:'co_'});FI.info=el('p',{class:'cichy maly','aria-live':'off'});
-  FI.suwak=el('input',{type:'range',min:1700,max:DZIS,value:DZIS,'aria-label':'Rok w drzewie',oninput:()=>{const v=+FI.suwak.value;DRZ.rok_(v>=DZIS?0:v);rokFilmu(DRZ.rok);}});
+  FI.suwak=el('input',{type:'range',min:1700,max:DZIS,value:DZIS,'aria-label':'Rok w drzewie',oninput:()=>{const v=+FI.suwak.value;koniecWstepu(false);DRZ.rok_(v>=DZIS?0:v);poFilmie();rokFilmu(DRZ.rok);}});
   FI.tempo=el('button',{type:'button',class:'chip tempo',onclick:()=>{tempo=tempo===1?3:1;FI.tempo.textContent=tempo===1?'1×':'3×';DRZ.tempo(9*tempo);},'aria-label':'Tempo filmu'},'1×');
   FI.wykres=el('div',{class:'wykres'});
   $('#film').append(FI.graj,el('div',{class:'srodek'},el('div',{class:'miedzy'},FI.rok,FI.co,FI.tempo),el('div',{class:'tor'},FI.wykres,FI.suwak),FI.info));
 }
-function odtworz(t=9*tempo) {if(stan.o)idz({w:stan.w});DRZ.graj(t);FI.graj.replaceChildren(icon('stop'));FI.graj.setAttribute('aria-label','Zatrzymaj film');document.body.classList.add('film');}
+function odtworz(t=9*tempo) {if(stan.o)return idz({w:stan.w},true),requestAnimationFrame(()=>requestAnimationFrame(()=>odtworz(t)));DRZ.graj(t);FI.graj.replaceChildren(icon('stop'));FI.graj.setAttribute('aria-label','Zatrzymaj film');document.body.classList.add('film');}
 function zatrzymaj() {if(intro)return koniecWstepu();DRZ.stop();poFilmie();}
-// Każde działanie w czasie krótkiego filmu na powitanie od razu pokazuje gotowe drzewo.
 function koniecWstepu(kadr=true) {if(!intro)return;intro=false;DRZ.rok_(0);poFilmie();rokFilmu(0);if(kadr)naStart();dispatchEvent(new Event('koniecFilmu'));}
 function poFilmie() {FI.graj.replaceChildren(icon('play'));FI.graj.setAttribute('aria-label','Odtwórz film');document.body.classList.remove('film');if(zalegle){zalegle=false;uloz({ms:0,zostan:true});}}
 function wykres() {
@@ -1890,8 +1863,6 @@ function rokFilmu(rok) {
   const wzrost=Object.keys(RODY).map(b=>[b,l.filter(([id,x])=>O(id).branch===b&&x.ur<=rok&&x.ur>rok-20).length]).sort((a,b)=>b[1]-a[1])[0];
   FI.info.textContent=(wyd?wyd[1]:nowy?`Rodzi się ${krotko(nowy[0])}${kim(nowy[0])?', '+kim(nowy[0]):''}`:wzrost[1]>2?`Najszybciej rosną ${RODY[wzrost[0]]}: +${wzrost[1]} w 20 lat`:`W drzewie jest już ${juz.length} ${plural(juz.length,'osoba','osoby','osób')}`);
 }
-
-// ---------- karta: przeciąganie na telefonie ----------
 function ustawKarte(h) {$('#karta').dataset.h=h;}
 const rozwin=()=>{if(!szeroko.matches&&!$('#karta').inert&&$('#karta').dataset.h!=='pelna')ustawKarte('pelna');};
 function przeciaganie() {
@@ -1899,13 +1870,11 @@ function przeciaganie() {
   k.addEventListener('pointerdown',e=>{if(szeroko.matches||e.target.closest('input,textarea'))return;const pol=k.dataset.h==='pol';if(!pol&&!e.target.closest('.uchwyt'))return;s={y:e.clientY,t:e.timeStamp,id:e.pointerId,b:new DOMMatrix(getComputedStyle(k).transform).m42};});
   addEventListener('pointermove',e=>{if(!s||e.pointerId!==s.id)return;const d=e.clientY-s.y;if(!s.ruch&&Math.abs(d)<8)return;if(!s.ruch){s.ruch=true;k.classList.add('ciagnie');}k.style.transform=`translateY(${Math.max(0,s.b+d)}px)`;});
   const koniec=e=>{if(!s||e.pointerId!==s.id)return;const d=e.clientY-s.y,v=d/Math.max(1,e.timeStamp-s.t),byl=s;s=null;if(!byl.ruch)return;k.classList.remove('ciagnie');k.style.transform='';
-    addEventListener('click',x=>{x.stopPropagation();x.preventDefault();},{capture:true,once:true});setTimeout(()=>dispatchEvent(new Event('koniecCiagniecia')),50);
-    const h=k.dataset.h;if(d>70||v>.5)h==='pelna'&&v<1.4&&d<innerHeight*.45?ustawKarte('pol'):idz({w:stan.w});else if(d<-40||v<-.4)ustawKarte('pelna');};
+    const stop=x=>{x.stopPropagation();x.preventDefault();};addEventListener('click',stop,true);setTimeout(()=>removeEventListener('click',stop,true),60);
+    const h=k.dataset.h;if(d>70||v>.5)h==='pelna'&&v<1.4&&d<innerHeight*.45?ustawKarte('pol'):zamknijKarte();else if(d<-40||v<-.4)ustawKarte('pelna');};
   addEventListener('pointerup',koniec);addEventListener('pointercancel',koniec);
   t.addEventListener('scroll',()=>k.classList.toggle('przewinieta',t.scrollTop>58),{passive:true});t.addEventListener('wheel',rozwin,{passive:true});t.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))rozwin();});
 }
-
-// ---------- nakładki: szukanie, dokument, pytania, kto, ja ----------
 function pokazNakladke(n,nowa) {
   const d=$('#nakladka');if(!n){if(d.open)d.close();d.replaceChildren();return;}if(!nowa)return;
   const [rodzaj]=n.split(':');d.className='n-'+rodzaj;d.replaceChildren(...NAKLADKA[rodzaj](n).flat().filter(Boolean));if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('[data-start]')?.focus();
@@ -1938,7 +1907,6 @@ const NAKLADKA={
       dalej.replaceChildren(i.w,wyborImion(x,false,n=>{i.i.value=n;}),btn('Gotowe',ok,{cls:'main'}));};
     return [el('header',{},el('h2',{},'Kim jesteś?'),me&&R.P.has(me)?mala('x','Zamknij',wstecz):''),el('p',{},`W drzewie jest ${T.people.length} osób. Znajdź siebie, a pokażę Twoją linię.`),pole,lista,btn('Nie ma mnie na liście',nowy,{ic:'plus'}),dalej];
   },
-  // Zmiany widać od razu za oknem, bo zasłania tylko dół ekranu.
   wyglad() {
     const kafel=(on,t,o,rys,fn)=>el('button',{type:'button',class:'kafel'+(on?' on':''),'aria-pressed':String(on),onclick:()=>{fn();const d=$('#nakladka'),f=[...d.querySelectorAll('.kafel')].indexOf(document.activeElement);d.replaceChildren(...NAKLADKA.wyglad().flat().filter(Boolean));d.querySelectorAll('.kafel')[f]?.focus();}},rys,el('b',{},t),el('small',{},o));
     const zmien=x=>()=>{WYG={...WYG,...x};pamiec('rod:wyglad',WYG);if(drzewne(stan.w)){DRZ.stop();poFilmie();uloz();rokFilmu(0);if(stan.o)DRZ.do(stan.o,marginesy());else naStart();}},grupa=(t,...k)=>el('div',{class:'grupaK'},el('h3',{},t),el('div',{class:'kafle'},k));
@@ -1961,40 +1929,38 @@ function ogladaj(n,zrodlo) {
   const img=el('img',{alt:'Dokument',draggable:'false',style:'view-transition-name:skan'}),pole=el('div',{class:'szklo'},img),opis=el('div',{class:'opisSkanu'});zrodlo().then(s=>{img.src=s;img.onload=()=>img.classList.add('jest');},()=>pole.replaceChildren(cichy('Nie udało się wczytać. Sprawdź internet.')));
   opis.append(...opisSkanu(n).filter(Boolean));let k=1,x=0,y=0;const palce=new Map(),ustaw=()=>{k=Math.max(1,Math.min(7,k));const w=pole.clientWidth*(k-1)/2+40,h=pole.clientHeight*(k-1)/2+40;x=k===1?0:Math.max(-w,Math.min(w,x));y=k===1?0:Math.max(-h,Math.min(h,y));img.style.transform=`translate(${x}px,${y}px) scale(${k})`;};
   const wokol=(ile,px,py)=>{const r=pole.getBoundingClientRect(),a=px-r.left-r.width/2,b=py-r.top-r.height/2,k0=k;k=Math.max(1,Math.min(7,k*ile));x=a-(a-x)*k/k0;y=b-(b-y)*k/k0;ustaw();};
-  let ost=0;pole.addEventListener('pointerdown',e=>{pole.setPointerCapture(e.pointerId);palce.set(e.pointerId,[e.clientX,e.clientY]);img.classList.add('ciagnie');});
-  pole.addEventListener('pointermove',e=>{const b=palce.get(e.pointerId);if(!b)return;const p=[e.clientX,e.clientY];if(palce.size===1){x+=p[0]-b[0];y+=p[1]-b[1];ustaw();}else{const i=[...palce].find(([q])=>q!==e.pointerId)[1];wokol(Math.hypot(p[0]-i[0],p[1]-i[1])/Math.max(9,Math.hypot(b[0]-i[0],b[1]-i[1])),(p[0]+i[0])/2,(p[1]+i[1])/2);}palce.set(e.pointerId,p);});
-  const pusc=e=>{palce.delete(e.pointerId);img.classList.remove('ciagnie');};pole.addEventListener('pointercancel',pusc);pole.addEventListener('pointerup',e=>{pusc(e);if(e.timeStamp-ost<300)wokol(k>1.5?.01:3,e.clientX,e.clientY);ost=e.timeStamp;});
+  let ost=0,czyste=true,od=[0,0];pole.addEventListener('pointerdown',e=>{pole.setPointerCapture(e.pointerId);if(palce.size)czyste=false;else{czyste=true;od=[e.clientX,e.clientY];}palce.set(e.pointerId,[e.clientX,e.clientY]);img.classList.add('ciagnie');});
+  pole.addEventListener('pointermove',e=>{const b=palce.get(e.pointerId);if(!b)return;const p=[e.clientX,e.clientY];if(Math.hypot(p[0]-od[0],p[1]-od[1])>9)czyste=false;if(palce.size===1){x+=p[0]-b[0];y+=p[1]-b[1];ustaw();}else{const i=[...palce].find(([q])=>q!==e.pointerId)[1];wokol(Math.hypot(p[0]-i[0],p[1]-i[1])/Math.max(9,Math.hypot(b[0]-i[0],b[1]-i[1])),(p[0]+i[0])/2,(p[1]+i[1])/2);}palce.set(e.pointerId,p);});
+  const pusc=e=>{palce.delete(e.pointerId);img.classList.remove('ciagnie');};pole.addEventListener('pointercancel',pusc);pole.addEventListener('pointerup',e=>{pusc(e);if(!czyste){ost=0;return;}if(e.timeStamp-ost<300){wokol(k>1.5?.01:3,e.clientX,e.clientY);ost=0;}else ost=e.timeStamp;});
   pole.addEventListener('wheel',e=>{e.preventDefault();wokol(Math.exp(-e.deltaY*.0018),e.clientX,e.clientY);},{passive:false});
   return [el('div',{class:'lupki'},mala('minus','Pomniejsz',()=>{k/=1.6;ustaw();}),mala('plus','Powiększ',()=>{k*=1.6;ustaw();}),mala('x','Zamknij',wstecz)),pole,opis];
 }
-
-// ---------- pytania na stuknięcia ----------
 const PYT={
   ng:{pole:'imie',t:()=>'Jak ma na imię?',ui:(id,ok)=>wyborImion(P(id).x,!P(id).l,ok)},
   ns:{pole:id=>O(id).marriedName?'panienskie':'nazwisko',t:id=>O(id).marriedName?`Jak ${krotko(id)} ${g(id,'nazywał się','nazywała się')} przed ślubem?`:`Jak ma na nazwisko ${krotko(id)}?`,tekst:'Nazwisko'},
   b:{pole:'ur',t:id=>id===me?`Kiedy ${g(id,'się urodziłeś','się urodziłaś')}?`:`Kiedy ${g(id,'urodził się','urodziła się')} ${krotko(id)}?`,data:id=>[P(id).l?1920:1700,R.about(id)]},
   d:{pole:'zm',t:id=>`Kiedy ${g(id,'zmarł','zmarła')} ${krotko(id)}?`,data:id=>[O(id).birthYear||1900,(O(id).birthYear||R.about(id)||0)+(O(id).birthYear||R.about(id)?62:0)]},
-  u:{pole:'grob',t:id=>`Gdzie jest grób: ${krotko(id)}?`,tekst:'Cmentarz',opcje:GROBY},
+  u:{pole:'grob',t:id=>`Gdzie jest grób: ${krotko(id)}?`,tekst:'Cmentarz',get opcje(){return GROBY;}},
   j:{pole:'zajecie',t:id=>`Czym ${g(id,'zajmował się','zajmowała się')} ${krotko(id)}?`,tekst:'Własnymi słowami',opcje:PRACA},
   w:{pole:'wojna',t:id=>`Co ${krotko(id)} ${g(id,'robił','robiła')} w czasie wojny?`,tekst:'Własnymi słowami',opcje:WOJNA},
   k:{pole:'dzieci',t:id=>P(id).l?`Ile dzieci ma ${krotko(id)}?`:`Ile dzieci ${g(id,'miał','miała')} ${krotko(id)}?`,opcje:['0','1','2','3','4','5','6','7','8 lub więcej']},
-  s:{pole:'malzenstwo',t:id=>`Czy ${krotko(id)} ma ${g(id,'żonę','męża')}?`,opcje:['nie'],ui:(id,ok)=>{const b=el('div');b.append(chipy(chip('Tak',()=>b.replaceChildren(cichy('Jak ma na imię?'),wyborImion(F(id)?'M':'F',true,n=>ok(n,g(id,'żona','mąż'))))),chip('Nie',()=>ok('nie'))));return b;}},
+  s:{pole:'malzenstwo',t:id=>`Czy ${krotko(id)} ma ${g(id,'żonę','męża')}?`,opcje:['nie'],ui:(id,ok)=>{const b=el('div');b.append(chipy(chip('Tak',()=>b.replaceChildren(cichy('Jak ma na imię?'),wyborImion(F(id)?'M':'F',P(id).l!==1,n=>ok(n,g(id,'żona','mąż'))))),chip('Nie',()=>ok('nie'))));return b;}},
   pm:{pole:'krewny',t:()=>'Jak ma na imię Twoja mama?',ui:(id,ok)=>wyborImion('F',true,n=>ok(n,'matka'))},
   pf:{pole:'krewny',t:()=>'Jak ma na imię Twój tata?',ui:(id,ok)=>wyborImion('M',true,n=>ok(n,'ojciec'))}
 };
 const MAM=[['Stare zdjęcia','photo'],['Listy, pocztówki','talk'],['Dokumenty, metryki','doc'],['Odznaczenia, mundur','medal'],['Papiery z wojny','army'],['Zapiski o rodzinie','pen'],['Nagrania','say'],['Nic z tego','x']];
 const kluczP=q=>q.k+':'+q.t;
-// Najbliżsi najpierw, po trzy pytania o osobę. Odpowiedziane, pominięte i czekające na Romana nie wracają.
 function kolejkaPytan() {
-  const pom=new Set(pamiec('rod:pominiete')||[]),odp=new Set(LISTA.filter(z=>z.status!=='odrzucone').map(z=>z.osoba+'/'+z.pole)),pole=q=>typeof PYT[q.k].pole==='function'?PYT[q.k].pole(q.t):PYT[q.k].pole;
+  const rola=z=>{try{return JSON.parse(z.dane).rola;}catch{return '';}},ROLA={matka:'pm',ojciec:'pf',żona:'s',mąż:'s'},pole=q=>typeof PYT[q.k].pole==='function'?PYT[q.k].pole(q.t):PYT[q.k].pole;
+  const pom=new Set(pamiec('rod:pominiete')||[]),odp=new Set(LISTA.filter(z=>z.status!=='odrzucone').map(z=>z.osoba+'/'+(z.pole==='krewny'?ROLA[rola(z)]||'':z.pole)));
   const osoby=R.pool(me).map(x=>x.p.i).filter(id=>!pom.has(id));
-  return R.plan(me,osoby).filter(q=>!pom.has(kluczP(q))&&!odp.has(q.t+'/'+pole(q))).filter((q,i,a)=>a.slice(0,i).filter(x=>x.t===q.t).length<3).map(q=>({...q,pole:pole(q)}));
+  return R.plan(me,osoby).filter(q=>!pom.has(kluczP(q))&&!odp.has(q.t+'/'+pole(q))&&!odp.has(q.t+'/'+q.k)).filter((q,i,a)=>a.slice(0,i).filter(x=>x.t===q.t).length<3).map(q=>({...q,pole:pole(q)}));
 }
 function pytania() {
   const box=el('div',{class:'pytanie'});let ile=0,dom_=!LISTA.some(z=>z.pole==='dom'&&z.ktoId===me);
   const dalej=()=>{const q=kolejkaPytan()[0];const k=ile>=4&&dom_?wDomu():q?karta(q):koniec();box.replaceChildren(k);k.animate?.([{opacity:.2,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:bezRuchu.matches?0:380,easing:'cubic-bezier(.2,.9,.25,1)'});box.parentElement?.scrollTo(0,0);};
   const pomin=x=>{pamiec('rod:pominiete',[...(pamiec('rod:pominiete')||[]),x]);dalej();};
-  const zapisz=(q,v,rola)=>{ile++;wyslij({osoba:q.t,pole:q.pole,jest:rola&&q.pole==='krewny'?`${rola} ${v}`:v,skad:'odpowiedź na pytanie',...(q.pole==='krewny'?{dane:JSON.stringify({rola,imie:v})}:{})});dalej();};
+  const zapisz=(q,v,rola)=>{ile++;wyslij({osoba:q.t,pole:rola?'krewny':q.pole,jest:rola?`${rola} ${v}`:v,skad:'odpowiedź na pytanie',...(rola?{dane:JSON.stringify({rola,imie:v})}:{})});dalej();};
   const licz=()=>el('p',{class:'cichy maly'},ile?`Dziś: ${ile} ${plural(ile,'odpowiedź','odpowiedzi','odpowiedzi')}. Zapisane.`:'Stuknij odpowiedź. Zapisze się sama.');
   function karta(q) {
     const Q=PYT[q.k],id=q.t,ok=(v,r)=>zapisz(q,v,r),rodzice=R.parents(id).map(krotko).join(' i '),wpis=Q.tekst&&poleTekst({nazwa:Q.tekst});let data='';
@@ -2008,18 +1974,16 @@ function pytania() {
   function koniec(){return el('div',{class:'pusto'},icon('ok'),el('h3',{},'To wszystkie pytania'),el('p',{},'Dziękuję. Zajrzyj na karty rodziców i dziadków, tam możesz dopisać wspomnienia.'),btn('Wróć do drzewa',wstecz,{cls:'main'}));}
   dalej();return box;
 }
-
-// ---------- wygląd, próba, start ----------
 let napisT;
 function napisz(t) {const n=$('#stan');n.textContent=t;n.classList.add('widac');clearTimeout(napisT);napisT=setTimeout(()=>n.classList.remove('widac'),2600);}
-addEventListener('skrzynka',({detail})=>{const t={czeka:'Brak internetu. Zapiszę, gdy wróci.',odmowa:'Tego nie udało się zapisać. Daj znać Romanowi juniorowi.'}[detail];if(t)napisz(t);});
+addEventListener('skrzynka',({detail})=>{const t={czeka:'Brak internetu. Zapiszę, gdy wróci.',odmowa:`Tego nie udało się zapisać. Daj znać ${OPIEKUN.komu}.`,pelna:'Nie ma internetu, a pamięć telefonu jest pełna. Nie zamykaj tej strony. Wyślę, gdy wróci zasięg.'}[detail];if(t)napisz(t);});
 function motyw(m,e) {
   const zrob=()=>{document.documentElement.dataset.motyw=m;keep('rod:motyw',m);$('meta[name=theme-color]').content=m==='jasny'?'#eef2ec':'#0b0e0d';DRZ?.motyw();MAPA?.motyw();const g=$('#motyw');g?.replaceChildren(icon(m==='jasny'?'moon':'sun'));g?.setAttribute('aria-label',m==='jasny'?'Włącz ciemny wygląd':'Włącz jasny wygląd');};
   if(!e||!document.startViewTransition||bezRuchu.matches)return zrob();
   document.documentElement.style.setProperty('--sx',e.clientX+'px');document.documentElement.style.setProperty('--sy',e.clientY+'px');document.documentElement.classList.add('zmianaMotywu');document.startViewTransition(zrob).finished.finally(()=>document.documentElement.classList.remove('zmianaMotywu'));
 }
 function banerProby() {
-  const b=$('#baner'),w=el('select',{'aria-label':'Kogo udajesz',onchange:()=>skonczWybor(w.value)},[...BLISCY.map(([id,t])=>[id,t]),['p_user','Roman (zatwierdza)']].map(([id,t])=>el('option',{value:id,selected:id===me},t)));
+  const b=$('#baner'),w=el('select',{'aria-label':'Kogo udajesz',onchange:()=>skonczWybor(w.value)},[...BLISCY.map(([id,t])=>[id,t]),['p_user',`${OPIEKUN.kto} (zatwierdza)`]].map(([id,t])=>el('option',{value:id,selected:id===me},t)));
   if(![...w.options].some(o=>o.value===me))w.append(el('option',{value:me,selected:true},pierwsze(me)));
   b.hidden=false;b.replaceChildren(el('span',{},'To próba. Nic się nie zapisze.'),el('label',{},'Jesteś: ',w));document.body.classList.add('proba');
 }
@@ -2029,15 +1993,15 @@ function przykladyProby(d) {
 }
 function budujStrone() {
   $('#nawigacja').append(...WIDOKI.map(([w,t,ic])=>el('button',{type:'button','data-w':w,onclick:()=>{if(stan.w!==w||stan.o)idz({w});}},el('span',{class:'ikona'},icon(ic),el('span',{class:'znaczek',hidden:true})),t)));
-  $('#szukajka').append(icon('search'),el('span',{},'Szukaj osoby'));$('#szukajka').onclick=()=>nakladka('szukaj');
+  $('#szukajka').append(icon('search'),el('span',{},'Szukaj',el('span',{},' osoby')));$('#szukajka').onclick=()=>nakladka('szukaj');
   $('#motyw').onclick=e=>motyw(document.documentElement.dataset.motyw==='jasny'?'ciemny':'jasny',e);motyw(document.documentElement.dataset.motyw);
   $('#wyglad').append(icon('suwaki'));$('#wyglad').onclick=()=>nakladka('wyglad');$('#pomoc').append(icon('pytajnik'));$('#pomoc').onclick=()=>nakladka('pomoc');panelFilmu();
-  $('#zamknijKarte').append(icon('x'));$('#zamknijKarte').onclick=()=>idz({w:stan.w});
-  $('#lupy').append(mala('plus','Przybliż',()=>czynna().przybliz(1.7)),mala('minus','Oddal',()=>czynna().przybliz(1/1.7)),mala('fit','Pokaż całość',()=>stan.w==='mapa'?MAPA.calosc(marginesy()):DRZ.calosc(marginesy())));
+  $('#zamknijKarte').append(icon('x'));$('#zamknijKarte').onclick=zamknijKarte;
+  $('#lupy').append(mala('plus','Przybliż',()=>{DRZ.kameraWolna();czynna().przybliz(1.7);}),mala('minus','Oddal',()=>{DRZ.kameraWolna();czynna().przybliz(1/1.7);}),mala('fit','Pokaż całość',()=>{DRZ.kameraWolna(false);stan.w==='mapa'?MAPA.calosc(marginesy()):DRZ.film||DRZ.calosc(marginesy());}));
   $('#nakladka').addEventListener('cancel',e=>{e.preventDefault();if(!(stan.n==='kto'&&!R.P.has(me)))wstecz();});
   $('#nakladka').addEventListener('click',e=>{if(e.target===e.currentTarget&&stan.n!=='kto')wstecz();});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!stan.n&&stan.o)idz({w:stan.w});if(e.key==='/'&&!e.target.closest('input,textarea')&&!stan.n){e.preventDefault();nakladka('szukaj');}});
-  let szer=innerWidth;addEventListener('resize',()=>{if(innerWidth===szer)return;szer=innerWidth;const m=marginesy();if(drzewne(stan.w)){uloz({ms:0});stan.o?DRZ.do(stan.o,m,0):naStart(0);}if(stan.w==='mapa')stan.o?MAPA.wybierz(stan.o.slice(2),m):MAPA.calosc(m,0,false);});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!stan.n&&stan.o)zamknijKarte();if(e.key==='/'&&!e.target.closest('input,textarea')&&!stan.n){e.preventDefault();nakladka('szukaj');}});
+  let szer=innerWidth;addEventListener('resize',()=>{if(innerWidth===szer)return;szer=innerWidth;koniecWstepu(false);const m=marginesy();if(drzewne(stan.w)){/* obrót telefonu nie przerywa filmu */const gra=DRZ.film,rok=DRZ.rok;uloz({ms:0,zostan:true});stan.o?DRZ.do(stan.o,m,0):rok?DRZ.calosc(m,0):naStart(0);if(gra)DRZ.graj(9*tempo);}if(stan.w==='mapa')stan.o?MAPA.wybierz(stan.o.slice(2),m):MAPA.calosc(m,0,false);});
   przeciaganie();
 }
 const czynna=()=>stan.w==='mapa'?MAPA.scena:DRZ.scena;
@@ -2049,23 +2013,21 @@ motyw(keep('rod:motyw')||'ciemny');if(keep('rod:litery')==='duze')document.docum
 unlock().then(async d=>{
   const args=new URLSearchParams(location.hash.slice(1)),ja=args.get('ja'),kogo=args.get('o')||args.get('popraw');
   if(ja&&!(PROBA&&keep('rod:ja')))keep('rod:ja',ja);if(args.get('roman'))keep('rod:roman',args.get('roman'));
-  RAW=JSON.stringify(d.atlas);BLISCY=d.bliscy;OS=new Map(d.atlas.people.map(p=>[p.id,p]));if(PROBA)przykladyProby(d);
+  RAW=JSON.stringify(d.atlas);ustawSlowa(d.slowa);BLISCY=d.bliscy;OS=new Map(d.atlas.people.map(p=>[p.id,p]));if(PROBA)przykladyProby(d);
   S=skrzynka(d);me=keep('rod:ja');WYG={...WYG,...(pamiec('rod:wyglad')||{})};budujStrone();
-  DRZ=drzewo($('#drzewo'),{wybierz:id=>{if(DRZ.film)zatrzymaj();if(id)otworz(id);else if(stan.o)idz({w:stan.w});},rozwin:rozwinGalaz,dopisz:id=>uzupelnij(id,'krewny'),najedz:x=>dymekDrzewa(x),film:(rok,koniec)=>{rokFilmu(rok);if(koniec){poFilmie();const byl=intro;intro=false;if(byl)naStart(1500);else DRZ.calosc(marginesy(),900);dispatchEvent(new Event('koniecFilmu'));}}});MAPA=mapa($('#mapa'),{wybierz:id=>id?idz({w:'mapa',o:id}):stan.o&&idz({w:'mapa'})});
+  DRZ=drzewo($('#drzewo'),{wybierz:id=>{if(DRZ.film)zatrzymaj();if(id)otworz(id);else if(stan.o)zamknijKarte();},rozwin:rozwinGalaz,dopisz:id=>uzupelnij(id,'krewny'),najedz:x=>dymekDrzewa(x),film:(rok,koniec)=>{rokFilmu(rok);if(koniec){poFilmie();const byl=intro;intro=false;if(byl)naStart(1500);else DRZ.calosc(marginesy(),900);dispatchEvent(new Event('koniecFilmu'));}}});MAPA=mapa($('#mapa'),{wybierz:id=>id?idz({w:'mapa',o:id}):stan.o&&zamknijKarte()});
   przelicz(PROBA?await S.lista():S.znana());MAPA.ustaw({geo:d.atlas.geo,places:d.atlas.places,routes:d.atlas.routes,nazwy:MIEJSCA});
   await Promise.race([Promise.all(['400','550','650'].map(w=>document.fonts.load(w+' 18px Geologica','ąA'))),new Promise(r=>setTimeout(r,900))]);
   if(PROBA)banerProby();
-  // Pełny link zostaje w pasku adresu. Dzięki temu działa „Otwórz w przeglądarce” i dodanie do ekranu głównego.
   const znany=me&&OS.has(me);document.body.classList.add('gotowe');pokazane={start:true};intro=false;
   idz(!znany?{w:'drzewo',n:'kto'}:kogo&&OS.has(kogo)?{w:'drzewo',o:kogo}:args.has('panel')?{w:'zmiany'}:{w:'drzewo'},true);
   znaczek();pomocStart();
-  // Na powitanie drzewo wyrasta w kilka sekund. Dotknięcie przerywa.
-  const powitaj=()=>{if(znany&&!kogo&&!args.has('panel')&&!keep('rod:samouczek'))samouczek();};
+  let dotkniete=-9e3;addEventListener('pointerdown',()=>{dotkniete=performance.now();},true);
+  const powitaj=()=>{if(znany&&!kogo&&!args.has('panel')&&!keep('rod:samouczek')&&!stan.n&&!stan.o&&stan.w==='drzewo'&&!DRZ.rok&&!pytam&&performance.now()-dotkniete>1500)samouczek();};
   if(znany&&!kogo&&!args.has('panel')&&!bezRuchu.matches){intro=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!intro)return;DRZ.calosc(marginesy(),0);odtworz((DZIS-DRZ.minRok)/5);addEventListener('koniecFilmu',()=>setTimeout(powitaj,1700),{once:true});}));
     $('#drzewo').addEventListener('pointerdown',()=>koniecWstepu(),{once:true});}else powitaj();
   if(PROBA)return;
   const przed=JSON.stringify(S.znana());await S.wyslij();const swieza=await S.lista();if(przed!==JSON.stringify(swieza)){przelicz(swieza);odswiez();}
-  // Zmiany innych dochodzą same, gdy strona jest otwarta.
   const pytaj=async()=>{if(document.hidden)return;const a=JSON.stringify(S.znana()),b=await S.lista();if(a!==JSON.stringify(b)){przelicz(b);odswiez();}};setInterval(pytaj,60000);addEventListener('visibilitychange',pytaj);
 },zamknieta);
 
